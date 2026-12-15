@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trends — ECLIPSE</title>
+<meta name="description" content="Temporal trends across the ECLIPSE E. coli genomic surveillance resource: sequencing output, lineage composition, ST131 signal, and typing completeness over time.">
+<style>
+
+:root {
+    --gold: #d4af37; --navy: #0a1628;
+    --accent: #7c3aed; --accent-dark: #5b21b6; --accent-light: #ede9fe;
+    --bg: #f8fafc; --card: #ffffff; --text: #1e293b;
+    --muted: #64748b; --border: #e2e8f0;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 3px solid #7c3aed88; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+.argus-nav {
+    background: var(--navy); color: white; padding: 20px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    position: sticky; top: 0; z-index: 100;
+    border-bottom: 2px solid #7c3aed44;
+}
+.argus-nav .brand { display: flex; align-items: center; gap: 20px; text-decoration: none; flex-shrink: 0; }
+.argus-nav .brand-emoji { font-size: 5.6em; line-height: 1; filter: drop-shadow(0 0 14px #7c3aedaa); flex-shrink: 0; }
+.argus-nav .brand-text { display: flex; flex-direction: column; gap: 3px; }
+.argus-nav .brand-name { font-weight: 900; font-size: 3.45em; letter-spacing: 2px; line-height: 1; color: var(--accent); }
+.argus-nav .brand-tagline { font-size: 1.0em; font-weight: 400; color: #94a3b8; line-height: 1.15; max-width: 520px; }
+.argus-nav .links { display: flex; gap: 3px; align-items: center; flex-wrap: wrap; }
+.argus-nav .links a { color: #cbd5e1; text-decoration: none; padding: 7px 12px; border-radius: 6px; font-size: 0.84em; font-weight: 500; transition: all 0.15s; white-space: nowrap; }
+.argus-nav .links a:hover { background: rgba(255,255,255,0.08); color: white; }
+.argus-nav .links a.active { background: #7c3aed; color: white; font-weight: 700; box-shadow: 0 3px 10px #7c3aed66; }
+
+.page-header {
+    background:
+        radial-gradient(circle at 15% 30%, #7c3aed1f 0%, transparent 55%),
+        radial-gradient(circle at 85% 70%, #7c3aed14 0%, transparent 45%),
+        linear-gradient(135deg, #0a1628 0%, #1e1b4b 55%, #2e1065 100%);
+    color: white; padding: 44px 32px 36px;
+    position: relative; overflow: hidden;
+}
+.page-header::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 36px 36px; opacity: 0.6; pointer-events: none;
+}
+.page-header .inner { position: relative; z-index: 1; max-width: 1500px; }
+.page-header .module-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.78em; font-weight: 800; letter-spacing: 1.5px;
+    text-transform: uppercase; color: #7c3aed;
+    padding: 5px 14px; border-radius: 20px;
+    background: #7c3aed22; border: 1px solid #7c3aed44; margin-bottom: 12px;
+}
+.page-header h1 { font-size: 2.6em; margin-bottom: 6px; font-weight: 900; letter-spacing: -0.5px; line-height: 1.1; }
+.page-header .subtitle { color: #cbd5e1; font-size: 1.05em; margin-bottom: 26px; }
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; max-width: 1500px; }
+.stat-card {
+    background: rgba(255,255,255,0.055); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px; padding: 14px 16px; backdrop-filter: blur(8px); transition: all 0.2s;
+}
+.stat-card:hover { background: rgba(255,255,255,0.09); border-color: #7c3aed66; transform: translateY(-2px); }
+.stat-card .value { font-size: 1.65em; font-weight: 900; color: #7c3aed; line-height: 1.1; letter-spacing: -0.5px; }
+.stat-card .label { font-size: 0.74em; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.6px; margin-top: 4px; font-weight: 600; }
+
+main { max-width: 1500px; margin: 0 auto; padding: 28px 32px 60px; }
+
+.controls {
+    background: var(--card); border-radius: 14px; padding: 16px 20px;
+    border: 2px solid #7c3aed33; box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+}
+.range-wrap { display: flex; align-items: center; gap: 10px; font-size: 0.88em;
+    color: var(--muted); font-weight: 600; }
+.range-wrap input[type=range] { width: 220px; accent-color: var(--accent); }
+.range-wrap .year-label { font-family: 'SF Mono', Monaco, monospace; font-weight: 700;
+    color: var(--text); font-size: 0.95em; min-width: 100px; }
+.reset-btn { padding: 9px 16px; border: none; border-radius: 8px; background: #64748b;
+    color: white; font-weight: 600; cursor: pointer; font-family: inherit; margin-left: auto; }
+.reset-btn:hover { background: #475569; }
+
+.section-title { font-size: 1.35em; font-weight: 800; color: var(--navy); margin: 34px 0 4px; }
+.section-desc { font-size: 0.9em; color: var(--muted); margin-bottom: 16px; }
+
+.chart-grid { display: grid; gap: 22px; margin-bottom: 24px; }
+.chart-grid.two { grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); }
+.chart-grid.full { grid-template-columns: 1fr; }
+.chart-card { background: var(--card); border-radius: 14px; border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04); padding: 20px 22px; }
+.chart-card h3 { font-size: 1.05em; color: var(--navy); font-weight: 800; margin-bottom: 4px; }
+.chart-card .chart-sub { font-size: 0.82em; color: var(--muted); margin-bottom: 16px; }
+.chart-canvas-wrap { position: relative; height: 340px; }
+.chart-canvas-wrap.tall { height: 460px; }
+.chart-canvas-wrap.short { height: 260px; }
+
+.note-block {
+    background: var(--card); border: 1px solid var(--border);
+    border-left: 5px solid var(--accent);
+    border-radius: 12px; padding: 18px 22px; margin: 26px 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    font-size: 0.92em; color: var(--text); line-height: 1.65;
+}
+.note-block strong { color: var(--accent-dark); }
+.note-block a { color: var(--accent-dark); font-weight: 700; }
+
+.eclipse-footer { background: var(--navy); color: #94a3b8; margin-top: 40px; padding: 0; text-align: left; font-size: 0.88em; line-height: 1.6; }
+.sf-wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+.sf-grid { display: grid; grid-template-columns: 1.35fr 1fr 1.1fr 1fr; gap: 32px; padding: 46px 0 38px; }
+.sf-logo { font-size: 1.55em; font-weight: 900; color: #7c3aed; letter-spacing: 1.5px; margin-bottom: 10px; }
+.sf-fullname { color: #cbd5e1; font-weight: 600; line-height: 1.5; margin-bottom: 12px; }
+.sf-argus { color: #94a3b8; margin-bottom: 12px; }
+.sf-argus strong { color: #d4af37; }
+.sf-mission { color: #94a3b8; margin-bottom: 12px; }
+.sf-affil { color: #64748b; font-size: 0.92em; margin-bottom: 14px; }
+.sf-star { display: inline-block; background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.35); color: #c4b5fd; padding: 7px 14px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.9em; transition: background 0.15s; }
+.sf-star:hover { background: rgba(124,58,237,0.25); }
+.sf-head { color: #7c3aed; font-weight: 800; font-size: 0.78em; text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 13px; padding-bottom: 8px; border-bottom: 1px solid rgba(124,58,237,0.2); }
+.sf-col ul { list-style: none; margin: 0; padding: 0; }
+.sf-col li { margin-bottom: 9px; }
+.sf-col a { color: #cbd5e1; text-decoration: none; font-weight: 500; border-bottom: 1px dotted rgba(203,213,225,0.3); transition: color 0.15s; }
+.sf-col a:hover { color: #c4b5fd; border-bottom-color: #c4b5fd; }
+.sf-note { color: #64748b; font-size: 0.88em; margin-top: 10px; }
+.sf-band { background: rgba(255,255,255,0.03); border-top: 1px solid rgba(124,58,237,0.12); padding: 15px 0; }
+.sf-band strong { color: #7c3aed; font-weight: 800; }
+.sf-band a { color: #c4b5fd; text-decoration: none; font-weight: 600; }
+.sf-band a:hover { text-decoration: underline; }
+.sf-bottom { border-top: 1px solid rgba(124,58,237,0.15); margin-top: 2px; padding: 18px 0 26px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; }
+.sf-legal { color: #64748b; font-size: 0.9em; }
+.sf-legal a { color: #94a3b8; text-decoration: none; }
+.sf-legal a:hover { color: #c4b5fd; }
+@media (max-width: 1100px) { .sf-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 900px) {
+    .argus-nav { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .argus-nav .brand-tagline { max-width: 100%; }
+    .argus-nav .brand-emoji { font-size: 3.6em; }
+    .argus-nav .brand-name { font-size: 2.2em; }
+    .chart-grid.two { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+    .page-header { padding: 28px 20px 24px; }
+    main { padding: 20px 16px 40px; }
+    .argus-nav { padding: 14px 16px; }
+    .range-wrap input[type=range] { width: 140px; }
+}
+@media (max-width: 600px) {
+    .sf-grid { grid-template-columns: 1fr; }
+    .sf-bottom { flex-direction: column; text-align: center; }
+}
+
+</style>
+</head>
+<body>
+
+<nav class="argus-nav">
+    <a class="brand" href="index.html">
+        <span class="brand-emoji">&#x1F311;</span>
+        <span class="brand-text">
+            <span class="brand-name"><span style="color:#6d28d9">E</span><span style="color:#7c3aed">C</span><span style="color:#8b5cf6">L</span><span style="color:#a78bfa">I</span><span style="color:#c4b5fd">P</span><span style="color:#ddd6fe">S</span><span style="color:#ede9fe">E</span></span>
+            <span class="brand-tagline">E. coli Library for Integrated Pathogen Surveillance and Epidemiology</span>
+        </span>
+    </a>
+    <div class="links">
+        <a href="index.html">Home</a>
+        <a href="pages/mlst.html">MLST</a>
+        <a href="pages/serotypes.html">Serotype</a>
+        <a href="pages/chtyper.html">CH Typer</a>
+        <a href="pages/phylogroups.html">Phylogroup</a>
+        <a href="master.html">Master</a>
+        <a href="pages/amr.html">AMR</a>
+        <a href="pages/vfdb.html">Virulence</a>
+        <a href="pages/plasmid.html">Plasmids</a>
+        <a href="statistics.html">Statistics</a>
+        <a href="trends.html" class="active">Trends</a>
+        <a href="compare.html">Compare</a>
+        <a href="geography.html">Geography</a>
+        <a href="lineages.html">Lineages</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="cli.html">CLI Manual</a>
+        <a href="about.html">About</a>
+    </div>
+</nav>
+
+<header class="page-header">
+    <div class="inner">
+        <div class="module-eyebrow">📈 TEMPORAL TRENDS</div>
+        <h1>📈 Temporal Trends</h1>
+        <div class="subtitle">How the collection, lineages and typing signals change over time</div>
+        <div class="stat-row" id="stat-row"></div>
+    </div>
+</header>
+
+<main>
+
+    <div class="controls">
+        <div class="range-wrap">
+            <label for="year-min">Year range</label>
+            <input type="range" id="year-min" min="2000" max="2026" value="2000">
+            <input type="range" id="year-max" min="2000" max="2026" value="2026">
+            <span class="year-label" id="year-label">2000 – 2026</span>
+        </div>
+        <button class="reset-btn" id="reset-filters">↺ Reset range</button>
+    </div>
+
+    <h2 class="section-title">🌍 Geography &amp; epidemic signal</h2>
+    <p class="section-desc">Where sequencing output came from, and the rise and fall of the dominant extraintestinal lineage.</p>
+    <div class="chart-grid two">
+        <div class="chart-card">
+            <h3>🌍 Region share of sequencing output</h3>
+            <div class="chart-sub">Percent of genomes deposited per year, by region</div>
+            <div class="chart-canvas-wrap"><canvas id="chartRegion"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>🚨 ST131 share of typed genomes</h3>
+            <div class="chart-sub">Dominant extraintestinal pathogenic lineage · % of ST-typed genomes</div>
+            <div class="chart-canvas-wrap"><canvas id="chartSt131"></canvas></div>
+        </div>
+    </div>
+
+    <h2 class="section-title">🧬 Lineage composition</h2>
+    <p class="section-desc">How the population structure of the collection changed year over year.</p>
+    <div class="chart-grid two">
+        <div class="chart-card">
+            <h3>🧬 Year × Phylogroup</h3>
+            <div class="chart-sub">Stacked area — Clermont A–G plus Unknown (lineage drift over time)</div>
+            <div class="chart-canvas-wrap"><canvas id="chartPhylo"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>🧬 Ecotype composition</h3>
+            <div class="chart-sub">Commensal (A, B1, C) vs Non-commensal (B2, D, E, F, G) · % of genomes</div>
+            <div class="chart-canvas-wrap"><canvas id="chartEco"></canvas></div>
+        </div>
+    </div>
+    <div class="chart-grid full">
+        <div class="chart-card">
+            <h3>🏆 Top 10 sequence types over time</h3>
+            <div class="chart-sub">Multi-line view of the most common STs across the whole collection</div>
+            <div class="chart-canvas-wrap tall"><canvas id="chartSt"></canvas></div>
+        </div>
+    </div>
+    <div class="chart-grid two">
+        <div class="chart-card">
+            <h3>🧫 Top 8 serotypes over time</h3>
+            <div class="chart-sub">Stacked area — O:H combinations plus Other</div>
+            <div class="chart-canvas-wrap tall"><canvas id="chartSero"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>🧬 Top 8 CH types over time</h3>
+            <div class="chart-sub">Stacked area — fumC + fimH combinations plus Other</div>
+            <div class="chart-canvas-wrap tall"><canvas id="chartCh"></canvas></div>
+        </div>
+    </div>
+
+    <h2 class="section-title">💉 Sources &amp; data quality</h2>
+    <p class="section-desc">Isolation sources, and how much of the collection carries all four typing schemes.</p>
+    <div class="chart-grid full">
+        <div class="chart-card">
+            <h3>💉 Source composition over time</h3>
+            <div class="chart-sub">Stacked area — top 8 source categories plus Other</div>
+            <div class="chart-canvas-wrap tall"><canvas id="chartSource"></canvas></div>
+        </div>
+    </div>
+    <div class="chart-grid two">
+        <div class="chart-card">
+            <h3>✅ 4-scheme typing completeness</h3>
+            <div class="chart-sub">Genomes with ST + phylogroup + serotype + CH all assigned · % of genomes</div>
+            <div class="chart-canvas-wrap short"><canvas id="chartFull"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>📦 Genomes per year</h3>
+            <div class="chart-sub">Sequencing output — sparse years reflect sparse submission</div>
+            <div class="chart-canvas-wrap short"><canvas id="chartTotals"></canvas></div>
+        </div>
+    </div>
+
+    <div class="note-block">
+        <strong>📊 Reading these trends</strong>
+        <p>Charts use the collection-year field from NCBI BioSample; only genomes with a plausible
+        year (2000–2100 gate, actual range 2000–2026) are shown. Sequencing output reflects real
+        epidemiology plus deposition behaviour — a spike can mean a large study was published, not that
+        infections surged. ST131 share is computed over ST-typed genomes only; typing completeness counts
+        genomes with all four schemes (MLST, Clermont phylogroup, serotype, CH type) assigned.
+        Per-genome interactive exploration lives on the <a href="statistics.html">Statistics</a> dashboard.</p>
+    </div>
+
+</main>
+
+<footer class="argus-footer">
+  <div class="sf-wrap">
+    <div class="sf-grid">
+      <div class="sf-col">
+        <div class="sf-logo">ECLIPSE</div>
+        <div class="sf-fullname">E. coli Library for Integrated Pathogen Surveillance and Epidemiology</div>
+        <p class="sf-mission">Publicly sequenced <em>Escherichia coli</em> genomes &#x2014; MLST, serotype,
+        phylogroup, AMR, virulence and plasmid typing layers, queryable from your browser or terminal.</p>
+        <p class="sf-affil">Brown Beckley &#xB7; University of Ghana Medical School<br>
+        Department of Medical Biochemistry, Accra, Ghana</p>
+        <a class="sf-star" href="https://github.com/bbeckley-hub/eclipse">&#x2B50; Star the ECLIPSE repo</a>
+        <div class="sf-argus">Part of the ARGUS family of bacterial surveillance databases</div>
+      </div>
+      <div class="sf-col">
+        <div class="sf-head">Tools &amp; Pipelines</div>
+        <ul>
+          <li><a href="https://github.com/bbeckley-hub/EcoliTyper">EcoliTyper</a> &#x2014; <em>E. coli</em> typing pipeline</li>
+          <li><a href="https://github.com/bbeckley-hub/argus-cli">ARGUS-CLI</a> &#x2014; ESKAPEE-wide accessions</li>
+          <li><a href="https://github.com/bbeckley-hub/staphscope-typing-tool">StaphScope</a> &#x2014; <em>S. aureus</em> typing</li>
+          <li><a href="https://github.com/bbeckley-hub/acinetoscope">AcinetoScope</a> &#x2014; <em>A. baumannii</em> typing</li>
+          <li><a href="https://github.com/bbeckley-hub/pseudoscope">PseudoScope</a> &#x2014; HPC typing pipeline</li>
+        </ul>
+      </div>
+      <div class="sf-col">
+        <div class="sf-head">Data Sources &amp; Schema</div>
+        <ul>
+          <li><a href="https://www.ncbi.nlm.nih.gov/genbank/">NCBI GenBank/RefSeq</a> &#x2014; assemblies &amp; metadata</li>
+          <li><a href="https://pubmlst.org/">PubMLST</a> &#x2014; MLST schemes</li>
+          <li><a href="https://github.com/bbeckley-hub/argus-data">argus-data</a> &#x2014; data bundle</li>
+          <li><a href="https://github.com/bbeckley-hub/argus-code">argus-code</a> &#x2014; pipeline &amp; site generators</li>
+        </ul>
+      </div>
+      <div class="sf-col">
+        <div class="sf-head">Cite &amp; Contact</div>
+        <ul>
+          <li><a href="mailto:brownbeckley94@gmail.com">brownbeckley94@gmail.com</a></li>
+          <li><a href="https://github.com/bbeckley-hub/eclipse/issues">Report an issue</a></li>
+          <li><a href="cli.html">CLI manual</a> &#xB7; <a href="about.html">About</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="sf-band"><strong>Acknowledgements</strong> &#x2014; The authors wish to acknowledge the
+    University of Ghana for providing the computing resource for this work. Typing was performed on the
+    <a href="https://www.waccbip.org/research/scientific-technology-systems/high-performance-computing">WACCBIP
+    High-Performance Computing facility (cluster Zuputo)</a>. Genome assemblies and metadata were
+    retrieved from NCBI (GenBank/RefSeq).</div>
+    <div class="sf-band"><strong>Funding</strong> &#x2014; ECLIPSE is an independent, unfunded project,
+    developed and maintained by a single author.</div>
+    <div class="sf-bottom">
+      <span class="sf-legal">&#xA9; 2026 Brown Beckley &#xB7;
+      <a href="https://github.com/bbeckley-hub/eclipse/blob/main/LICENSE">MIT License</a></span>
+      <span class="sf-legal">Updated <span id="generated-at"></span></span>
+      <span class="sf-legal">Web figures may differ slightly from the shipped data bundle.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/chart.min.js"></script>
+<script>
+
+const DATA = {"total_with_year": 389490, "total_all": 431592, "n_typed_st": 40505, "n_full": 40103, "year_min": 2000, "year_max": 2026, "years": [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], "totals": [{"year": 2000, "n": 1282}, {"year": 2001, "n": 731}, {"year": 2002, "n": 1204}, {"year": 2003, "n": 879}, {"year": 2004, "n": 574}, {"year": 2005, "n": 1160}, {"year": 2006, "n": 2010}, {"year": 2007, "n": 2166}, {"year": 2008, "n": 2281}, {"year": 2009, "n": 4022}, {"year": 2010, "n": 4799}, {"year": 2011, "n": 3908}, {"year": 2012, "n": 6410}, {"year": 2013, "n": 11089}, {"year": 2014, "n": 12741}, {"year": 2015, "n": 18271}, {"year": 2016, "n": 20395}, {"year": 2017, "n": 25215}, {"year": 2018, "n": 35455}, {"year": 2019, "n": 43826}, {"year": 2020, "n": 29173}, {"year": 2021, "n": 32842}, {"year": 2022, "n": 31703}, {"year": 2023, "n": 32824}, {"year": 2024, "n": 24045}, {"year": 2025, "n": 23867}, {"year": 2026, "n": 16618}], "regions": ["North America", "Europe", "Asia", "Oceania", "Africa", "South America", "Other/Unknown"], "region_share": [{"year": 2000, "North America": 79.33, "Europe": 13.65, "Asia": 3.2, "Oceania": 1.4, "Africa": 0.39, "South America": 1.95, "Other/Unknown": 0.08}, {"year": 2001, "North America": 57.18, "Europe": 19.43, "Asia": 5.34, "Oceania": 14.09, "Africa": 2.19, "South America": 0.55, "Other/Unknown": 1.23}, {"year": 2002, "North America": 55.65, "Europe": 19.1, "Asia": 8.06, "Oceania": 13.7, "Africa": 2.91, "South America": 0.33, "Other/Unknown": 0.25}, {"year": 2003, "North America": 57.45, "Europe": 27.99, "Asia": 8.99, "Oceania": 0.68, "Africa": 0.0, "South America": 3.3, "Other/Unknown": 1.59}, {"year": 2004, "North America": 36.76, "Europe": 47.04, "Asia": 13.07, "Oceania": 1.39, "Africa": 0.0, "South America": 0.52, "Other/Unknown": 1.22}, {"year": 2005, "North America": 31.38, "Europe": 58.53, "Asia": 7.67, "Oceania": 1.03, "Africa": 0.09, "South America": 0.69, "Other/Unknown": 0.6}, {"year": 2006, "North America": 45.37, "Europe": 13.43, "Asia": 8.66, "Oceania": 17.21, "Africa": 0.15, "South America": 13.93, "Other/Unknown": 1.24}, {"year": 2007, "North America": 42.52, "Europe": 24.93, "Asia": 9.1, "Oceania": 19.11, "Africa": 2.86, "South America": 1.15, "Other/Unknown": 0.32}, {"year": 2008, "North America": 50.33, "Europe": 25.08, "Asia": 9.91, "Oceania": 7.23, "Africa": 5.61, "South America": 0.66, "Other/Unknown": 1.14}, {"year": 2009, "North America": 50.02, "Europe": 23.25, "Asia": 9.05, "Oceania": 7.71, "Africa": 8.98, "South America": 0.52, "Other/Unknown": 0.47}, {"year": 2010, "North America": 57.89, "Europe": 27.42, "Asia": 7.29, "Oceania": 3.98, "Africa": 1.15, "South America": 0.83, "Other/Unknown": 1.44}, {"year": 2011, "North America": 40.46, "Europe": 36.54, "Asia": 16.07, "Oceania": 4.66, "Africa": 0.64, "South America": 0.61, "Other/Unknown": 1.02}, {"year": 2012, "North America": 39.88, "Europe": 33.09, "Asia": 17.16, "Oceania": 5.79, "Africa": 0.66, "South America": 3.18, "Other/Unknown": 0.25}, {"year": 2013, "North America": 52.34, "Europe": 28.45, "Asia": 9.5, "Oceania": 6.91, "Africa": 0.63, "South America": 1.91, "Other/Unknown": 0.26}, {"year": 2014, "North America": 36.28, "Europe": 37.84, "Asia": 15.46, "Oceania": 5.13, "Africa": 1.7, "South America": 3.15, "Other/Unknown": 0.45}, {"year": 2015, "North America": 32.99, "Europe": 41.79, "Asia": 15.43, "Oceania": 3.02, "Africa": 5.02, "South America": 1.49, "Other/Unknown": 0.25}, {"year": 2016, "North America": 35.29, "Europe": 35.15, "Asia": 14.44, "Oceania": 4.79, "Africa": 8.32, "South America": 1.16, "Other/Unknown": 0.86}, {"year": 2017, "North America": 39.34, "Europe": 33.4, "Asia": 15.63, "Oceania": 6.31, "Africa": 2.57, "South America": 1.17, "Other/Unknown": 1.59}, {"year": 2018, "North America": 39.74, "Europe": 34.03, "Asia": 15.36, "Oceania": 4.83, "Africa": 2.41, "South America": 2.3, "Other/Unknown": 1.32}, {"year": 2019, "North America": 39.16, "Europe": 24.87, "Asia": 22.76, "Oceania": 5.38, "Africa": 4.03, "South America": 2.81, "Other/Unknown": 0.98}, {"year": 2020, "North America": 41.71, "Europe": 26.37, "Asia": 17.68, "Oceania": 6.29, "Africa": 5.86, "South America": 1.79, "Other/Unknown": 0.29}, {"year": 2021, "North America": 44.11, "Europe": 22.58, "Asia": 19.74, "Oceania": 4.1, "Africa": 4.46, "South America": 4.43, "Other/Unknown": 0.57}, {"year": 2022, "North America": 42.32, "Europe": 30.79, "Asia": 13.56, "Oceania": 5.26, "Africa": 4.66, "South America": 1.88, "Other/Unknown": 1.53}, {"year": 2023, "North America": 40.6, "Europe": 29.66, "Asia": 17.2, "Oceania": 1.24, "Africa": 4.41, "South America": 1.55, "Other/Unknown": 5.33}, {"year": 2024, "North America": 44.17, "Europe": 34.04, "Asia": 10.21, "Oceania": 0.08, "Africa": 2.72, "South America": 0.48, "Other/Unknown": 8.31}, {"year": 2025, "North America": 66.6, "Europe": 27.14, "Asia": 4.44, "Oceania": 0.03, "Africa": 1.01, "South America": 0.12, "Other/Unknown": 0.65}, {"year": 2026, "North America": 72.53, "Europe": 27.02, "Asia": 0.21, "Oceania": 0.0, "Africa": 0.06, "South America": 0.01, "Other/Unknown": 0.17}], "phylos": ["A", "B1", "B2", "C", "D", "E", "F", "G", "Unknown"], "ph_trend": [{"year": 2000, "A": 40, "B1": 67, "B2": 27, "C": 4, "D": 2, "E": 26, "F": 0, "G": 0, "Unknown": 1116}, {"year": 2001, "A": 19, "B1": 51, "B2": 11, "C": 1, "D": 2, "E": 16, "F": 2, "G": 1, "Unknown": 628}, {"year": 2002, "A": 43, "B1": 90, "B2": 31, "C": 6, "D": 24, "E": 52, "F": 5, "G": 4, "Unknown": 949}, {"year": 2003, "A": 35, "B1": 102, "B2": 27, "C": 7, "D": 16, "E": 27, "F": 0, "G": 2, "Unknown": 663}, {"year": 2004, "A": 15, "B1": 57, "B2": 34, "C": 1, "D": 13, "E": 23, "F": 2, "G": 3, "Unknown": 426}, {"year": 2005, "A": 33, "B1": 52, "B2": 51, "C": 5, "D": 14, "E": 39, "F": 2, "G": 3, "Unknown": 961}, {"year": 2006, "A": 36, "B1": 85, "B2": 61, "C": 6, "D": 26, "E": 131, "F": 8, "G": 7, "Unknown": 1650}, {"year": 2007, "A": 113, "B1": 152, "B2": 121, "C": 19, "D": 25, "E": 40, "F": 9, "G": 5, "Unknown": 1682}, {"year": 2008, "A": 112, "B1": 184, "B2": 113, "C": 9, "D": 31, "E": 36, "F": 9, "G": 10, "Unknown": 1777}, {"year": 2009, "A": 106, "B1": 203, "B2": 150, "C": 14, "D": 33, "E": 43, "F": 8, "G": 7, "Unknown": 3458}, {"year": 2010, "A": 195, "B1": 219, "B2": 220, "C": 14, "D": 74, "E": 53, "F": 18, "G": 14, "Unknown": 3992}, {"year": 2011, "A": 148, "B1": 259, "B2": 185, "C": 22, "D": 67, "E": 50, "F": 28, "G": 25, "Unknown": 3124}, {"year": 2012, "A": 354, "B1": 360, "B2": 397, "C": 28, "D": 141, "E": 217, "F": 98, "G": 44, "Unknown": 4771}, {"year": 2013, "A": 419, "B1": 614, "B2": 431, "C": 65, "D": 121, "E": 169, "F": 50, "G": 25, "Unknown": 9195}, {"year": 2014, "A": 688, "B1": 664, "B2": 560, "C": 91, "D": 209, "E": 257, "F": 79, "G": 57, "Unknown": 10136}, {"year": 2015, "A": 874, "B1": 706, "B2": 510, "C": 146, "D": 274, "E": 117, "F": 108, "G": 120, "Unknown": 15416}, {"year": 2016, "A": 872, "B1": 770, "B2": 714, "C": 173, "D": 419, "E": 279, "F": 147, "G": 127, "Unknown": 16894}, {"year": 2017, "A": 1482, "B1": 1185, "B2": 797, "C": 238, "D": 452, "E": 257, "F": 168, "G": 100, "Unknown": 20536}, {"year": 2018, "A": 1681, "B1": 973, "B2": 1103, "C": 228, "D": 536, "E": 265, "F": 220, "G": 134, "Unknown": 30315}, {"year": 2019, "A": 1400, "B1": 1280, "B2": 1347, "C": 264, "D": 651, "E": 104, "F": 216, "G": 70, "Unknown": 38494}, {"year": 2020, "A": 866, "B1": 667, "B2": 1531, "C": 148, "D": 494, "E": 48, "F": 163, "G": 50, "Unknown": 25206}, {"year": 2021, "A": 1083, "B1": 758, "B2": 620, "C": 141, "D": 355, "E": 33, "F": 84, "G": 65, "Unknown": 29703}, {"year": 2022, "A": 422, "B1": 293, "B2": 171, "C": 44, "D": 139, "E": 27, "F": 44, "G": 36, "Unknown": 30527}, {"year": 2023, "A": 227, "B1": 90, "B2": 109, "C": 36, "D": 86, "E": 21, "F": 26, "G": 0, "Unknown": 32229}, {"year": 2024, "A": 22, "B1": 14, "B2": 85, "C": 3, "D": 27, "E": 0, "F": 10, "G": 4, "Unknown": 23880}, {"year": 2025, "A": 30, "B1": 24, "B2": 17, "C": 2, "D": 10, "E": 0, "F": 4, "G": 2, "Unknown": 23778}, {"year": 2026, "A": 5, "B1": 2, "B2": 2, "C": 1, "D": 2, "E": 0, "F": 1, "G": 2, "Unknown": 16603}], "eco_keys": ["Commensal", "Non-commensal", "Unknown"], "eco_share": [{"year": 2000, "Commensal": 8.66, "Non-commensal": 4.29, "Unknown": 87.05}, {"year": 2001, "Commensal": 9.71, "Non-commensal": 4.38, "Unknown": 85.91}, {"year": 2002, "Commensal": 11.54, "Non-commensal": 9.63, "Unknown": 78.82}, {"year": 2003, "Commensal": 16.38, "Non-commensal": 8.19, "Unknown": 75.43}, {"year": 2004, "Commensal": 12.72, "Non-commensal": 13.07, "Unknown": 74.22}, {"year": 2005, "Commensal": 7.76, "Non-commensal": 9.4, "Unknown": 82.84}, {"year": 2006, "Commensal": 6.32, "Non-commensal": 11.59, "Unknown": 82.09}, {"year": 2007, "Commensal": 13.11, "Non-commensal": 9.23, "Unknown": 77.65}, {"year": 2008, "Commensal": 13.37, "Non-commensal": 8.72, "Unknown": 77.9}, {"year": 2009, "Commensal": 8.03, "Non-commensal": 5.99, "Unknown": 85.98}, {"year": 2010, "Commensal": 8.92, "Non-commensal": 7.9, "Unknown": 83.18}, {"year": 2011, "Commensal": 10.98, "Non-commensal": 9.08, "Unknown": 79.94}, {"year": 2012, "Commensal": 11.58, "Non-commensal": 13.99, "Unknown": 74.43}, {"year": 2013, "Commensal": 9.9, "Non-commensal": 7.18, "Unknown": 82.92}, {"year": 2014, "Commensal": 11.33, "Non-commensal": 9.12, "Unknown": 79.55}, {"year": 2015, "Commensal": 9.45, "Non-commensal": 6.18, "Unknown": 84.37}, {"year": 2016, "Commensal": 8.9, "Non-commensal": 8.27, "Unknown": 82.83}, {"year": 2017, "Commensal": 11.52, "Non-commensal": 7.04, "Unknown": 81.44}, {"year": 2018, "Commensal": 8.13, "Non-commensal": 6.37, "Unknown": 85.5}, {"year": 2019, "Commensal": 6.72, "Non-commensal": 5.45, "Unknown": 87.83}, {"year": 2020, "Commensal": 5.76, "Non-commensal": 7.84, "Unknown": 86.4}, {"year": 2021, "Commensal": 6.03, "Non-commensal": 3.52, "Unknown": 90.44}, {"year": 2022, "Commensal": 2.39, "Non-commensal": 1.32, "Unknown": 96.29}, {"year": 2023, "Commensal": 1.08, "Non-commensal": 0.74, "Unknown": 98.19}, {"year": 2024, "Commensal": 0.16, "Non-commensal": 0.52, "Unknown": 99.31}, {"year": 2025, "Commensal": 0.23, "Non-commensal": 0.14, "Unknown": 99.63}, {"year": 2026, "Commensal": 0.05, "Non-commensal": 0.04, "Unknown": 99.91}], "top_sts": ["ST131", "ST10", "ST11", "ST69", "ST38", "ST1193", "ST410", "ST167", "ST95", "ST73"], "st_trend": [{"year": 2000, "ST131": 1, "ST10": 12, "ST11": 21, "ST69": 0, "ST38": 0, "ST1193": 0, "ST410": 0, "ST167": 0, "ST95": 0, "ST73": 2}, {"year": 2001, "ST131": 0, "ST10": 7, "ST11": 13, "ST69": 0, "ST38": 0, "ST1193": 0, "ST410": 0, "ST167": 0, "ST95": 1, "ST73": 2}, {"year": 2002, "ST131": 2, "ST10": 12, "ST11": 46, "ST69": 5, "ST38": 1, "ST1193": 0, "ST410": 0, "ST167": 0, "ST95": 4, "ST73": 2}, {"year": 2003, "ST131": 2, "ST10": 16, "ST11": 22, "ST69": 1, "ST38": 1, "ST1193": 0, "ST410": 1, "ST167": 1, "ST95": 7, "ST73": 3}, {"year": 2004, "ST131": 5, "ST10": 0, "ST11": 21, "ST69": 3, "ST38": 1, "ST1193": 0, "ST410": 0, "ST167": 1, "ST95": 1, "ST73": 4}, {"year": 2005, "ST131": 18, "ST10": 14, "ST11": 35, "ST69": 3, "ST38": 4, "ST1193": 0, "ST410": 1, "ST167": 0, "ST95": 3, "ST73": 2}, {"year": 2006, "ST131": 31, "ST10": 6, "ST11": 121, "ST69": 3, "ST38": 3, "ST1193": 0, "ST410": 1, "ST167": 7, "ST95": 5, "ST73": 3}, {"year": 2007, "ST131": 44, "ST10": 23, "ST11": 33, "ST69": 4, "ST38": 4, "ST1193": 11, "ST410": 3, "ST167": 2, "ST95": 18, "ST73": 14}, {"year": 2008, "ST131": 30, "ST10": 43, "ST11": 19, "ST69": 4, "ST38": 4, "ST1193": 12, "ST410": 3, "ST167": 1, "ST95": 13, "ST73": 6}, {"year": 2009, "ST131": 47, "ST10": 33, "ST11": 25, "ST69": 8, "ST38": 5, "ST1193": 3, "ST410": 6, "ST167": 3, "ST95": 13, "ST73": 7}, {"year": 2010, "ST131": 75, "ST10": 56, "ST11": 44, "ST69": 13, "ST38": 7, "ST1193": 6, "ST410": 6, "ST167": 0, "ST95": 37, "ST73": 14}, {"year": 2011, "ST131": 89, "ST10": 26, "ST11": 37, "ST69": 12, "ST38": 12, "ST1193": 6, "ST410": 7, "ST167": 7, "ST95": 16, "ST73": 11}, {"year": 2012, "ST131": 179, "ST10": 76, "ST11": 169, "ST69": 17, "ST38": 37, "ST1193": 13, "ST410": 13, "ST167": 6, "ST95": 25, "ST73": 11}, {"year": 2013, "ST131": 257, "ST10": 100, "ST11": 125, "ST69": 22, "ST38": 37, "ST1193": 15, "ST410": 20, "ST167": 23, "ST95": 21, "ST73": 19}, {"year": 2014, "ST131": 296, "ST10": 152, "ST11": 214, "ST69": 32, "ST38": 39, "ST1193": 37, "ST410": 29, "ST167": 40, "ST95": 34, "ST73": 24}, {"year": 2015, "ST131": 260, "ST10": 231, "ST11": 61, "ST69": 48, "ST38": 53, "ST1193": 55, "ST410": 68, "ST167": 84, "ST95": 56, "ST73": 22}, {"year": 2016, "ST131": 313, "ST10": 158, "ST11": 130, "ST69": 76, "ST38": 119, "ST1193": 38, "ST410": 112, "ST167": 92, "ST95": 51, "ST73": 36}, {"year": 2017, "ST131": 448, "ST10": 309, "ST11": 125, "ST69": 121, "ST38": 84, "ST1193": 51, "ST410": 105, "ST167": 58, "ST95": 28, "ST73": 29}, {"year": 2018, "ST131": 567, "ST10": 251, "ST11": 104, "ST69": 120, "ST38": 142, "ST1193": 209, "ST410": 119, "ST167": 161, "ST95": 43, "ST73": 50}, {"year": 2019, "ST131": 455, "ST10": 331, "ST11": 33, "ST69": 173, "ST38": 149, "ST1193": 115, "ST410": 109, "ST167": 94, "ST95": 102, "ST73": 162}, {"year": 2020, "ST131": 433, "ST10": 177, "ST11": 8, "ST69": 206, "ST38": 93, "ST1193": 117, "ST410": 109, "ST167": 79, "ST95": 179, "ST73": 227}, {"year": 2021, "ST131": 336, "ST10": 223, "ST11": 0, "ST69": 105, "ST38": 95, "ST1193": 105, "ST410": 41, "ST167": 35, "ST95": 57, "ST73": 14}, {"year": 2022, "ST131": 97, "ST10": 95, "ST11": 0, "ST69": 37, "ST38": 34, "ST1193": 10, "ST410": 29, "ST167": 26, "ST95": 6, "ST73": 6}, {"year": 2023, "ST131": 55, "ST10": 34, "ST11": 12, "ST69": 19, "ST38": 44, "ST1193": 13, "ST410": 34, "ST167": 17, "ST95": 6, "ST73": 11}, {"year": 2024, "ST131": 23, "ST10": 3, "ST11": 0, "ST69": 13, "ST38": 8, "ST1193": 1, "ST410": 0, "ST167": 4, "ST95": 10, "ST73": 14}, {"year": 2025, "ST131": 12, "ST10": 1, "ST11": 0, "ST69": 1, "ST38": 4, "ST1193": 1, "ST410": 1, "ST167": 4, "ST95": 1, "ST73": 0}, {"year": 2026, "ST131": 0, "ST10": 0, "ST11": 0, "ST69": 0, "ST38": 0, "ST1193": 0, "ST410": 1, "ST167": 1, "ST95": 0, "ST73": 0}], "top_seros": ["O25:H4", "O157:H7", "O75:H5", "O101:H9", "O16:H5", "O8:H9", "O26:H11", "O101:H10"], "sero_trend": [{"year": 2000, "O25:H4": 1, "O157:H7": 21, "O75:H5": 1, "O101:H9": 0, "O16:H5": 0, "O8:H9": 0, "O26:H11": 22, "O101:H10": 1, "Other": 120}, {"year": 2001, "O25:H4": 0, "O157:H7": 14, "O75:H5": 0, "O101:H9": 1, "O16:H5": 0, "O8:H9": 0, "O26:H11": 20, "O101:H10": 0, "Other": 68}, {"year": 2002, "O25:H4": 2, "O157:H7": 47, "O75:H5": 0, "O101:H9": 1, "O16:H5": 0, "O8:H9": 0, "O26:H11": 17, "O101:H10": 1, "Other": 187}, {"year": 2003, "O25:H4": 2, "O157:H7": 20, "O75:H5": 0, "O101:H9": 2, "O16:H5": 0, "O8:H9": 0, "O26:H11": 20, "O101:H10": 0, "Other": 174}, {"year": 2004, "O25:H4": 5, "O157:H7": 21, "O75:H5": 0, "O101:H9": 0, "O16:H5": 0, "O8:H9": 0, "O26:H11": 18, "O101:H10": 0, "Other": 105}, {"year": 2005, "O25:H4": 14, "O157:H7": 37, "O75:H5": 0, "O101:H9": 1, "O16:H5": 0, "O8:H9": 1, "O26:H11": 25, "O101:H10": 1, "Other": 122}, {"year": 2006, "O25:H4": 26, "O157:H7": 122, "O75:H5": 1, "O101:H9": 4, "O16:H5": 2, "O8:H9": 2, "O26:H11": 30, "O101:H10": 4, "Other": 170}, {"year": 2007, "O25:H4": 36, "O157:H7": 32, "O75:H5": 12, "O101:H9": 0, "O16:H5": 8, "O8:H9": 8, "O26:H11": 17, "O101:H10": 1, "Other": 383}, {"year": 2008, "O25:H4": 25, "O157:H7": 23, "O75:H5": 13, "O101:H9": 0, "O16:H5": 1, "O8:H9": 2, "O26:H11": 29, "O101:H10": 1, "Other": 418}, {"year": 2009, "O25:H4": 44, "O157:H7": 28, "O75:H5": 4, "O101:H9": 3, "O16:H5": 2, "O8:H9": 1, "O26:H11": 24, "O101:H10": 2, "Other": 466}, {"year": 2010, "O25:H4": 72, "O157:H7": 44, "O75:H5": 5, "O101:H9": 2, "O16:H5": 4, "O8:H9": 3, "O26:H11": 21, "O101:H10": 2, "Other": 665}, {"year": 2011, "O25:H4": 79, "O157:H7": 37, "O75:H5": 8, "O101:H9": 8, "O16:H5": 10, "O8:H9": 8, "O26:H11": 89, "O101:H10": 4, "Other": 546}, {"year": 2012, "O25:H4": 165, "O157:H7": 171, "O75:H5": 11, "O101:H9": 16, "O16:H5": 11, "O8:H9": 7, "O26:H11": 37, "O101:H10": 15, "Other": 1217}, {"year": 2013, "O25:H4": 225, "O157:H7": 125, "O75:H5": 11, "O101:H9": 27, "O16:H5": 26, "O8:H9": 24, "O26:H11": 78, "O101:H10": 29, "Other": 1358}, {"year": 2014, "O25:H4": 258, "O157:H7": 213, "O75:H5": 27, "O101:H9": 58, "O16:H5": 33, "O8:H9": 39, "O26:H11": 37, "O101:H10": 28, "Other": 1930}, {"year": 2015, "O25:H4": 224, "O157:H7": 62, "O75:H5": 56, "O101:H9": 118, "O16:H5": 37, "O8:H9": 64, "O26:H11": 20, "O101:H10": 66, "Other": 2216}, {"year": 2016, "O25:H4": 287, "O157:H7": 128, "O75:H5": 45, "O101:H9": 71, "O16:H5": 39, "O8:H9": 97, "O26:H11": 65, "O101:H10": 50, "Other": 2748}, {"year": 2017, "O25:H4": 389, "O157:H7": 125, "O75:H5": 62, "O101:H9": 82, "O16:H5": 56, "O8:H9": 70, "O26:H11": 9, "O101:H10": 58, "Other": 3862}, {"year": 2018, "O25:H4": 502, "O157:H7": 105, "O75:H5": 211, "O101:H9": 131, "O16:H5": 77, "O8:H9": 99, "O26:H11": 7, "O101:H10": 131, "Other": 3930}, {"year": 2019, "O25:H4": 357, "O157:H7": 33, "O75:H5": 138, "O101:H9": 77, "O16:H5": 87, "O8:H9": 77, "O26:H11": 9, "O101:H10": 62, "Other": 4530}, {"year": 2020, "O25:H4": 332, "O157:H7": 8, "O75:H5": 136, "O101:H9": 68, "O16:H5": 104, "O8:H9": 49, "O26:H11": 9, "O101:H10": 47, "Other": 3248}, {"year": 2021, "O25:H4": 233, "O157:H7": 0, "O75:H5": 106, "O101:H9": 45, "O16:H5": 104, "O8:H9": 38, "O26:H11": 5, "O101:H10": 37, "Other": 2612}, {"year": 2022, "O25:H4": 65, "O157:H7": 0, "O75:H5": 11, "O101:H9": 17, "O16:H5": 38, "O8:H9": 17, "O26:H11": 0, "O101:H10": 34, "Other": 1015}, {"year": 2023, "O25:H4": 36, "O157:H7": 12, "O75:H5": 14, "O101:H9": 10, "O16:H5": 19, "O8:H9": 9, "O26:H11": 0, "O101:H10": 19, "Other": 476}, {"year": 2024, "O25:H4": 11, "O157:H7": 0, "O75:H5": 2, "O101:H9": 4, "O16:H5": 10, "O8:H9": 3, "O26:H11": 0, "O101:H10": 0, "Other": 138}, {"year": 2025, "O25:H4": 8, "O157:H7": 0, "O75:H5": 1, "O101:H9": 4, "O16:H5": 5, "O8:H9": 1, "O26:H11": 0, "O101:H10": 0, "Other": 70}, {"year": 2026, "O25:H4": 0, "O157:H7": 0, "O75:H5": 0, "O101:H9": 2, "O16:H5": 0, "O8:H9": 0, "O26:H11": 0, "O101:H10": 1, "Other": 12}], "top_chs": ["CH40-30", "CH11-54", "CH11-?", "CH35-27", "CH4-24", "CH12-82", "CH14-64", "CH4-32"], "ch_trend": [{"year": 2000, "CH40-30": 0, "CH11-54": 6, "CH11-?": 4, "CH35-27": 0, "CH4-24": 0, "CH12-82": 11, "CH14-64": 0, "CH4-32": 2, "Other": 143}, {"year": 2001, "CH40-30": 0, "CH11-54": 5, "CH11-?": 0, "CH35-27": 0, "CH4-24": 0, "CH12-82": 13, "CH14-64": 0, "CH4-32": 1, "Other": 84}, {"year": 2002, "CH40-30": 1, "CH11-54": 6, "CH11-?": 3, "CH35-27": 1, "CH4-24": 0, "CH12-82": 18, "CH14-64": 0, "CH4-32": 8, "Other": 219}, {"year": 2003, "CH40-30": 0, "CH11-54": 4, "CH11-?": 2, "CH35-27": 1, "CH4-24": 2, "CH12-82": 16, "CH14-64": 0, "CH4-32": 5, "Other": 188}, {"year": 2004, "CH40-30": 4, "CH11-54": 0, "CH11-?": 0, "CH35-27": 3, "CH4-24": 0, "CH12-82": 17, "CH14-64": 0, "CH4-32": 4, "Other": 121}, {"year": 2005, "CH40-30": 14, "CH11-54": 2, "CH11-?": 4, "CH35-27": 3, "CH4-24": 2, "CH12-82": 34, "CH14-64": 0, "CH4-32": 1, "Other": 141}, {"year": 2006, "CH40-30": 24, "CH11-54": 5, "CH11-?": 6, "CH35-27": 4, "CH4-24": 1, "CH12-82": 58, "CH14-64": 0, "CH4-32": 2, "Other": 261}, {"year": 2007, "CH40-30": 30, "CH11-54": 5, "CH11-?": 7, "CH35-27": 3, "CH4-24": 4, "CH12-82": 21, "CH14-64": 11, "CH4-32": 10, "Other": 406}, {"year": 2008, "CH40-30": 27, "CH11-54": 12, "CH11-?": 12, "CH35-27": 3, "CH4-24": 5, "CH12-82": 16, "CH14-64": 12, "CH4-32": 12, "Other": 413}, {"year": 2009, "CH40-30": 42, "CH11-54": 19, "CH11-?": 16, "CH35-27": 7, "CH4-24": 9, "CH12-82": 24, "CH14-64": 3, "CH4-32": 11, "Other": 444}, {"year": 2010, "CH40-30": 62, "CH11-54": 25, "CH11-?": 22, "CH35-27": 12, "CH4-24": 13, "CH12-82": 34, "CH14-64": 6, "CH4-32": 17, "Other": 627}, {"year": 2011, "CH40-30": 65, "CH11-54": 12, "CH11-?": 24, "CH35-27": 12, "CH4-24": 7, "CH12-82": 25, "CH14-64": 6, "CH4-32": 11, "Other": 627}, {"year": 2012, "CH40-30": 144, "CH11-54": 54, "CH11-?": 39, "CH35-27": 14, "CH4-24": 13, "CH12-82": 154, "CH14-64": 13, "CH4-32": 25, "Other": 1197}, {"year": 2013, "CH40-30": 214, "CH11-54": 71, "CH11-?": 52, "CH35-27": 20, "CH4-24": 28, "CH12-82": 76, "CH14-64": 16, "CH4-32": 69, "Other": 1361}, {"year": 2014, "CH40-30": 238, "CH11-54": 121, "CH11-?": 81, "CH35-27": 29, "CH4-24": 34, "CH12-82": 50, "CH14-64": 38, "CH4-32": 34, "Other": 2006}, {"year": 2015, "CH40-30": 207, "CH11-54": 209, "CH11-?": 144, "CH35-27": 46, "CH4-24": 71, "CH12-82": 17, "CH14-64": 58, "CH4-32": 54, "Other": 2072}, {"year": 2016, "CH40-30": 271, "CH11-54": 126, "CH11-?": 177, "CH35-27": 76, "CH4-24": 114, "CH12-82": 105, "CH14-64": 38, "CH4-32": 36, "Other": 2611}, {"year": 2017, "CH40-30": 380, "CH11-54": 261, "CH11-?": 166, "CH35-27": 120, "CH4-24": 107, "CH12-82": 83, "CH14-64": 50, "CH4-32": 98, "Other": 3474}, {"year": 2018, "CH40-30": 477, "CH11-54": 290, "CH11-?": 232, "CH35-27": 129, "CH4-24": 131, "CH12-82": 44, "CH14-64": 215, "CH4-32": 82, "Other": 3600}, {"year": 2019, "CH40-30": 332, "CH11-54": 246, "CH11-?": 195, "CH35-27": 166, "CH4-24": 126, "CH12-82": 25, "CH14-64": 120, "CH4-32": 142, "Other": 4020}, {"year": 2020, "CH40-30": 296, "CH11-54": 136, "CH11-?": 131, "CH35-27": 206, "CH4-24": 120, "CH12-82": 8, "CH14-64": 117, "CH4-32": 45, "Other": 2955}, {"year": 2021, "CH40-30": 225, "CH11-54": 188, "CH11-?": 88, "CH35-27": 109, "CH4-24": 56, "CH12-82": 0, "CH14-64": 107, "CH4-32": 104, "Other": 2334}, {"year": 2022, "CH40-30": 55, "CH11-54": 56, "CH11-?": 63, "CH35-27": 39, "CH4-24": 33, "CH12-82": 0, "CH14-64": 10, "CH4-32": 30, "Other": 903}, {"year": 2023, "CH40-30": 32, "CH11-54": 23, "CH11-?": 33, "CH35-27": 18, "CH4-24": 34, "CH12-82": 1, "CH14-64": 13, "CH4-32": 15, "Other": 427}, {"year": 2024, "CH40-30": 13, "CH11-54": 7, "CH11-?": 9, "CH35-27": 11, "CH4-24": 0, "CH12-82": 0, "CH14-64": 1, "CH4-32": 3, "Other": 124}, {"year": 2025, "CH40-30": 7, "CH11-54": 0, "CH11-?": 9, "CH35-27": 1, "CH4-24": 1, "CH12-82": 0, "CH14-64": 1, "CH4-32": 1, "Other": 69}, {"year": 2026, "CH40-30": 0, "CH11-54": 1, "CH11-?": 2, "CH35-27": 0, "CH4-24": 1, "CH12-82": 0, "CH14-64": 0, "CH4-32": 0, "Other": 11}], "top_sources": ["Unknown", "gastrointestinal", "clinical (unspecified)", "urinary", "animal/livestock", "food", "blood", "environmental"], "source_trend": [{"year": 2000, "Unknown": 500, "gastrointestinal": 192, "clinical (unspecified)": 16, "urinary": 7, "animal/livestock": 155, "food": 15, "blood": 47, "environmental": 131, "Other": 219}, {"year": 2001, "Unknown": 237, "gastrointestinal": 228, "clinical (unspecified)": 11, "urinary": 22, "animal/livestock": 43, "food": 7, "blood": 47, "environmental": 30, "Other": 106}, {"year": 2002, "Unknown": 316, "gastrointestinal": 171, "clinical (unspecified)": 15, "urinary": 19, "animal/livestock": 98, "food": 20, "blood": 50, "environmental": 11, "Other": 504}, {"year": 2003, "Unknown": 240, "gastrointestinal": 160, "clinical (unspecified)": 9, "urinary": 11, "animal/livestock": 167, "food": 9, "blood": 113, "environmental": 46, "Other": 124}, {"year": 2004, "Unknown": 151, "gastrointestinal": 107, "clinical (unspecified)": 12, "urinary": 13, "animal/livestock": 47, "food": 18, "blood": 103, "environmental": 25, "Other": 98}, {"year": 2005, "Unknown": 165, "gastrointestinal": 140, "clinical (unspecified)": 45, "urinary": 52, "animal/livestock": 56, "food": 23, "blood": 454, "environmental": 99, "Other": 126}, {"year": 2006, "Unknown": 289, "gastrointestinal": 231, "clinical (unspecified)": 75, "urinary": 377, "animal/livestock": 168, "food": 38, "blood": 74, "environmental": 272, "Other": 486}, {"year": 2007, "Unknown": 487, "gastrointestinal": 410, "clinical (unspecified)": 77, "urinary": 168, "animal/livestock": 443, "food": 111, "blood": 92, "environmental": 46, "Other": 332}, {"year": 2008, "Unknown": 762, "gastrointestinal": 484, "clinical (unspecified)": 134, "urinary": 121, "animal/livestock": 142, "food": 113, "blood": 125, "environmental": 60, "Other": 340}, {"year": 2009, "Unknown": 1523, "gastrointestinal": 771, "clinical (unspecified)": 215, "urinary": 176, "animal/livestock": 308, "food": 98, "blood": 206, "environmental": 226, "Other": 499}, {"year": 2010, "Unknown": 1910, "gastrointestinal": 610, "clinical (unspecified)": 216, "urinary": 325, "animal/livestock": 453, "food": 121, "blood": 312, "environmental": 168, "Other": 684}, {"year": 2011, "Unknown": 674, "gastrointestinal": 689, "clinical (unspecified)": 262, "urinary": 568, "animal/livestock": 191, "food": 83, "blood": 409, "environmental": 126, "Other": 906}, {"year": 2012, "Unknown": 856, "gastrointestinal": 1190, "clinical (unspecified)": 796, "urinary": 401, "animal/livestock": 532, "food": 182, "blood": 595, "environmental": 477, "Other": 1381}, {"year": 2013, "Unknown": 1270, "gastrointestinal": 1822, "clinical (unspecified)": 759, "urinary": 596, "animal/livestock": 539, "food": 476, "blood": 1189, "environmental": 448, "Other": 3990}, {"year": 2014, "Unknown": 2538, "gastrointestinal": 3098, "clinical (unspecified)": 1217, "urinary": 706, "animal/livestock": 1101, "food": 624, "blood": 1216, "environmental": 221, "Other": 2020}, {"year": 2015, "Unknown": 4569, "gastrointestinal": 4110, "clinical (unspecified)": 2207, "urinary": 787, "animal/livestock": 1255, "food": 456, "blood": 1195, "environmental": 395, "Other": 3297}, {"year": 2016, "Unknown": 4898, "gastrointestinal": 3753, "clinical (unspecified)": 2805, "urinary": 1159, "animal/livestock": 947, "food": 1203, "blood": 1218, "environmental": 644, "Other": 3768}, {"year": 2017, "Unknown": 6918, "gastrointestinal": 4026, "clinical (unspecified)": 2601, "urinary": 1535, "animal/livestock": 1774, "food": 2357, "blood": 1551, "environmental": 563, "Other": 3890}, {"year": 2018, "Unknown": 11244, "gastrointestinal": 6334, "clinical (unspecified)": 3242, "urinary": 2082, "animal/livestock": 2096, "food": 1868, "blood": 2644, "environmental": 749, "Other": 5196}, {"year": 2019, "Unknown": 10690, "gastrointestinal": 8822, "clinical (unspecified)": 3488, "urinary": 4693, "animal/livestock": 2555, "food": 2527, "blood": 2714, "environmental": 1163, "Other": 7174}, {"year": 2020, "Unknown": 6857, "gastrointestinal": 3711, "clinical (unspecified)": 2713, "urinary": 4443, "animal/livestock": 1784, "food": 2213, "blood": 2477, "environmental": 860, "Other": 4115}, {"year": 2021, "Unknown": 8776, "gastrointestinal": 4171, "clinical (unspecified)": 3778, "urinary": 2007, "animal/livestock": 2729, "food": 2317, "blood": 1818, "environmental": 1675, "Other": 5571}, {"year": 2022, "Unknown": 10173, "gastrointestinal": 2759, "clinical (unspecified)": 5248, "urinary": 2219, "animal/livestock": 1955, "food": 2724, "blood": 1538, "environmental": 1450, "Other": 3637}, {"year": 2023, "Unknown": 8520, "gastrointestinal": 4641, "clinical (unspecified)": 5563, "urinary": 1932, "animal/livestock": 2063, "food": 2730, "blood": 1363, "environmental": 2292, "Other": 3720}, {"year": 2024, "Unknown": 2232, "gastrointestinal": 6464, "clinical (unspecified)": 6211, "urinary": 1418, "animal/livestock": 2100, "food": 2282, "blood": 512, "environmental": 648, "Other": 2178}, {"year": 2025, "Unknown": 3111, "gastrointestinal": 7464, "clinical (unspecified)": 6228, "urinary": 1407, "animal/livestock": 1812, "food": 2027, "blood": 401, "environmental": 235, "Other": 1182}, {"year": 2026, "Unknown": 6696, "gastrointestinal": 1222, "clinical (unspecified)": 5062, "urinary": 682, "animal/livestock": 1320, "food": 1119, "blood": 135, "environmental": 53, "Other": 329}], "st131_trend": [{"year": 2000, "n": 1, "pct": 0.6}, {"year": 2001, "n": 0, "pct": 0.0}, {"year": 2002, "n": 2, "pct": 0.8}, {"year": 2003, "n": 2, "pct": 0.9}, {"year": 2004, "n": 5, "pct": 3.4}, {"year": 2005, "n": 18, "pct": 9.1}, {"year": 2006, "n": 31, "pct": 8.7}, {"year": 2007, "n": 44, "pct": 9.2}, {"year": 2008, "n": 30, "pct": 5.9}, {"year": 2009, "n": 47, "pct": 8.4}, {"year": 2010, "n": 75, "pct": 9.4}, {"year": 2011, "n": 89, "pct": 11.5}, {"year": 2012, "n": 179, "pct": 11.3}, {"year": 2013, "n": 257, "pct": 13.9}, {"year": 2014, "n": 296, "pct": 11.6}, {"year": 2015, "n": 260, "pct": 9.3}, {"year": 2016, "n": 313, "pct": 9.2}, {"year": 2017, "n": 448, "pct": 9.8}, {"year": 2018, "n": 567, "pct": 11.2}, {"year": 2019, "n": 455, "pct": 8.7}, {"year": 2020, "n": 433, "pct": 11.0}, {"year": 2021, "n": 336, "pct": 11.1}, {"year": 2022, "n": 97, "pct": 8.5}, {"year": 2023, "n": 55, "pct": 9.5}, {"year": 2024, "n": 23, "pct": 13.8}, {"year": 2025, "n": 12, "pct": 14.6}, {"year": 2026, "n": 0, "pct": 0.0}], "full_trend": [{"year": 2000, "n": 164, "pct": 12.8}, {"year": 2001, "n": 103, "pct": 14.1}, {"year": 2002, "n": 251, "pct": 20.8}, {"year": 2003, "n": 215, "pct": 24.5}, {"year": 2004, "n": 144, "pct": 25.1}, {"year": 2005, "n": 196, "pct": 16.9}, {"year": 2006, "n": 357, "pct": 17.8}, {"year": 2007, "n": 468, "pct": 21.6}, {"year": 2008, "n": 499, "pct": 21.9}, {"year": 2009, "n": 550, "pct": 13.7}, {"year": 2010, "n": 785, "pct": 16.4}, {"year": 2011, "n": 773, "pct": 19.8}, {"year": 2012, "n": 1574, "pct": 24.6}, {"year": 2013, "n": 1828, "pct": 16.5}, {"year": 2014, "n": 2541, "pct": 19.9}, {"year": 2015, "n": 2771, "pct": 15.2}, {"year": 2016, "n": 3371, "pct": 16.5}, {"year": 2017, "n": 4525, "pct": 17.9}, {"year": 2018, "n": 4984, "pct": 14.1}, {"year": 2019, "n": 5191, "pct": 11.8}, {"year": 2020, "n": 3879, "pct": 13.3}, {"year": 2021, "n": 2969, "pct": 9.0}, {"year": 2022, "n": 1124, "pct": 3.5}, {"year": 2023, "n": 580, "pct": 1.8}, {"year": 2024, "n": 164, "pct": 0.7}, {"year": 2025, "n": 82, "pct": 0.3}, {"year": 2026, "n": 15, "pct": 0.1}]};
+
+const PALETTE = ['#7c3aed','#3b82f6','#06b6d4','#f59e0b','#dc2626','#ec4899',
+                 '#14b8a6','#8b5cf6','#f97316','#0ea5e9','#84cc16','#a855f7'];
+const PHYLO_COLORS = {
+    'A':'#3b82f6','B1':'#60a5fa','B2':'#dc2626','D':'#ef4444',
+    'C':'#f59e0b','E':'#fbbf24','F':'#f59e0b','G':'#fcd34d','Unknown':'#cbd5e1'
+};
+const ECO_COLORS = { 'Commensal':'#0ea5e9', 'Non-commensal':'#f97316', 'Unknown':'#cbd5e1' };
+
+Chart.defaults.font.family = "'Inter', -apple-system, sans-serif";
+Chart.defaults.color = '#475569';
+Chart.defaults.plugins.legend.labels.boxWidth = 12;
+Chart.defaults.plugins.legend.labels.padding = 10;
+
+let yearMin = DATA.year_min;
+let yearMax = DATA.year_max;
+const charts = {};
+
+function inRange(y) { return y >= yearMin && y <= yearMax; }
+function filterSeries(s) { return s.filter(r => inRange(r.year)); }
+function shortLabel(s, n) { n = n || 22; s = String(s); return s.length <= n ? s : s.slice(0, n - 1) + '…'; }
+function hexA(hex, a) {
+    const n = parseInt(hex.slice(1), 16);
+    return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+}
+
+// ---- generic line/area chart ----
+function lineChart(id, rows, keys, colors, opts) {
+    opts = opts || {};
+    const labels = rows.map(r => r.year);
+    const datasets = keys.map(function(k, i) {
+        const c = colors[k] || (k === 'Other' ? '#cbd5e1' : PALETTE[i % PALETTE.length]);
+        return {
+            label: k,
+            data: rows.map(r => r[k] || 0),
+            backgroundColor: opts.fill ? hexA(c, 0.55) : 'transparent',
+            borderColor: opts.fill ? '#fff' : c,
+            stack: 'a', fill: !!opts.fill,
+            borderWidth: opts.fill ? 1 : 2, tension: 0.3,
+            pointRadius: opts.fill ? 0 : 2, pointHoverRadius: 5,
+        };
+    });
+    charts[id]?.destroy();
+    charts[id] = new Chart(document.getElementById(id), {
+        type: 'line',
+        data: { labels: labels, datasets: datasets },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+                legend: { position: 'top' },
+                tooltip: opts.pct ? { callbacks: {
+                    label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(1) + '%',
+                } } : {},
+            },
+            scales: {
+                x: { grid: { display: false } },
+                y: opts.pct
+                    ? { stacked: !!opts.stack, beginAtZero: true, max: 100,
+                        ticks: { callback: v => v + '%' }, grid: { color: '#f1f5f9' } }
+                    : { stacked: !!opts.stack, beginAtZero: true, grid: { color: '#f1f5f9' } },
+            },
+            elements: { point: { radius: opts.fill ? 0 : 2, hoverRadius: 5 } },
+        },
+    });
+}
+
+// ---- stat cards ----
+function renderStats() {
+    const row = document.getElementById('stat-row');
+    const withYear = DATA.total_with_year.toLocaleString();
+    const pct = (DATA.total_with_year / DATA.total_all * 100).toFixed(0);
+    const st131 = DATA.st131_trend.reduce((a, r) => a + r.n, 0).toLocaleString();
+    const fullPct = DATA.total_with_year
+        ? (DATA.n_full / DATA.total_with_year * 100).toFixed(1) + '%'
+        : '—';
+    const cards = [
+        { v: withYear, l: 'Genomes with year' },
+        { v: pct + '%', l: 'Year coverage' },
+        { v: DATA.year_min + '–' + DATA.year_max, l: 'Year range' },
+        { v: DATA.top_sts.length.toString(), l: 'Top STs tracked' },
+        { v: DATA.n_full.toLocaleString(), l: 'Typing-complete (' + fullPct + ')' },
+        { v: st131, l: 'ST131 genomes' },
+    ];
+    row.innerHTML = cards.map(c =>
+        '<div class="stat-card"><div class="value">' + c.v + '</div><div class="label">' + escLabel(c.l) + '</div></div>'
+    ).join('');
+}
+
+function escLabel(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// ---- section 1: geography & epidemic signal ----
+const REGION_COLORS = {};
+DATA.regions.forEach((r, i) => { REGION_COLORS[r] = PALETTE[i % PALETTE.length]; });
+
+function renderRegion() {
+    lineChart('chartRegion', filterSeries(DATA.region_share), DATA.regions, REGION_COLORS,
+              { fill: true, stack: true, pct: true });
+}
+
+function renderSt131() {
+    const rows = filterSeries(DATA.st131_trend);
+    charts.chartSt131?.destroy();
+    charts.chartSt131 = new Chart(document.getElementById('chartSt131'), {
+        type: 'line',
+        data: {
+            labels: rows.map(r => r.year),
+            datasets: [{
+                label: 'ST131 % of typed genomes',
+                data: rows.map(r => r.pct),
+                borderColor: '#dc2626',
+                backgroundColor: 'rgba(220,38,38,0.15)',
+                borderWidth: 2.5, pointRadius: 3, pointHoverRadius: 6,
+                tension: 0.3, fill: true,
+            }],
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { grid: { display: false } },
+                y: { beginAtZero: true, max: 100,
+                     ticks: { callback: v => v + '%' }, grid: { color: '#f1f5f9' } },
+            },
+        },
+    });
+}
+
+// ---- section 2: lineage composition ----
+function renderPhylo() {
+    lineChart('chartPhylo', filterSeries(DATA.ph_trend), DATA.phylos, PHYLO_COLORS,
+              { fill: true, stack: true });
+}
+
+function renderEco() {
+    lineChart('chartEco', filterSeries(DATA.eco_share), DATA.eco_keys, ECO_COLORS,
+              { fill: true, stack: true, pct: true });
+}
+
+function renderSt() {
+    lineChart('chartSt', filterSeries(DATA.st_trend), DATA.top_sts, {},
+              { fill: false });
+}
+
+function renderSero() {
+    const keys = DATA.top_seros.concat(['Other']);
+    lineChart('chartSero', filterSeries(DATA.sero_trend), keys, {},
+              { fill: true, stack: true });
+}
+
+function renderCh() {
+    const keys = DATA.top_chs.concat(['Other']);
+    lineChart('chartCh', filterSeries(DATA.ch_trend), keys, {},
+              { fill: true, stack: true });
+}
+
+// ---- section 3: sources & data quality ----
+function renderSource() {
+    const keys = DATA.top_sources.concat(['Other']);
+    lineChart('chartSource', filterSeries(DATA.source_trend), keys, {},
+              { fill: true, stack: true });
+}
+
+function renderFull() {
+    const rows = filterSeries(DATA.full_trend);
+    charts.chartFull?.destroy();
+    charts.chartFull = new Chart(document.getElementById('chartFull'), {
+        type: 'line',
+        data: {
+            labels: rows.map(r => r.year),
+            datasets: [{
+                label: 'Typing-complete % of genomes',
+                data: rows.map(r => r.pct),
+                borderColor: '#7c3aed',
+                backgroundColor: 'rgba(124,58,237,0.15)',
+                borderWidth: 2.5, pointRadius: 3, pointHoverRadius: 6,
+                tension: 0.3, fill: true,
+            }],
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { grid: { display: false } },
+                y: { beginAtZero: true, max: 100,
+                     ticks: { callback: v => v + '%' }, grid: { color: '#f1f5f9' } },
+            },
+        },
+    });
+}
+
+function renderTotals() {
+    const rows = filterSeries(DATA.totals);
+    charts.chartTotals?.destroy();
+    charts.chartTotals = new Chart(document.getElementById('chartTotals'), {
+        type: 'bar',
+        data: {
+            labels: rows.map(r => r.year),
+            datasets: [{
+                label: 'Genomes',
+                data: rows.map(r => r.n),
+                backgroundColor: 'rgba(124,58,237,0.75)',
+                hoverBackgroundColor: '#7c3aed',
+                borderRadius: 4,
+            }],
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { grid: { display: false } },
+                y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+            },
+        },
+    });
+}
+
+function renderAll() {
+    renderRegion();
+    renderSt131();
+    renderPhylo();
+    renderEco();
+    renderSt();
+    renderSero();
+    renderCh();
+    renderSource();
+    renderFull();
+    renderTotals();
+}
+
+// ---- year controls ----
+const yMinEl = document.getElementById('year-min');
+const yMaxEl = document.getElementById('year-max');
+const yLabel = document.getElementById('year-label');
+
+function updateLabel() { yLabel.textContent = yearMin + ' – ' + yearMax; }
+
+function onSlider() {
+    let a = parseInt(yMinEl.value);
+    let b = parseInt(yMaxEl.value);
+    if (a > b) { const t = a; a = b; b = t; }
+    yearMin = a; yearMax = b;
+    updateLabel();
+    renderAll();
+    pushUrl();
+}
+
+yMinEl.addEventListener('input', onSlider);
+yMaxEl.addEventListener('input', onSlider);
+
+// ---- URL sync (?from=&to=) ----
+function pushUrl() {
+    const p = new URLSearchParams();
+    if (yearMin !== DATA.year_min) p.set('from', yearMin);
+    if (yearMax !== DATA.year_max) p.set('to', yearMax);
+    const qs = p.toString();
+    history.replaceState(null, '', qs ? '?' + qs : location.pathname);
+}
+
+function readUrl() {
+    const p = new URLSearchParams(location.search);
+    const f = parseInt(p.get('from') || '');
+    const t = parseInt(p.get('to') || '');
+    if (!isNaN(f)) yMinEl.value = f;
+    if (!isNaN(t)) yMaxEl.value = t;
+    if (!isNaN(f) && !isNaN(t) && f <= t) {
+        yearMin = f; yearMax = t;
+    }
+}
+
+document.getElementById('reset-filters').addEventListener('click', () => {
+    yMinEl.value = DATA.year_min;
+    yMaxEl.value = DATA.year_max;
+    yearMin = DATA.year_min;
+    yearMax = DATA.year_max;
+    updateLabel();
+    renderAll();
+    pushUrl();
+});
+
+// ---- init ----
+renderStats();
+readUrl();
+updateLabel();
+renderAll();
+
+// ---- footer date stamp (client-side -- determinism law) ----
+(function () {
+    var el = document.getElementById('generated-at');
+    if (el) el.textContent = 'Updated ' + new Date().toISOString().slice(0, 10);
+})();
+
+</script>
+<style>
+.argus-nav .brand {
+    display: flex; align-items: center; gap: 16px;
+    text-decoration: none; flex-shrink: 0;
+}
+.argus-nav .brand-emoji {
+    font-size: 5.6em; line-height: 1;
+    filter: drop-shadow(0 0 14px #7c3aedaa); flex-shrink: 0;
+}
+.argus-nav .brand-text { display: flex; flex-direction: column; gap: 2px; }
+.argus-nav .brand-name {
+    font-weight: 900; font-size: 3.45em; letter-spacing: 2px;
+    color: var(--gold); line-height: 1;
+}
+.argus-nav .brand-tagline {
+    font-size: 1.0em; font-weight: 400; color: #94a3b8;
+    line-height: 1.15; max-width: 520px;
+}
+@media (max-width: 900px){.argus-nav .brand-tagline { max-width: 100%; }
+.argus-nav .brand-emoji { font-size: 2.4em; }
+.argus-nav .brand-name { font-size: 1.3em; }}
+
+/* ---- canonical sf-* footer (violet; gold ONLY via var(--gold)) ---- */
+.argus-footer { background: var(--navy); color: #94a3b8;
+    margin-top: 40px; padding: 0; text-align: left; font-size: 0.88em;
+    line-height: 1.6; border-top: 2px solid #7c3aed33; }
+.sf-wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+.sf-grid { display: grid; grid-template-columns: 1.35fr 1fr 1.1fr 1fr;
+    gap: 32px; padding: 46px 0 38px; }
+.sf-logo { font-size: 1.55em; font-weight: 900; color: var(--accent);
+    letter-spacing: 1.5px; margin-bottom: 10px; }
+.sf-fullname { color: #cbd5e1; font-weight: 600; line-height: 1.5;
+    margin-bottom: 12px; }
+.sf-mission { color: #94a3b8; margin-bottom: 12px; }
+.sf-affil { color: #64748b; font-size: 0.92em; margin-bottom: 14px; }
+.sf-star { display: inline-block; background: rgba(124,58,237,0.18);
+    border: 1px solid rgba(196,181,252,0.35); color: #c4b5fd;
+    padding: 7px 14px; border-radius: 8px; text-decoration: none;
+    font-weight: 700; font-size: 0.9em; transition: background 0.15s; }
+.sf-star:hover { background: rgba(124,58,237,0.35); }
+.sf-argus { margin-top: 12px; color: var(--gold); font-weight: 700;
+    font-size: 0.92em; }
+.sf-head { color: #c4b5fd; font-weight: 800; font-size: 0.78em;
+    text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 13px;
+    padding-bottom: 8px; border-bottom: 1px solid rgba(196,181,252,0.2); }
+.sf-col ul { list-style: none; margin: 0; padding: 0; }
+.sf-col li { margin-bottom: 9px; }
+.sf-col a { color: #cbd5e1; text-decoration: none; font-weight: 500;
+    border-bottom: 1px dotted rgba(203,213,225,0.3); transition: color 0.15s; }
+.sf-col a:hover { color: #c4b5fd; border-bottom-color: #c4b5fd; }
+.sf-note { color: #64748b; font-size: 0.88em; margin-top: 10px; }
+.sf-band { background: rgba(255,255,255,0.03);
+    border-top: 1px solid rgba(196,181,252,0.12); padding: 15px 0; }
+.sf-band strong { color: #c4b5fd; font-weight: 800; }
+.sf-band a { color: #c4b5fd; text-decoration: none; font-weight: 600; }
+.sf-band a:hover { text-decoration: underline; }
+.sf-bottom { border-top: 1px solid rgba(196,181,252,0.15); margin-top: 2px;
+    padding: 18px 0 26px; display: flex; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px 20px; align-items: baseline; }
+.sf-legal { color: #64748b; font-size: 0.9em; }
+.sf-legal a { color: #94a3b8; text-decoration: none; }
+.sf-legal a:hover { color: #c4b5fd; }
+@media (max-width: 900px){.sf-grid { grid-template-columns: 1fr 1fr; }}
+@media (max-width: 600px){.sf-grid { grid-template-columns: 1fr; }
+.sf-bottom { flex-direction: column; text-align: center; }}
+</style>
+</body>
+</html>

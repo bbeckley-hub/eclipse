@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About &#x2014; ECLIPSE</title>
+<meta name="description" content="About ECLIPSE — an open, integrated genomic resource for Escherichia coli surveillance: 431,592 genomes, MLST/phylogroup/serotype/CHTyper typing, AMR, virulence and plasmid layers, and a downloadable data bundle. Part of the ARGUS family.">
+<style>
+
+:root {
+    --gold: #d4af37;
+    --navy: #0a1628;
+    --accent: #7c3aed;
+    --accent-dark: #5b21b6;
+    --accent-light: #ede9fe;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 3px solid #7c3aed88; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ---- nav (canonical) ---- */
+.argus-nav {
+    background: var(--navy); color: white; padding: 20px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    position: sticky; top: 0; z-index: 100;
+    border-bottom: 2px solid #7c3aed44;
+}
+.argus-nav .brand {
+    display: flex; align-items: center; gap: 16px;
+    text-decoration: none; flex-shrink: 0;
+}
+.argus-nav .brand-emoji {
+    font-size: 5.6em; line-height: 1;
+    filter: drop-shadow(0 0 14px #7c3aedaa); flex-shrink: 0;
+}
+.argus-nav .brand-text { display: flex; flex-direction: column; gap: 2px; }
+.argus-nav .brand-name {
+    font-weight: 900; font-size: 3.45em; letter-spacing: 2px;
+    color: var(--gold); line-height: 1;
+}
+.argus-nav .brand-tagline {
+    font-size: 1.0em; font-weight: 400; color: #94a3b8;
+    line-height: 1.15; max-width: 520px;
+}
+.argus-nav .links { display: flex; gap: 3px; align-items: center; flex-wrap: wrap; }
+.argus-nav .links a {
+    color: #cbd5e1; text-decoration: none; padding: 7px 12px;
+    border-radius: 6px; font-size: 0.84em; font-weight: 500;
+    transition: all 0.15s; white-space: nowrap;
+}
+.argus-nav .links a:hover { background: rgba(255,255,255,0.08); color: white; }
+.argus-nav .links a.active {
+    background: var(--accent); color: white; font-weight: 700;
+    box-shadow: 0 3px 10px #7c3aed66;
+}
+
+/* ---- hero ---- */
+.page-header {
+    background:
+        radial-gradient(circle at 20% 25%, #7c3aed26 0%, transparent 55%),
+        radial-gradient(circle at 80% 75%, rgba(30,27,75,0.55) 0%, transparent 50%),
+        linear-gradient(135deg, #0a1628 0%, #2e1065 55%, #1e1b4b 100%);
+    color: white; padding: 44px 32px 36px;
+    position: relative; overflow: hidden;
+}
+.page-header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 36px 36px;
+    opacity: 0.6; pointer-events: none;
+}
+.page-header .inner { position: relative; z-index: 1; max-width: 1400px; }
+.page-header .module-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.78em; font-weight: 800; letter-spacing: 1.5px;
+    text-transform: uppercase; color: #c4b5fd;
+    padding: 5px 14px; border-radius: 20px;
+    background: #7c3aed22; border: 1px solid #7c3aed44;
+    margin-bottom: 12px;
+}
+.page-header h1 {
+    font-size: 2.6em; margin-bottom: 6px; font-weight: 900;
+    letter-spacing: -0.5px; line-height: 1.1;
+}
+.page-header .subtitle { color: #cbd5e1; font-size: 1.05em; margin-bottom: 26px; }
+.stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px; max-width: 1400px;
+}
+.stat-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px; padding: 14px 16px;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s;
+}
+.stat-card:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: #7c3aed66; transform: translateY(-2px);
+}
+.stat-card.highlight { background: #7c3aed33; border-color: #7c3aed88; }
+.stat-card .value {
+    font-size: 1.65em; font-weight: 900;
+    color: #c4b5fd; line-height: 1.1; letter-spacing: -0.5px;
+}
+.stat-card.highlight .value { color: #f5f3ff; }
+.stat-card .label {
+    font-size: 0.74em; color: #cbd5e1;
+    text-transform: uppercase; letter-spacing: 0.6px;
+    margin-top: 4px; font-weight: 600;
+}
+
+main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
+
+/* ---- note block (How to read this page) ---- */
+.note-block { background: var(--card); border: 1px solid var(--border);
+    border-left: 5px solid var(--gold); border-radius: 12px;
+    padding: 18px 22px; margin: 36px 0 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.note-block h3 { font-size: 1em; margin-bottom: 8px; color: var(--accent-dark); }
+.note-block p { margin: 6px 0; font-size: 0.9em; color: #334155; }
+.note-block code { background: var(--accent-light); color: var(--accent-dark);
+    font-weight: 800; padding: 1px 6px; border-radius: 4px; font-size: 0.92em;
+    font-family: 'SF Mono', Monaco, monospace; }
+.note-block .warn { background: #fffbeb; border: 1px solid #fde68a;
+    color: #78350f; border-radius: 8px; padding: 10px 14px; margin-top: 10px; }
+
+/* ---- canonical sf-* footer (violet; gold ONLY via var(--gold)) ---- */
+.argus-footer { background: var(--navy); color: #94a3b8;
+    margin-top: 40px; padding: 0; text-align: left; font-size: 0.88em;
+    line-height: 1.6; border-top: 2px solid #7c3aed33; }
+.sf-wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+.sf-grid { display: grid; grid-template-columns: 1.35fr 1fr 1.1fr 1fr;
+    gap: 32px; padding: 46px 0 38px; }
+.sf-logo { font-size: 1.55em; font-weight: 900; color: var(--accent);
+    letter-spacing: 1.5px; margin-bottom: 10px; }
+.sf-fullname { color: #cbd5e1; font-weight: 600; line-height: 1.5;
+    margin-bottom: 12px; }
+.sf-mission { color: #94a3b8; margin-bottom: 12px; }
+.sf-affil { color: #64748b; font-size: 0.92em; margin-bottom: 14px; }
+.sf-star { display: inline-block; background: rgba(124,58,237,0.18);
+    border: 1px solid rgba(196,181,252,0.35); color: #c4b5fd;
+    padding: 7px 14px; border-radius: 8px; text-decoration: none;
+    font-weight: 700; font-size: 0.9em; transition: background 0.15s; }
+.sf-star:hover { background: rgba(124,58,237,0.35); }
+.sf-argus { margin-top: 12px; color: var(--gold); font-weight: 700;
+    font-size: 0.92em; }
+.sf-head { color: #c4b5fd; font-weight: 800; font-size: 0.78em;
+    text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 13px;
+    padding-bottom: 8px; border-bottom: 1px solid rgba(196,181,252,0.2); }
+.sf-col ul { list-style: none; margin: 0; padding: 0; }
+.sf-col li { margin-bottom: 9px; }
+.sf-col a { color: #cbd5e1; text-decoration: none; font-weight: 500;
+    border-bottom: 1px dotted rgba(203,213,225,0.3); transition: color 0.15s; }
+.sf-col a:hover { color: #c4b5fd; border-bottom-color: #c4b5fd; }
+.sf-note { color: #64748b; font-size: 0.88em; margin-top: 10px; }
+.sf-band { background: rgba(255,255,255,0.03);
+    border-top: 1px solid rgba(196,181,252,0.12); padding: 15px 0; }
+.sf-band strong { color: #c4b5fd; font-weight: 800; }
+.sf-band a { color: #c4b5fd; text-decoration: none; font-weight: 600; }
+.sf-band a:hover { text-decoration: underline; }
+.sf-bottom { border-top: 1px solid rgba(196,181,252,0.15); margin-top: 2px;
+    padding: 18px 0 26px; display: flex; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px 20px; align-items: baseline; }
+.sf-legal { color: #64748b; font-size: 0.9em; }
+.sf-legal a { color: #94a3b8; text-decoration: none; }
+.sf-legal a:hover { color: #c4b5fd; }
+
+.sr-only {
+    position: absolute; width: 1px; height: 1px;
+    padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* ---- responsive (chrome) ---- */
+@media (max-width: 1100px) {
+    .argus-nav .brand-emoji { font-size: 3.4em; }
+    .argus-nav .brand-name { font-size: 2.2em; }
+}
+@media (max-width: 900px) {
+    .argus-nav { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .argus-nav .brand-tagline { max-width: 100%; }
+    .argus-nav .brand-emoji { font-size: 2.4em; }
+    .argus-nav .brand-name { font-size: 1.3em; }
+    .sf-grid { grid-template-columns: 1fr 1fr; }
+    .stat-card .value { font-size: 1.35em; }
+}
+@media (max-width: 700px) {
+    .controls { flex-direction: column; align-items: stretch; }
+}
+@media (max-width: 600px) {
+    .sf-grid { grid-template-columns: 1fr; }
+    .sf-bottom { flex-direction: column; text-align: center; }
+}
+
+/* ---- hero extras (same pattern as the CLI manual page) ---- */
+.hero-tag {
+    display: inline-block;
+    background: #7c3aed22;
+    color: #ddd6fe;
+    padding: 6px 18px; border-radius: 20px;
+    font-size: 0.85em; font-weight: 700;
+    letter-spacing: 0.5px;
+    border: 1px solid #7c3aed66;
+    margin-top: 2px;
+}
+.hero-cta {
+    margin-top: 24px;
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+}
+.hero-cta a {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 24px; border-radius: 10px;
+    text-decoration: none; font-weight: 800; font-size: 0.95em;
+    transition: all 0.18s; letter-spacing: 0.3px;
+}
+.hero-cta a.primary { background: var(--accent); color: #ffffff; }
+.hero-cta a.primary:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px #7c3aed55;
+}
+.hero-cta a.secondary {
+    background: rgba(255,255,255,0.08); color: #ddd6fe;
+    border: 2px solid #7c3aed77;
+}
+.hero-cta a.secondary:hover { background: #7c3aed33; color: #ffffff; transform: translateY(-2px); }
+
+/* ---- quote banner ---- */
+.quote-banner {
+    background:
+        radial-gradient(circle at 30% 40%, #7c3aed1f 0%, transparent 55%),
+        linear-gradient(135deg, #0a1628 0%, #1e293b 100%);
+    color: white; padding: 56px 32px 44px;
+    text-align: center; position: relative; overflow: hidden;
+    border-top: 1px solid #7c3aed33;
+    border-bottom: 1px solid #7c3aed33;
+}
+.quote-banner::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 40px 40px; opacity: 0.25; pointer-events: none;
+}
+.quote-banner .quote-inner {
+    position: relative; max-width: 900px; margin: 0 auto; z-index: 1;
+    min-height: 150px; display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+}
+.quote-banner .quote-mark {
+    font-size: 3.2em; line-height: 1;
+    color: rgba(196,181,253,0.4); font-family: Georgia, serif;
+    display: block; margin-bottom: -10px;
+}
+.quote-banner .quote-text {
+    font-size: 1.35em; font-style: italic; color: #f8fafc;
+    line-height: 1.55; font-weight: 300;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    max-width: 780px; margin-bottom: 18px;
+}
+.quote-banner .quote-author {
+    font-size: 0.92em; color: #c4b5fd; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.quote-banner .quote-dots {
+    position: relative; z-index: 1; display: flex;
+    justify-content: center; gap: 6px; margin-top: 22px;
+    flex-wrap: wrap; max-width: 600px;
+    margin-left: auto; margin-right: auto;
+}
+.quote-banner .quote-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(255,255,255,0.15); transition: all 0.3s ease;
+}
+.quote-banner .quote-dot.active { background: #c4b5fd; width: 20px; border-radius: 3px; }
+.quote-banner.fading .quote-text,
+.quote-banner.fading .quote-author { opacity: 0; transform: translateY(-6px); }
+
+/* ---- main column ---- */
+main { max-width: 980px; margin: 0 auto; padding: 50px 32px 60px; }
+
+.about-section {
+    background: var(--card); border-radius: 14px;
+    padding: 34px 40px; margin-bottom: 24px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.about-section h2 {
+    font-size: 1.55em; color: var(--navy); margin-bottom: 18px;
+    display: flex; align-items: center; gap: 12px;
+    padding-bottom: 12px; border-bottom: 3px solid var(--accent);
+    font-weight: 800;
+}
+.about-section h3 {
+    font-size: 1.1em; color: #334155;
+    margin: 22px 0 10px; font-weight: 700;
+}
+.about-section p { color: #475569; margin-bottom: 14px; font-size: 1.0em; }
+.about-section ul, .about-section ol { margin: 8px 0 16px 24px; color: #475569; }
+.about-section li { margin-bottom: 8px; line-height: 1.65; }
+.about-section code {
+    background: #f1f5f9; padding: 2px 7px; border-radius: 5px;
+    font-family: 'SF Mono', Monaco, monospace; font-size: 0.88em;
+    color: #334155; border: 1px solid #e2e8f0;
+}
+.about-section a {
+    color: #6d28d9; text-decoration: none; font-weight: 600;
+    border-bottom: 1px dotted #6d28d9;
+}
+.about-section a:hover { color: var(--accent-dark); border-bottom-color: var(--accent-dark); }
+
+.lead {
+    font-size: 1.08em; color: #334155;
+    line-height: 1.75; margin-bottom: 18px;
+}
+
+/* ---- ECLIPSE metaphor panel ---- */
+.metaphor-panel {
+    background:
+        radial-gradient(circle at 20% 30%, rgba(196,181,253,0.12) 0%, transparent 60%),
+        linear-gradient(135deg, #0a1628 0%, #1e1b4b 50%, #2e1065 100%);
+    color: white; border-radius: 16px; padding: 40px 44px;
+    margin-bottom: 24px; position: relative; overflow: hidden;
+    border: 1px solid rgba(196,181,253,0.25);
+    box-shadow: 0 20px 60px rgba(46,16,101,0.35);
+}
+.metaphor-panel::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(196,181,253,0.12) 1px, transparent 1px);
+    background-size: 30px 30px; opacity: 0.5; pointer-events: none;
+}
+.metaphor-panel .mp-eyebrow {
+    position: relative; z-index: 1;
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.78em; font-weight: 800; letter-spacing: 1.5px;
+    text-transform: uppercase; color: #c4b5fd;
+    padding: 5px 14px; border-radius: 20px;
+    background: #7c3aed33;
+    border: 1px solid rgba(196,181,253,0.4);
+    margin-bottom: 16px;
+}
+.metaphor-panel .mp-quote {
+    position: relative; z-index: 1;
+    font-size: 1.5em; font-weight: 300; font-style: italic;
+    color: #f0fdfa; line-height: 1.5;
+    margin-bottom: 20px; max-width: 800px;
+    letter-spacing: 0.2px;
+}
+.metaphor-panel .mp-quote strong { font-weight: 700; color: #c4b5fd; }
+.metaphor-panel .mp-body {
+    position: relative; z-index: 1;
+    color: #cbd5e1; font-size: 1.0em; line-height: 1.75;
+    max-width: 800px;
+}
+.metaphor-panel .mp-body strong { color: #f8fafc; }
+.metaphor-panel .mp-body em { color: #c4b5fd; font-style: normal; font-weight: 600; }
+.metaphor-panel .mp-body p { margin-bottom: 14px; }
+.metaphor-panel .mp-credit {
+    position: relative; z-index: 1;
+    margin-top: 20px; padding-top: 18px;
+    border-top: 1px solid rgba(196,181,253,0.2);
+    color: #94a3b8; font-size: 0.86em;
+    font-weight: 600; letter-spacing: 0.3px;
+}
+
+/* ---- ARGUS panel ---- */
+.argus-panel {
+    background: linear-gradient(135deg, #0a1628 0%, #1e1b4b 60%, #2e1065 100%);
+    color: white; border-radius: 16px; padding: 34px 40px;
+    margin-bottom: 24px; border: 1px solid rgba(212,175,55,0.3);
+    position: relative; overflow: hidden;
+    box-shadow: 0 12px 40px rgba(10,22,40,0.25);
+}
+.argus-panel::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(212,175,55,0.12) 1px, transparent 1px);
+    background-size: 32px 32px; opacity: 0.5; pointer-events: none;
+}
+.argus-panel .argus-header {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; gap: 20px;
+    margin-bottom: 20px; padding-bottom: 18px;
+    border-bottom: 2px solid rgba(212,175,55,0.3);
+}
+.argus-panel .argus-eye {
+    font-size: 3.2em; line-height: 1;
+    filter: drop-shadow(0 0 16px rgba(212,175,55,0.6)); flex-shrink: 0;
+}
+.argus-panel .argus-title-block h2 {
+    font-size: 1.8em; font-weight: 900; color: var(--gold);
+    letter-spacing: 2px; margin-bottom: 2px;
+    border: none; padding: 0; display: block;
+}
+.argus-panel .argus-title-block .argus-tagline {
+    font-size: 0.92em; color: #cbd5e1;
+    font-weight: 500; letter-spacing: 0.3px;
+}
+.argus-panel > p {
+    position: relative; z-index: 1;
+    color: #cbd5e1; font-size: 0.98em;
+    line-height: 1.7; margin-bottom: 14px;
+}
+.argus-panel > p strong { color: #f8fafc; }
+.argus-grid {
+    position: relative; z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px; margin-top: 22px;
+}
+.pathogen-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 16px 18px;
+    text-decoration: none; color: inherit;
+    transition: all 0.2s; display: flex;
+    flex-direction: column; gap: 8px; position: relative;
+}
+.pathogen-card:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: var(--pc, var(--gold));
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+.pathogen-card.current {
+    background: #7c3aed2e;
+    border-color: #7c3aed99;
+    box-shadow: 0 0 0 1px #7c3aed4d inset;
+}
+.pathogen-card .pc-top { display: flex; align-items: center; gap: 10px; }
+.pathogen-card .pc-emoji { font-size: 1.6em; line-height: 1; }
+.pathogen-card .pc-name {
+    font-weight: 900; font-size: 1.05em;
+    letter-spacing: 1px; color: var(--pc, var(--gold));
+}
+.pathogen-card .pc-pathogen {
+    font-size: 0.8em; color: #94a3b8;
+    font-style: italic; line-height: 1.3;
+}
+.pathogen-card .pc-status {
+    display: inline-block; padding: 3px 10px; border-radius: 12px;
+    font-size: 0.68em; font-weight: 800;
+    letter-spacing: 0.6px; text-transform: uppercase;
+    align-self: flex-start; margin-top: 4px;
+}
+.pc-status.live      { background: #16a34a; color: #052e16; }
+.pc-status.progress  { background: #f59e0b; color: #451a03; }
+.pc-status.planned   { background: rgba(148,163,184,0.25); color: #cbd5e1; }
+
+.argus-footnote {
+    position: relative; z-index: 1;
+    margin-top: 20px; padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    color: #94a3b8; font-size: 0.88em;
+    font-style: italic; line-height: 1.6;
+}
+
+/* ---- feature grid ---- */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px; margin-top: 20px;
+}
+.feature-card {
+    background: #f8fafc; border-radius: 12px;
+    padding: 22px 20px; border: 1px solid var(--border);
+    transition: all 0.2s;
+}
+.feature-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+    border-color: var(--accent);
+}
+.feature-card .f-icon {
+    font-size: 1.9em; display: block; margin-bottom: 10px; line-height: 1;
+}
+.feature-card h4 {
+    color: var(--navy); font-size: 1.05em;
+    margin-bottom: 6px; font-weight: 700;
+}
+.feature-card p { color: var(--muted); font-size: 0.9em; margin: 0; line-height: 1.55; }
+
+/* ---- stat callouts ---- */
+.stat-callout {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px; margin: 20px 0 10px;
+}
+.stat-callout .s {
+    background: linear-gradient(135deg, var(--navy) 0%, #2e1065 100%);
+    color: white; padding: 18px 14px; border-radius: 10px; text-align: center;
+}
+.stat-callout .s .s-num {
+    font-size: 1.9em; font-weight: 800; color: #c4b5fd;
+    display: block; line-height: 1.1; margin-bottom: 4px;
+}
+.stat-callout .s .s-lbl {
+    font-size: 0.78em; color: #94a3b8;
+    text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;
+}
+
+/* ---- release callout ---- */
+.release-callout {
+    background: linear-gradient(135deg, #ede9fe 0%, #f5f3ff 100%);
+    border-left: 6px solid var(--accent);
+    border-radius: 12px; padding: 22px 26px;
+    margin: 20px 0 10px; color: #4c1d95;
+}
+.release-callout .rc-label {
+    font-size: 0.78em; font-weight: 900; color: var(--accent-dark);
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 8px; display: flex; align-items: center; gap: 8px;
+}
+.release-callout .rc-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px; margin-top: 12px;
+}
+.release-callout .rc-item {
+    background: rgba(255,255,255,0.75); border: 1px solid #ddd6fe;
+    border-radius: 10px; padding: 14px 16px;
+    font-size: 0.92em; line-height: 1.55; color: #4c1d95;
+}
+.release-callout .rc-item strong { color: #2e1065; }
+
+/* ---- roadmap ---- */
+.roadmap-list { list-style: none; margin-left: 0; padding-left: 0; }
+.roadmap-list li {
+    padding: 12px 16px 12px 42px;
+    background: #f8fafc; border-radius: 8px;
+    margin-bottom: 8px; border-left: 4px solid var(--border);
+    font-size: 0.95em; position: relative; color: #475569;
+}
+.roadmap-list li::before {
+    content: '\25CB'; position: absolute; left: 16px; top: 50%;
+    transform: translateY(-50%); color: #cbd5e1;
+    font-weight: 700; font-size: 1.1em;
+}
+.roadmap-list li.done { border-left-color: #16a34a; background: #f0fdf4; color: #065f46; }
+.roadmap-list li.done::before { content: '\2713'; color: #16a34a; }
+.roadmap-list li.current { border-left-color: var(--accent); background: var(--accent-light); color: var(--accent-dark); }
+.roadmap-list li.current::before { content: '\25B6'; color: var(--accent); }
+.roadmap-list li strong { color: inherit; }
+.roadmap-list li .badge {
+    display: inline-block; padding: 2px 10px; border-radius: 10px;
+    font-size: 0.75em; font-weight: 700;
+    background: rgba(0,0,0,0.06); margin-left: 6px;
+}
+.roadmap-list li.done .badge { background: #d1fae5; color: #065f46; }
+.roadmap-list li.current .badge { background: #ddd6fe; color: var(--accent-dark); }
+
+/* ---- methods list ---- */
+.method-list { list-style: none; margin-left: 0; padding-left: 0; }
+.method-list li {
+    padding: 12px 16px; background: #f8fafc;
+    border-radius: 8px; margin-bottom: 8px;
+    border-left: 4px solid var(--accent); font-size: 0.95em;
+}
+.method-list li strong { color: var(--navy); }
+.method-list li .tool {
+    color: #64748b; font-family: 'SF Mono', Monaco, monospace;
+    font-size: 0.88em; background: white; padding: 1px 6px;
+    border-radius: 4px; border: 1px solid #e2e8f0; margin-left: 6px;
+}
+
+/* ---- tool cards ---- */
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px; margin: 14px 0 24px;
+}
+.tool-card {
+    display: flex; flex-direction: column;
+    background: #f8fafc; border-radius: 12px;
+    padding: 18px 18px 16px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    text-decoration: none; color: inherit;
+    transition: all 0.18s; position: relative;
+}
+.tool-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+    border-left-color: var(--accent-dark);
+    background: #ffffff;
+}
+.tool-card .tool-name {
+    font-size: 1.02em; font-weight: 800;
+    color: var(--navy); margin-bottom: 6px;
+    display: flex; align-items: center; gap: 6px;
+}
+.tool-card .tool-name::after {
+    content: '\2197'; font-size: 0.85em; color: var(--muted);
+    transition: color 0.15s;
+}
+.tool-card:hover .tool-name::after { color: var(--accent-dark); }
+.tool-card .tool-desc {
+    font-size: 0.86em; color: #475569;
+    line-height: 1.5; margin-bottom: 10px; flex-grow: 1;
+}
+.tool-card .tool-meta {
+    font-size: 0.76em; color: var(--muted);
+    font-family: 'SF Mono', Monaco, monospace;
+    padding-top: 8px; border-top: 1px solid var(--border);
+}
+
+/* ---- team ---- */
+.team-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px; margin-top: 14px;
+}
+.team-card {
+    background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+    border-radius: 12px; padding: 24px 22px;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--accent);
+}
+.team-card .t-name { font-size: 1.15em; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+.team-card .t-role {
+    font-size: 0.82em; font-weight: 700; color: var(--accent-dark);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px;
+}
+.team-card .t-aff { font-size: 0.9em; color: #475569; line-height: 1.55; margin-bottom: 10px; }
+.team-card .t-links { font-size: 0.88em; }
+.team-card .t-links a {
+    color: #6d28d9; text-decoration: none;
+    font-weight: 600; margin-right: 10px; border: none;
+}
+.team-card .t-links a:hover { color: var(--accent-dark); }
+
+/* ---- citation ---- */
+.cite-primary {
+    background: linear-gradient(135deg, #ede9fe 0%, #f5f3ff 100%);
+    border-left: 6px solid var(--accent);
+    border-radius: 12px; padding: 22px 26px;
+    margin-bottom: 18px; color: #4c1d95;
+}
+.cite-primary .cp-label {
+    font-size: 0.78em; font-weight: 900; color: var(--accent-dark);
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 8px; display: flex; align-items: center; gap: 8px;
+}
+.cite-primary .cp-text { font-size: 1.0em; color: #4c1d95; line-height: 1.7; margin-bottom: 12px; font-weight: 500; }
+.cite-primary .cp-links a {
+    display: inline-block; padding: 8px 16px;
+    background: var(--accent); color: white;
+    border-radius: 8px; text-decoration: none;
+    font-weight: 800; font-size: 0.88em;
+    margin-right: 10px; border: none;
+}
+.cite-primary .cp-links a.ghost {
+    background: white; color: var(--accent-dark);
+    border: 2px solid var(--accent);
+}
+.cite-primary .cp-links a:hover { transform: translateY(-1px); }
+
+.cite-note {
+    background: #f8fafc; border-radius: 10px;
+    padding: 18px 22px; border-left: 4px solid #cbd5e1;
+    color: #475569; font-size: 0.94em; line-height: 1.7;
+}
+.cite-note strong { color: var(--navy); }
+.cite-note code {
+    background: white; padding: 2px 7px; border-radius: 4px;
+    font-family: 'SF Mono', Monaco, monospace;
+    font-size: 0.85em; border: 1px solid #e2e8f0;
+}
+.cite-note a {
+    color: #6d28d9; text-decoration: none;
+    font-weight: 700; border-bottom: 1px dotted #6d28d9;
+}
+
+/* ---- acknowledgement ---- */
+.ack-block {
+    background: linear-gradient(135deg, #ede9fe 0%, #f5f3ff 100%);
+    border-left: 6px solid var(--accent);
+    border-radius: 12px; padding: 22px 26px; color: #4c1d95;
+}
+.ack-block h3 { color: var(--accent-dark); margin: 0 0 12px; font-size: 1.1em; }
+.ack-block p { color: #5b21b6; font-size: 0.94em; margin-bottom: 10px; line-height: 1.7; }
+.ack-block ul { color: #5b21b6; margin: 8px 0 4px 22px; }
+.ack-block li { margin-bottom: 6px; font-size: 0.94em; }
+.ack-block code { background: rgba(255,255,255,0.7); border: none; }
+
+/* ---- support (violet gradient closer) ---- */
+.support-section {
+    background: linear-gradient(135deg, #0a1628 0%, #2e1065 100%);
+    color: white; border-radius: 14px; padding: 32px 36px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(196,181,253,0.25);
+    position: relative; overflow: hidden;
+}
+.support-section::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(196,181,253,0.1) 1px, transparent 1px);
+    background-size: 30px 30px; opacity: 0.4; pointer-events: none;
+}
+.support-section h2 {
+    color: #c4b5fd;
+    border-bottom-color: rgba(196,181,253,0.3);
+    position: relative; z-index: 1;
+}
+.support-section > p {
+    color: #cbd5e1; font-size: 1.05em;
+    line-height: 1.75; position: relative; z-index: 1;
+}
+.support-section strong { color: #f8fafc; }
+.support-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px; margin-top: 22px;
+    position: relative; z-index: 1;
+}
+.support-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 20px 22px;
+}
+.support-card .icon { font-size: 2em; margin-bottom: 8px; }
+.support-card .title {
+    font-weight: 800; font-size: 1.05em;
+    margin-bottom: 6px; color: #c4b5fd;
+}
+.support-card p {
+    font-size: 0.9em; color: #cbd5e1;
+    line-height: 1.55; margin-bottom: 14px;
+}
+.support-card a {
+    display: inline-block; padding: 8px 16px;
+    background: var(--accent); color: white;
+    border-radius: 8px; text-decoration: none;
+    font-weight: 800; font-size: 0.88em; border: none;
+}
+.support-card a.ghost {
+    background: rgba(255,255,255,0.08); color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+.support-card a:hover { background: var(--accent-dark); }
+
+/* ---- contact ---- */
+.contact-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.contact-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px; border-radius: 10px;
+    text-decoration: none; font-size: 0.94em;
+    font-weight: 700; transition: all 0.15s; border: none;
+}
+.contact-btn.primary { background: var(--navy); color: #c4b5fd; }
+.contact-btn.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(10,22,40,0.3);
+}
+.contact-btn.secondary {
+    background: white; color: var(--navy);
+    border: 2px solid var(--border);
+}
+.contact-btn.secondary:hover { border-color: var(--accent); color: var(--accent-dark); }
+
+/* ---- back to top ---- */
+.to-top {
+    position: fixed; bottom: 28px; right: 28px;
+    width: 48px; height: 48px; border-radius: 50%;
+    border: none; background: var(--accent); color: #ffffff;
+    font-size: 1.3em; font-weight: 900; line-height: 1; cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    opacity: 0; visibility: hidden; transform: translateY(12px);
+    transition: all 0.25s ease; z-index: 9999;
+}
+.to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.to-top:hover { background: var(--accent-dark); transform: translateY(-3px); }
+
+@media (max-width: 900px) {
+    main { padding: 30px 20px 40px; }
+    .about-section { padding: 26px 22px; }
+    .support-section { padding: 24px 22px; }
+    .argus-panel { padding: 26px 22px; }
+    .argus-panel .argus-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .metaphor-panel { padding: 28px 24px; }
+    .metaphor-panel .mp-quote { font-size: 1.2em; }
+    .page-header { padding: 44px 20px 34px; }
+    .page-header h1 { font-size: 2.2em; }
+}
+@media (max-width: 700px) {
+    .about-section h2 { font-size: 1.3em; }
+    .quote-banner { padding: 40px 20px 32px; }
+    .quote-banner .quote-text { font-size: 1.05em; }
+    .quote-banner .quote-inner { min-height: 130px; }
+}
+@media (max-width: 600px) {
+    .to-top { bottom: 18px; right: 18px; width: 42px; height: 42px; }
+}
+
+</style>
+</head>
+<body>
+
+<nav class="argus-nav">
+    <a class="brand" href="index.html">
+        <span class="brand-emoji">&#x1F311;</span>
+        <span class="brand-text">
+            <span class="brand-name"><span style="color:#6d28d9">E</span><span style="color:#7c3aed">C</span><span style="color:#8b5cf6">L</span><span style="color:#a78bfa">I</span><span style="color:#c4b5fd">P</span><span style="color:#ddd6fe">S</span><span style="color:#ede9fe">E</span></span>
+            <span class="brand-tagline">E. coli Library for Integrated Pathogen Surveillance and Epidemiology</span>
+        </span>
+    </a>
+    <div class="links"><a href="index.html">Home</a><a href="pages/mlst.html">MLST</a><a href="pages/serotypes.html">Serotype</a><a href="pages/chtyper.html">CH Typer</a><a href="pages/phylogroups.html">Phylogroup</a><a href="master.html">Master</a><a href="pages/amr.html">AMR</a><a href="pages/vfdb.html">Virulence</a><a href="pages/plasmid.html">Plasmids</a><a href="statistics.html">Statistics</a><a href="trends.html">Trends</a><a href="compare.html">Compare</a><a href="geography.html">Geography</a><a href="lineages.html">Lineages</a><a href="downloads.html">Downloads</a><a href="cli.html">CLI Manual</a><a href="about.html" class="active">About</a></div>
+</nav>
+
+<header class="page-header">
+    <div class="inner">
+        <div class="module-eyebrow">&#x1F441;&#xFE0F; THE PROJECT &#xB7; ARGUS FAMILY</div>
+        <h1>About ECLIPSE</h1>
+        <div class="subtitle">A free, open, integrated genomic resource for <em>Escherichia coli</em> surveillance — typing, AMR, virulence, plasmids, and metadata in one place.</div>
+        <div class="hero-tag">v0.4.0 &#xB7; LIVE</div>
+        <div class="hero-cta">
+            <a class="primary" href="downloads.html">&#x1F4E5; Get the data</a>
+            <a class="secondary" href="https://github.com/bbeckley-hub/eclipse" target="_blank" rel="noopener">&#x2B50; Star on GitHub</a>
+            <a class="secondary" href="cli.html">&#x2328;&#xFE0F; CLI manual</a>
+        </div>
+        <div class="stat-row"><div class="stat-card highlight"><div class="value">431,592</div><div class="label">Genomes</div></div><div class="stat-card"><div class="value">52,949</div><div class="label">ST-typed</div></div><div class="stat-card"><div class="value">6,143</div><div class="label">AMR genes</div></div><div class="stat-card"><div class="value">173</div><div class="label">Countries</div></div></div>
+    </div>
+</header>
+
+<!-- ============ ROTATING QUOTE ============ -->
+<section class="quote-banner" id="quote-banner">
+    <div class="quote-inner">
+        <span class="quote-mark">&quot;</span>
+        <p class="quote-text" id="quote-text">Loading inspiration&#x2026;</p>
+        <p class="quote-author" id="quote-author"></p>
+    </div>
+    <div class="quote-dots" id="quote-dots"></div>
+</section>
+
+<main>
+
+    <!-- ============ WHAT IS ECLIPSE ============ -->
+    <section class="about-section">
+        <h2>&#x1F52C; What is ECLIPSE?</h2>
+        <p class="lead">
+            <strong>ECLIPSE</strong> (E. coli Library for Integrated Pathogen Surveillance
+            and Epidemiology) is a comprehensive genomic resource that integrates typing,
+            AMR, virulence, plasmid, and epidemiological metadata for publicly available
+            <em>Escherichia coli</em> genomes into a single, queryable, and user-friendly
+            interface.
+        </p>
+        <p>
+            <em>E. coli</em> is simultaneously the most-studied organism in molecular
+            biology and one of the most important human pathogens on the planet. It is a
+            commensal, a foodborne pathogen, an extraintestinal pathogen, and one of the
+            major reservoirs of antimicrobial resistance genes. Existing resources
+            present fragments of this picture — a typing database here, a serotype
+            catalogue there, an AMR matrix somewhere else. ECLIPSE brings them together.
+        </p>
+
+        <div class="stat-callout">
+            <div class="s"><span class="s-num">431K</span><span class="s-lbl">Genomes Indexed</span></div>
+            <div class="s"><span class="s-num">52,949</span><span class="s-lbl">ST-Typed So Far</span></div>
+            <div class="s"><span class="s-num">6,143</span><span class="s-lbl">AMR Genes</span></div>
+            <div class="s"><span class="s-num">173</span><span class="s-lbl">Countries</span></div>
+            <div class="s"><span class="s-num">2,704</span><span class="s-lbl">Unique STs</span></div>
+            <div class="s"><span class="s-num">100%</span><span class="s-lbl">Open Access</span></div>
+        </div>
+    </section>
+
+    <!-- ============ THE ECLIPSE METAPHOR ============ -->
+    <div class="metaphor-panel">
+        <div class="mp-eyebrow">&#x1F311; The name</div>
+        <div class="mp-quote">
+            <em>eclipse</em> (n.) — from the Greek <strong>ekleipsis</strong>, "abandonment, failing";
+            the astronomical moment when one body obscures another — and, briefly,
+            <strong>what is normally invisible becomes visible</strong>.
+        </div>
+        <div class="mp-body">
+            <p>
+                The name <strong>ECLIPSE</strong> (E. coli Library for Integrated
+                Pathogen Surveillance and Epidemiology) is not incidental.
+                Three things have been eclipsed in <em>E. coli</em> surveillance,
+                and reversing those eclipses is the entire project.
+            </p>
+            <p style="margin-top:14px;">
+                <strong>The commensal face has eclipsed the pathogen face.</strong>
+                We learned <em>E. coli</em> as a harmless gut microbe — the workhorse
+                of molecular biology. We clone genes in it, express proteins in it,
+                teach undergraduates with it. And yet it is now the leading cause of
+                gram-negative bloodstream infections worldwide.
+            </p>
+            <p style="margin-top:14px;">
+                <strong>The diversity has eclipsed the problem.</strong> 431,592
+                genomes have been sequenced, representing every ecological niche on Earth.
+                And yet a single clone — <em>ST131-H30</em> — now accounts for
+                9.2% of every <em>E. coli</em> genome ever sequenced and the
+                majority of fluoroquinolone-resistant and ESBL-producing extraintestinal
+                infections in many settings. The other 90.8% of the population
+                becomes invisible.
+            </p>
+            <p style="margin-top:14px;">
+                <strong>The single locus has eclipsed the whole genome.</strong>
+                MLST tells you the sequence type. Clermont typing tells you the
+                phylogroup. Serotyping tells you the O and H antigens. CHTyper tells
+                you the fumC + fimH combination. None of these, alone, tells the full
+                story. Only integrated does the true structure of the population emerge.
+            </p>
+            <p style="margin-top:14px;">
+                <strong style="color: #c4b5fd;">ECLIPSE reverses the eclipse.</strong>
+                It brings the full picture — MLST, phylogroup, serotype, CHTyper, AMR,
+                virulence, plasmids, and metadata — back into a single view, so that
+                every genome is visible as itself: a commensal, a pathogen, or something
+                on the boundary.
+            </p>
+        </div>
+        <div class="mp-credit">— Named in the ARGUS tradition: a watchful figure, a hundred eyes, a night that never sleeps.</div>
+    </div>
+
+    <!-- ============ ARGUS FAMILY ============ -->
+    <div class="argus-panel">
+        <div class="argus-header">
+            <span class="argus-eye">&#x1F441;&#xFE0F;</span>
+            <div class="argus-title-block">
+                <h2>ARGUS</h2>
+                <div class="argus-tagline">Antimicrobial Resistance Genomic Unified Surveillance</div>
+            </div>
+        </div>
+        <p>
+            ECLIPSE is one resource in <strong>ARGUS</strong> — a family of
+            independent, open genomic surveillance sites, each dedicated to one of the
+            WHO priority ESKAPE pathogens. Every resource shares the same architecture:
+            accession-first, metadata-integrated, no login, no install, MIT-licensed.
+            Each has its own name, its own DOI, and its own community.
+        </p>
+        <p>
+            Named for <strong>Argus Panoptes</strong> — the hundred-eyed giant of
+            Greek myth who never slept — the umbrella is a bet that AMR surveillance
+            has to be <em>unified</em> to be useful, and that the pathogens driving
+            the crisis deserve the same treatment.
+        </p>
+        <div class="argus-grid"><a class="pathogen-card" style="--pc: #3b82f6;" href="https://saurus-db.org/"><div class="pc-top"><span class="pc-emoji">&#x1F996;</span><span class="pc-name">SAURUS</span></div><div class="pc-pathogen">Staphylococcus aureus</div><span class="pc-status live">LIVE</span></a>
+<a class="pathogen-card current" style="--pc: #7c3aed;" href="index.html"><div class="pc-top"><span class="pc-emoji">&#x1F311;</span><span class="pc-name">ECLIPSE</span></div><div class="pc-pathogen">Escherichia coli</div><span class="pc-status live">LIVE</span></a>
+<a class="pathogen-card" style="--pc: #0d9488;" href="https://argus-db.org/abyss/"><div class="pc-top"><span class="pc-emoji">&#x1F30A;</span><span class="pc-name">ABYSS</span></div><div class="pc-pathogen">Acinetobacter baumannii</div><span class="pc-status live">LIVE</span></a>
+<a class="pathogen-card" style="--pc: #dc2626;" href="https://argus-db.org/kleos/"><div class="pc-top"><span class="pc-emoji">&#x1F3C6;</span><span class="pc-name">KLEOS</span></div><div class="pc-pathogen">Klebsiella pneumoniae</div><span class="pc-status planned">PLANNED</span></a>
+<a class="pathogen-card" style="--pc: #06b6d4;" href="https://argus-db.org/pseuda/"><div class="pc-top"><span class="pc-emoji">&#x1F4A7;</span><span class="pc-name">PSEUDA</span></div><div class="pc-pathogen">Pseudomonas aeruginosa</div><span class="pc-status live">LIVE</span></a>
+<div class="pathogen-card" style="--pc: #f59e0b;"><div class="pc-top"><span class="pc-emoji">&#x1F451;</span><span class="pc-name">EMPIRE</span></div><div class="pc-pathogen">Enterococcus faecium</div><span class="pc-status planned">PLANNED</span></div>
+<div class="pathogen-card" style="--pc: #475569;"><div class="pc-top"><span class="pc-emoji">&#x1F300;</span><span class="pc-name">ENTROPY</span></div><div class="pc-pathogen">Enterobacter spp.</div><span class="pc-status planned">PLANNED</span></div>
+        </div>
+        <p class="argus-footnote">
+            Status as of release v0.4.0. SAURUS, ECLIPSE, and ABYSS are all
+            live. KLEOS, PSEUDA, EMPIRE, and ENTROPY are on the roadmap and will ship
+            as their pipelines are built and validated.
+        </p>
+    </div>
+
+    <!-- ============ WHY ECLIPSE ============ -->
+    <section class="about-section">
+        <h2>&#x1F3AF; Why ECLIPSE?</h2>
+        <p>
+            <em>Escherichia coli</em> is the world's most-studied organism and one of
+            its most consequential pathogens. It is simultaneously:
+        </p>
+        <ul>
+            <li>The <strong>workhorse</strong> of molecular biology — used in every
+                cloning lab, every protein-expression course, every undergraduate
+                genetics lesson</li>
+            <li>The <strong>leading cause of gram-negative bloodstream infections</strong>
+                worldwide, particularly from the urinary tract</li>
+            <li>The <strong>major reservoir</strong> of extended-spectrum beta-lactamases
+                (ESBLs) and carbapenemases in the gut microbiome</li>
+            <li>Home to <strong>ST131-H30</strong> — the most globally successful
+                multidrug-resistant clone in bacterial history, now responsible for the
+                majority of fluoroquinolone-resistant <em>E. coli</em> infections</li>
+            <li>A <strong>food-safety pathogen</strong> — O157:H7 and other Shiga-toxin-producing
+                <em>E. coli</em> (STEC) remain major causes of foodborne outbreaks</li>
+        </ul>
+        <p>
+            These are not separate stories. They are the same species, seen from
+            different angles — and every <em>E. coli</em> genome carries information
+            about all of them at once.
+        </p>
+
+        <h3 style="font-size:1.25em;display:flex;align-items:center;gap:10px;"><span style="font-size:1.8em;line-height:1;">&#x1F513;</span> <span>The retrieval bottleneck</span></h3>
+        <p>
+            A typical surveillance question — <em>"give me all ST131 isolates from
+            urinary sources in West Africa that carry CTX-M-15"</em> — requires, in the
+            current ecosystem, that you either:
+        </p>
+        <ul>
+            <li><strong>Download and re-annotate the entire repository locally</strong>
+                (weeks of compute, hundreds of GB, requires a bioinformatics pipeline)</li>
+            <li><strong>Write custom scripts to query static TSV archives</strong>
+                (days of setup, breaks with every upstream update)</li>
+            <li><strong>Manually navigate multiple standalone tools</strong>
+                (hours per query, error-prone, doesn't scale to real collections)</li>
+        </ul>
+        <p>
+            None of these works for a researcher in a low-resource setting with a
+            laptop. None works for a clinical microbiologist who needs an answer this
+            afternoon. And none produces the one thing every downstream tool actually
+            consumes: <strong>a clean accession list.</strong>
+        </p>
+
+        <h3 style="font-size:1.35em;display:flex;align-items:center;gap:12px;"><span style="font-size:2.2em;line-height:1;">&#x1F311;</span> <span>What ECLIPSE changes</span></h3>
+        <p>
+            ECLIPSE places <strong>accession retrieval at the centre of the interface.</strong>
+            Filter by genotype, geography, or lineage — combine any criteria — and
+            download a plain-text list ready for
+            <code>datasets download genome accession --inputfile list.txt</code>.
+            One click. No scripting. No install. No account. And with the
+            <a href="cli.html">eclipse CLI</a>, the same filters work from your terminal.
+        </p>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <span class="f-icon">&#x26A1;</span>
+                <h4>Filter &#x2192; export in seconds</h4>
+                <p>Combine ST, phylogroup, serotype, CH type, country, source, host,
+                and collection year. Get the accession list instantly.</p>
+            </div>
+            <div class="feature-card">
+                <span class="f-icon">&#x1F9EC;</span>
+                <h4>Full annotation stack</h4>
+                <p>MLST &#xB7; Phylogroups &#xB7; Serotypes &#xB7; CHTyper &#xB7; AMR &#xB7;
+                virulence &#xB7; plasmid replicons &#xB7; point mutations — one master
+                view, searchable and exportable.</p>
+            </div>
+            <div class="feature-card">
+                <span class="f-icon">&#x1F30D;</span>
+                <h4>Epidemiology, not just genotypes</h4>
+                <p>Country of origin, isolation source, host species, and collection
+                year for the full 431,592-genome collection — filterable and
+                exportable.</p>
+            </div>
+            <div class="feature-card">
+                <span class="f-icon">&#x1F4CA;</span>
+                <h4>Interactive statistics</h4>
+                <p>A live dashboard with filterable donuts, rankings, timelines, a
+                ST131 focus panel, and a crosstab explorer.</p>
+            </div>
+            <div class="feature-card">
+                <span class="f-icon">&#x2328;&#xFE0F;</span>
+                <h4>Terminal access</h4>
+                <p>The <a href="cli.html">eclipse CLI</a> brings the same filters to
+                your shell — standalone for the E. coli community, and the E. coli
+                module of ARGUS-CLI across all ESKAPEE pathogens.</p>
+            </div>
+            <div class="feature-card">
+                <span class="f-icon">&#x1F310;</span>
+                <h4>Zero barrier to entry</h4>
+                <p>No login. No API key. No cost. No rate limit. Runs entirely in your
+                browser over HTTPS. Works on a phone.</p>
+            </div>
+        </div>
+
+        <p style="margin-top:24px;padding:16px 20px;background:#f0fdf4;border-left:4px solid #16a34a;border-radius:8px;color:#065f46;font-size:0.95em;">
+            <strong>Why it matters:</strong> Genomic surveillance belongs to everyone,
+            not just to labs with clusters and bioinformaticians on staff. ECLIPSE
+            exists to close that gap — one accession list at a time.
+        </p>
+    </section>
+
+    <!-- ============ RELEASE v0.4.0 ============ -->
+    <section class="about-section">
+        <h2>&#x1F680; What's new in v0.4.0</h2>
+        <p>
+            Release <strong>v0.4.0</strong> ships the complete
+            <strong>AMR / virulence / plasmid annotation layer</strong> on top of the
+            typing core, plus the first public
+            <a href="downloads.html">data bundle</a> and the
+            <a href="cli.html">eclipse CLI manual</a>. Every number below is in the
+            shipped bundle — <code>eclipse_data_all.zip</code>, 13 files, one download.
+        </p>
+        <div class="release-callout">
+            <div class="rc-label">&#x2713; Shipped in v0.4.0</div>
+            <div class="rc-grid">
+                <div class="rc-item"><strong>AMR genes</strong> — 53,278 records
+                across 6,143 distinct genes (CARD, ResFinder, ARG-ANNOT,
+                MEGARes via ABRicate; AMRFinderPlus).</div>
+                <div class="rc-item"><strong>Point mutations</strong> — 524,338
+                resistance-mediating point mutations called by AMRFinderPlus.</div>
+                <div class="rc-item"><strong>Virulence</strong> — 137,848 VFDB
+                hits covering 541 distinct virulence genes.</div>
+                <div class="rc-item"><strong>Plasmids</strong> — 6,016
+                replicon hits across 81 PlasmidFinder replicons.</div>
+                <div class="rc-item"><strong>Typing core</strong> — 52,949 genomes
+                typed &#xB7; 2,704 unique STs &#xB7; ST131 at
+                9.2% of the collection.</div>
+                <div class="rc-item"><strong>Open data</strong> — 13-file bundle,
+                431,592 accessions, 100% free, no login, MIT-licensed.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ROADMAP ============ -->
+    <section class="about-section">
+        <h2>&#x1F5FA;&#xFE0F; Roadmap — toward complete public <em>E. coli</em> annotation</h2>
+        <p>
+            ECLIPSE is built incrementally toward a single milestone:
+            <strong>complete annotation of every public <em>E. coli</em>
+            genome in the NCBI Assembly database.</strong>
+        </p>
+
+        <ul class="roadmap-list">
+            <li class="done">
+                <strong>v0.1 — Metadata foundation</strong>
+                <span class="badge">LIVE</span><br>
+                431,592 accessions indexed with country, source, host, and year from
+                NCBI BioSample. GCA&#x2194;GCF deduplication complete. Geography page
+                with world map live.
+            </li>
+            <li class="done">
+                <strong>v0.2 — RefSeq typing</strong>
+                <span class="badge">LIVE</span><br>
+                52,949 genomes typed through <strong>EcoliTyper</strong> — Achtman
+                MLST, Clermont phylogroups, SerotypeFinder (CGE), and CHTyper.
+                Master table, statistics dashboard, and lineages catalogue online.
+                2,704 unique STs identified; ST131 alone is 9.2% of the
+                collection (4,657 genomes). 173 countries represented.
+            </li>
+            <li class="done">
+                <strong>v0.3 — AMR, virulence &amp; plasmid modules</strong>
+                <span class="badge">SHIPPED IN v0.4.0</span><br>
+                ABRicate-based AMR (53,278 records, 6,143 genes),
+                VFDB virulence screen (137,848 hits, 541 genes),
+                plasmid replicons via PlasmidFinder (6,016 hits,
+                81 replicons), and point-mutation resistance calling
+                via AMRFinderPlus (524,338 mutations). All live as site
+                modules and in the downloadable data bundle.
+            </li>
+            <li class="current">
+                <strong>v0.5 — Full-collection typing</strong>
+                <span class="badge">IN PROGRESS</span><br>
+                Extend typing to the remaining ~378,000 genomes — both
+                <strong>GCF (RefSeq)</strong> and <strong>GCA (GenBank)</strong> —
+                to reach the full 431,592-accession base indexed in v0.1.
+            </li>
+            <li>
+                <strong>v1.0 — Full resource</strong><br>
+                All 431,592 genomes annotated &#xB7; citable Zenodo DOI &#xB7; frozen,
+                versioned release &#xB7; peer-reviewed methods manuscript.
+            </li>
+        </ul>
+    </section>
+
+    <!-- ============ DATA SOURCES ============ -->
+    <section class="about-section">
+        <h2>&#x1F4E6; Data sources</h2>
+        <p>
+            ECLIPSE combines publicly available resources into a single
+            integrated view:
+        </p>
+
+        <h3>1. Genome assemblies — NCBI Assembly</h3>
+        <p>
+            Every genome in ECLIPSE is sourced from the <strong>NCBI Assembly</strong>
+            database. Accessions are the primary key. Where both a GenBank
+            (<code>GCA_</code>) and RefSeq (<code>GCF_</code>) version exist, the
+            RefSeq version is preferred; assemblies with no RefSeq counterpart are
+            kept as GenBank.
+        </p>
+
+        <h3>2. Epidemiological metadata — NCBI BioSample</h3>
+        <p>
+            Country of origin, isolation source, host species, and collection year
+            were extracted from <strong>NCBI BioSample</strong> records attached to
+            each assembly. Source values were normalised into broad clinical,
+            environmental, food, and animal categories while preserving the raw
+            submitter strings for provenance. Coverage across the collection:
+            <strong>95%</strong> for country, <strong>73%</strong> for isolation
+            source, <strong>78%</strong> for host, and <strong>92%</strong> for
+            collection year.
+        </p>
+
+        <h3>3. Typing, AMR &amp; virulence annotations — generated by EcoliTyper</h3>
+        <p>
+            MLST, phylogroup, serotype, CHTyper, AMR, virulence, plasmid, and
+            point-mutation annotations were produced with
+            <strong>EcoliTyper</strong>, the species-optimized typing pipeline built
+            for ECLIPSE. Each module page documents the tool used, the reference
+            database version, and the success rate.
+        </p>
+
+        <h3>4. Lineage catalogue — curated from the literature</h3>
+        <p>
+            The list of clinically and epidemiologically important sequence types
+            (ST131, ST95, ST73, ST69, ST405, ST1193, ST410, ST648, and others)
+            is curated from published <em>E. coli</em> surveillance literature and
+            is updated as new high-risk clones emerge.
+        </p>
+
+        <h3>What ECLIPSE adds on top of these</h3>
+        <ul>
+            <li>Unified accession identifier — <code>GCA_XXXXXXXXX.Y</code> format throughout</li>
+            <li>Cross-module querying — combine typing, AMR, and metadata filters</li>
+            <li>One-click accession export — plain text, TSV, CSV, or JSON</li>
+            <li>Downloadable data bundle — 13 files, <code>eclipse_data_all.zip</code></li>
+            <li>Ecotype (Commensal / Non-commensal) and coverage indicators</li>
+            <li>Interactive statistics dashboard with live cross-tabulation</li>
+            <li>Integrated ST131 focus panel for the most important high-risk lineage</li>
+        </ul>
+    </section>
+
+    <!-- ============ METHODS ============ -->
+    <section class="about-section">
+        <h2>&#x2699;&#xFE0F; Methods &amp; tools</h2>
+        <p>
+            All annotations in ECLIPSE are produced by
+            <strong>EcoliTyper</strong> — a species-optimized computational
+            pipeline for comprehensive genotyping and surveillance of
+            <em>Escherichia coli</em>. EcoliTyper wraps the following
+            community-standard tools:
+        </p>
+        <ul class="method-list">
+            <li><strong>MLST</strong> — Multi-locus sequence typing of 7 housekeeping genes (Achtman scheme) <span class="tool">mlst (Seemann)</span> + <span class="tool">PubMLST</span></li>
+            <li><strong>Phylogroup</strong> — Clermont classification (A, B1, B2, C, D, E, F, G) <span class="tool">EzClermont</span></li>
+            <li><strong>Serotype</strong> — O:H serotyping from O-antigen and H-flagellar biosynthesis genes <span class="tool">SerotypeFinder (CGE)</span></li>
+            <li><strong>CHTyper</strong> — fumC + fimH allele typing for rapid ST131 detection <span class="tool">CHTyper</span></li>
+            <li><strong>AMR genes</strong> — Resistance determinant presence/absence <span class="tool">AMRFinderPlus + ABRicate (CARD, ResFinder, ARG-ANNOT, MEGARes)</span></li>
+            <li><strong>Point mutations</strong> — Resistance-mediating point mutations <span class="tool">AMRFinderPlus</span></li>
+            <li><strong>Virulence factors</strong> — VFDB gene screening <span class="tool">ABRicate + VFDB</span></li>
+            <li><strong>Plasmid replicons</strong> — Replicon typing <span class="tool">PlasmidFinder (CGE)</span></li>
+        </ul>
+        <p style="margin-top:18px;">
+            The EcoliTyper pipeline is open source and available on
+            <a href="https://github.com/bbeckley-hub/EcoliTyper" target="_blank" rel="noopener">GitHub</a>.
+            The ECLIPSE website generator code is available at
+            <a href="https://github.com/bbeckley-hub/eclipse" target="_blank" rel="noopener">github.com/bbeckley-hub/eclipse</a>.
+        </p>
+    </section>
+
+    <!-- ============ DOWNSTREAM TOOLS ============ -->
+    <section class="about-section">
+        <h2>&#x1F527; Downstream tools &amp; pipelines</h2>
+        <p>
+            ECLIPSE provides the accession list and the typing context. The next
+            step — phylogenetics, outbreak investigation, pangenome analysis — is
+            done with the tools below. Each is a well-validated, open-source
+            solution that complements ECLIPSE in a standard <em>E. coli</em>
+            workflow.
+        </p>
+
+        <h3>&#x1F52C; Integrated pipelines</h3>
+        <div class="tool-grid">
+            <a class="tool-card" href="https://github.com/bbeckley-hub/EcoliTyper" target="_blank" rel="noopener">
+                <div class="tool-name">EcoliTyper</div>
+                <div class="tool-desc">The typing pipeline that powers ECLIPSE. Reusable independently on any E. coli assemblies — MLST, phylogroup, serotype, CHTyper, AMR, virulence, plasmid.</div>
+                <div class="tool-meta">Python &#xB7; Brown Beckley &#xB7; BMC Bioinformatics 2026</div>
+            </a>
+            <a class="tool-card" href="https://github.com/bactopia/bactopia" target="_blank" rel="noopener">
+                <div class="tool-name">Bactopia</div>
+                <div class="tool-desc">Complete bacterial genome analysis pipeline — QC, assembly, annotation, typing, AMR. Accepts raw reads or assemblies.</div>
+                <div class="tool-meta">Nextflow &#xB7; Robert Petit III &#xB7; 100+ tools</div>
+            </a>
+            <a class="tool-card" href="https://enterobase.warwick.ac.uk/" target="_blank" rel="noopener">
+                <div class="tool-name">Enterobase</div>
+                <div class="tool-desc">Curated E. coli / Salmonella typing and phylogeny resource. High-quality ST assignment, cgMLST, and hierarchical clustering.</div>
+                <div class="tool-meta">Web database &#xB7; Warwick &#xB7; Achtman group</div>
+            </a>
+            <a class="tool-card" href="https://pathogen.watch/" target="_blank" rel="noopener">
+                <div class="tool-name">Pathogenwatch</div>
+                <div class="tool-desc">Rapid genomic surveillance and visual analytics for bacterial pathogens. Upload assemblies, get typing + resistance + phylogeny.</div>
+                <div class="tool-meta">Web &#xB7; Sanger Institute &#xB7; free</div>
+            </a>
+        </div>
+
+        <h3>&#x1F9EC; Extended typing</h3>
+        <div class="tool-grid">
+            <a class="tool-card" href="https://github.com/B-UMMI/chewBBACA" target="_blank" rel="noopener">
+                <div class="tool-name">chewBBACA</div>
+                <div class="tool-desc">cgMLST and wgMLST allele calling — higher resolution than classical MLST for outbreak tracing.</div>
+                <div class="tool-meta">Python &#xB7; B-UMMI &#xB7; PulseNet</div>
+            </a>
+            <a class="tool-card" href="https://github.com/bacpop/poppunk" target="_blank" rel="noopener">
+                <div class="tool-name">PopPUNK</div>
+                <div class="tool-desc">Population-level clustering and lineage assignment from whole-genome sequence data. Reference for E. coli population structure.</div>
+                <div class="tool-meta">Python &#xB7; Lees et al. &#xB7; bacpop</div>
+            </a>
+            <a class="tool-card" href="https://bitbucket.org/genomicepidemiology/serotypefinder" target="_blank" rel="noopener">
+                <div class="tool-name">SerotypeFinder</div>
+                <div class="tool-desc">The serotyping tool used by EcoliTyper. O:H detection from WGS. Standalone use supported.</div>
+                <div class="tool-meta">CGE &#xB7; DTU &#xB7; Python</div>
+            </a>
+            <a class="tool-card" href="https://github.com/nickp60/EzClermont" target="_blank" rel="noopener">
+                <div class="tool-name">EzClermont</div>
+                <div class="tool-desc">The phylogrouping tool used by EcoliTyper. Full Clermont scheme (A, B1, B2, C, D, E, F, G).</div>
+                <div class="tool-meta">Python &#xB7; Waters &#xB7; Clermont 2019</div>
+            </a>
+        </div>
+
+        <h3>&#x1F333; Phylogenetics &amp; recombination</h3>
+        <div class="tool-grid">
+            <a class="tool-card" href="https://github.com/iqtree/iqtree3" target="_blank" rel="noopener">
+                <div class="tool-name">IQ-TREE 3</div>
+                <div class="tool-desc">Maximum-likelihood phylogenetics with model selection. The de-facto standard for bacterial SNP trees.</div>
+                <div class="tool-meta">C++ &#xB7; Minh et al.</div>
+            </a>
+            <a class="tool-card" href="https://github.com/nickjcroucher/gubbins" target="_blank" rel="noopener">
+                <div class="tool-name">Gubbins</div>
+                <div class="tool-desc">Removes recombination from whole-genome alignments before tree inference. Critical for high-recombination species.</div>
+                <div class="tool-meta">Python &#xB7; Nick Croucher</div>
+            </a>
+            <a class="tool-card" href="https://github.com/xavierdidelot/ClonalFrameML" target="_blank" rel="noopener">
+                <div class="tool-name">ClonalFrameML</div>
+                <div class="tool-desc">Maps recombination events onto a clonal genealogy. Accurate for species with moderate-to-high recombination rates.</div>
+                <div class="tool-meta">C++ &#xB7; Didelot &amp; Wilson</div>
+            </a>
+            <a class="tool-card" href="https://github.com/tseemann/snippy" target="_blank" rel="noopener">
+                <div class="tool-name">Snippy</div>
+                <div class="tool-desc">Rapid haplotype and SNP calling from reads against a reference. Standard tool for within-outbreak SNP distances.</div>
+                <div class="tool-meta">Perl &#xB7; Torsten Seemann</div>
+            </a>
+        </div>
+
+        <h3>&#x1F48A; AMR &amp; virulence confirmation</h3>
+        <div class="tool-grid">
+            <a class="tool-card" href="https://github.com/ncbi/amr" target="_blank" rel="noopener">
+                <div class="tool-name">AMRFinderPlus</div>
+                <div class="tool-desc">NCBI's curated AMR gene and point-mutation detection. Same tool embedded in EcoliTyper's AMR module.</div>
+                <div class="tool-meta">C++ &#xB7; NCBI &#xB7; constantly updated</div>
+            </a>
+            <a class="tool-card" href="https://github.com/tseemann/abricate" target="_blank" rel="noopener">
+                <div class="tool-name">ABRicate</div>
+                <div class="tool-desc">Mass screening against CARD, ResFinder, VFDB, PlasmidFinder, and other resistance and virulence databases.</div>
+                <div class="tool-meta">Perl &#xB7; Torsten Seemann</div>
+            </a>
+            <a class="tool-card" href="https://card.mcmaster.ca/" target="_blank" rel="noopener">
+                <div class="tool-name">CARD</div>
+                <div class="tool-desc">Comprehensive Antibiotic Resistance Database. Reference resource for resistance gene annotation.</div>
+                <div class="tool-meta">Web database &#xB7; McMaster University</div>
+            </a>
+            <a class="tool-card" href="http://www.mgc.ac.cn/VFs/" target="_blank" rel="noopener">
+                <div class="tool-name">VFDB</div>
+                <div class="tool-desc">Virulence Factor Database. The reference for virulence gene nomenclature in bacterial genomics.</div>
+                <div class="tool-meta">Web database &#xB7; Chen et al.</div>
+            </a>
+        </div>
+
+        <h3>&#x1F4CA; Visualization &amp; reporting</h3>
+        <div class="tool-grid">
+            <a class="tool-card" href="https://microreact.org/" target="_blank" rel="noopener">
+                <div class="tool-name">Microreact</div>
+                <div class="tool-desc">Interactive phylogeny + metadata visualization. Upload a tree + TSV, get a shareable web report.</div>
+                <div class="tool-meta">Web &#xB7; Sanger Institute</div>
+            </a>
+            <a class="tool-card" href="https://itol.embl.de/" target="_blank" rel="noopener">
+                <div class="tool-name">iTOL</div>
+                <div class="tool-desc">Interactive Tree Of Life — annotation and display of phylogenetic trees with rich metadata layers.</div>
+                <div class="tool-meta">Web &#xB7; Letunic &amp; Bork</div>
+            </a>
+            <a class="tool-card" href="https://jameshadfield.github.io/phandango/" target="_blank" rel="noopener">
+                <div class="tool-name">Phandango</div>
+                <div class="tool-desc">Interactive visualization of bacterial phylogenies with associated metadata (AMR, virulence, lineage).</div>
+                <div class="tool-meta">JavaScript &#xB7; Hadfield et al.</div>
+            </a>
+        </div>
+
+        <p style="margin-top:24px;font-size:0.9em;color:#64748b;">
+            All tools listed above are open-source and actively maintained. If you use
+            them alongside ECLIPSE, please cite each tool directly in addition to citing
+            ECLIPSE.
+        </p>
+    </section>
+
+    <!-- ============ TEAM ============ -->
+    <section class="about-section">
+        <h2>&#x1F465; The team</h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="t-name">Brown Beckley</div>
+                <div class="t-role">Lead Developer &#xB7; Project Lead</div>
+                <div class="t-aff">
+                    Department of Medical Biochemistry,<br>
+                    University of Ghana Medical School<br>
+                    <span style="color:#94a3b8;font-size:0.9em;">&amp; Department of Biochemistry and Biotechnology, KNUST</span>
+                </div>
+                <div class="t-links">
+                    <a href="mailto:brownbeckley94@gmail.com">&#x2709;&#xFE0F; Email</a>
+                    <a href="https://github.com/bbeckley-hub" target="_blank" rel="noopener">&#x1F419; GitHub</a>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="t-name">Vincent Amarh</div>
+                <div class="t-role">Co-Investigator</div>
+                <div class="t-aff">
+                    Department of Medical Biochemistry,<br>
+                    University of Ghana Medical School
+                </div>
+                <div class="t-links">
+                    <a href="mailto:vincent.amarh@gmail.com">&#x2709;&#xFE0F; Email</a>
+                </div>
+            </div>
+        </div>
+        <p style="margin-top:20px;font-size:0.92em;color:#64748b;">
+            ECLIPSE is an independent, unfunded project born out of a need for open,
+            accessible genomic surveillance tools in low- and middle-income settings.
+            We welcome collaborations, bug reports, and feature suggestions.
+        </p>
+    </section>
+
+    <!-- ============ SUPPORT ============ -->
+    <section class="support-section">
+        <h2 style="display:flex;align-items:center;gap:12px;border-bottom:3px solid rgba(196,181,253,0.3);padding-bottom:12px;margin-bottom:18px;font-size:1.55em;font-weight:800;">&#x2B50; Support ECLIPSE</h2>
+        <p>
+            ECLIPSE is an <strong>independent, unfunded project</strong> built on a
+            shared HPC cluster and GitHub Pages. If you find it useful in your
+            research, there are three easy ways to help it reach more people.
+        </p>
+        <div class="support-grid">
+            <div class="support-card">
+                <div class="icon">&#x2B50;</div>
+                <div class="title">Star the repo</div>
+                <p>A GitHub star helps other researchers discover ECLIPSE when they
+                search for <em>E. coli</em> tooling. It takes 2 seconds.</p>
+                <a href="https://github.com/bbeckley-hub/eclipse" target="_blank" rel="noopener">&#x2B50; Star on GitHub</a>
+            </div>
+            <div class="support-card">
+                <div class="icon">&#x1F4DA;</div>
+                <div class="title">Cite us</div>
+                <p>Citations are the strongest signal that open resources deserve
+                funding. Cite EcoliTyper and the tools you used in your Methods.</p>
+                <a href="#citation" class="ghost">&#x1F4DA; See citation</a>
+            </div>
+            <div class="support-card">
+                <div class="icon">&#x1F41B;</div>
+                <div class="title">Report &amp; suggest</div>
+                <p>Found a call that doesn't match the literature? Want a new filter?
+                Open an issue — every report improves the resource.</p>
+                <a href="https://github.com/bbeckley-hub/eclipse/issues" target="_blank" rel="noopener" class="ghost">&#x1F41B; Open an issue</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CITATION ============ -->
+    <section class="about-section" id="citation">
+        <h2>&#x1F4DA; Citation</h2>
+
+        <div class="cite-primary">
+            <div class="cp-label">&#x1F9EC; Main citation &#xB7; EcoliTyper</div>
+            <div class="cp-text">
+                Beckley B, Amarh V. <strong>EcoliTyper: a species-optimized
+                computational pipeline for comprehensive genotyping and surveillance
+                of <em>Escherichia coli</em></strong>. <em>BMC Bioinformatics</em>.
+                2026.
+            </div>
+            <div class="cp-links">
+                <a href="https://doi.org/10.1186/s12859-026-06529-6" target="_blank" rel="noopener">DOI</a>
+                <a class="ghost" href="https://github.com/bbeckley-hub/EcoliTyper" target="_blank" rel="noopener">GitHub</a>
+            </div>
+        </div>
+
+        <div class="cite-note">
+            <p style="margin-bottom:10px;">
+                If you use ECLIPSE in your research, please cite
+                <strong>EcoliTyper</strong> above. The pipeline wraps several
+                well-established community tools — <strong>mlst</strong>,
+                <strong>ClermonTyping</strong>, <strong>SerotypeFinder</strong>,
+                <strong>CHTyper</strong>, <strong>ABRicate</strong>,
+                <strong>AMRFinderPlus</strong>, <strong>PlasmidFinder</strong> —
+                and their reference databases.
+            </p>
+            <p style="margin-bottom:0;">
+                <strong>Please also cite the specific tools you used</strong> in
+                your Methods section, exactly as you would with any other
+                bioinformatics pipeline. The complete list of underlying
+                publications is maintained in the
+                <a href="https://github.com/bbeckley-hub/EcoliTyper" target="_blank" rel="noopener">EcoliTyper repository</a>
+                under <code>CITATION.md</code>.
+            </p>
+        </div>
+    </section>
+
+    <!-- ============ ACKNOWLEDGEMENTS ============ -->
+    <section class="about-section" style="padding:0;border:none;box-shadow:none;background:transparent;">
+        <div class="ack-block">
+            <h3>&#x1F64F; Acknowledgements</h3>
+            <p>
+                ECLIPSE would not be possible without the open-source community.
+                We are deeply grateful to the developers, curators, and maintainers
+                whose work is wrapped inside EcoliTyper and ECLIPSE:
+            </p>
+            <ul>
+                <li><strong>Torsten Seemann</strong> — for <code>mlst</code> and <code>ABRicate</code></li>
+                <li><strong>Center for Genomic Epidemiology (DTU)</strong> — for <code>SerotypeFinder</code> and <code>PlasmidFinder</code></li>
+                <li><strong>Olivier Clermont &amp; Erick Denamur</strong> — for the phylogrouping framework</li>
+                <li><strong>Nick Waters</strong> — for <code>EzClermont</code></li>
+                <li><strong>Louise Roer &amp; Statens Serum Institut</strong> — for <code>CHTyper</code></li>
+                <li><strong>NCBI</strong> — for the <code>datasets</code> CLI, <code>AMRFinderPlus</code>, and the Assembly and BioSample databases</li>
+                <li><strong>PubMLST</strong> — for the Achtman allele and ST reference databases</li>
+                <li>The <strong>open-source community</strong> — Python, pandas, Chart.js, and every library we rely on</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="about-section">
+        <h2>&#x1F4EB; Contact &amp; contribute</h2>
+        <p>
+            Found a bug? Have a feature suggestion? Want to collaborate?
+            We'd love to hear from you.
+        </p>
+        <div class="contact-row">
+            <a class="contact-btn primary" href="mailto:brownbeckley94@gmail.com">
+                &#x2709;&#xFE0F; brownbeckley94@gmail.com
+            </a>
+            <a class="contact-btn secondary" href="https://github.com/bbeckley-hub/eclipse" target="_blank" rel="noopener">
+                &#x1F419; GitHub &#xB7; Star the repo
+            </a>
+            <a class="contact-btn secondary" href="https://github.com/bbeckley-hub/eclipse/issues" target="_blank" rel="noopener">
+                &#x1F41B; Report an issue
+            </a>
+        </div>
+        <p style="margin-top:20px;font-size:0.92em;color:#64748b;">
+            ECLIPSE is released under the <strong>MIT License</strong>. You are free
+            to use, modify, and redistribute it. Attribution is appreciated.
+        </p>
+    </section>
+
+</main>
+
+<footer class="argus-footer">
+  <div class="sf-wrap">
+    <div class="sf-grid">
+      <div class="sf-col">
+        <div class="sf-logo">ECLIPSE</div>
+        <div class="sf-fullname">E. coli Library for Integrated Pathogen Surveillance and Epidemiology</div>
+        <p class="sf-mission">Publicly sequenced <em>Escherichia coli</em> genomes &#x2014; MLST, serotype,
+        phylogroup, AMR, virulence and plasmid typing layers, queryable from your browser or terminal.</p>
+        <p class="sf-affil">Brown Beckley &#xB7; University of Ghana Medical School<br>
+        Department of Medical Biochemistry, Accra, Ghana</p>
+        <a class="sf-star" href="https://github.com/bbeckley-hub/eclipse">&#x2B50; Star the ECLIPSE repo</a>
+        <div class="sf-argus">Part of the ARGUS family of bacterial surveillance databases</div>
+      </div>
+      <div class="sf-col">
+        <div class="sf-head">Tools &amp; Pipelines</div>
+        <ul>
+          <li><a href="https://github.com/bbeckley-hub/EcoliTyper">EcoliTyper</a> &#x2014; <em>E. coli</em> typing pipeline</li>
+          <li><a href="https://github.com/bbeckley-hub/argus-cli">ARGUS-CLI</a> &#x2014; ESKAPEE-wide accessions</li>
+          <li><a href="https://github.com/bbeckley-hub/staphscope-typing-tool">StaphScope</a> &#x2014; <em>S. aureus</em> typing</li>
+          <li><a href="https://github.com/bbeckley-hub/acinetoscope">AcinetoScope</a> &#x2014; <em>A. baumannii</em> typing</li>
+          <li><a href="https://github.com/bbeckley-hub/pseudoscope">PseudoScope</a> &#x2014; HPC typing pipeline</li>
+        </ul>
+      </div>
+      <div class="sf-col">
+        <div class="sf-head">Data Sources &amp; Schema</div>
+        <ul>
+          <li><a href="https://www.ncbi.nlm.nih.gov/genbank/">NCBI GenBank/RefSeq</a> &#x2014; assemblies &amp; metadata</li>
+          <li><a href="https://pubmlst.org/">PubMLST</a> &#x2014; MLST schemes</li>
+          <li><a href="https://github.com/bbeckley-hub/argus-data">argus-data</a> &#x2014; data bundle</li>
+          <li><a href="https://github.com/bbeckley-hub/argus-code">argus-code</a> &#x2014; pipeline &amp; site generators</li>
+        </ul>
+      </div>
+      <div class="sf-col">
+        <div class="sf-head">Cite &amp; Contact</div>
+        <ul>
+          <li><a href="mailto:brownbeckley94@gmail.com">brownbeckley94@gmail.com</a></li>
+          <li><a href="https://github.com/bbeckley-hub/eclipse/issues">Report an issue</a></li>
+          <li><a href="cli.html">CLI manual</a> &#xB7; <a href="about.html">About</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="sf-band"><strong>Acknowledgements</strong> &#x2014; The authors wish to acknowledge the
+    University of Ghana for providing the computing resource for this work. Typing was performed on the
+    <a href="https://www.waccbip.org/research/scientific-technology-systems/high-performance-computing">WACCBIP
+    High-Performance Computing facility (cluster Zuputo)</a>. Genome assemblies and metadata were
+    retrieved from NCBI (GenBank/RefSeq).</div>
+    <div class="sf-band"><strong>Funding</strong> &#x2014; ECLIPSE is an independent, unfunded project,
+    developed and maintained by a single author.</div>
+    <div class="sf-bottom">
+      <span class="sf-legal">&#xA9; 2026 Brown Beckley &#xB7;
+      <a href="https://github.com/bbeckley-hub/eclipse/blob/main/LICENSE">MIT License</a></span>
+      <span class="sf-legal">Data bundle v1.1.0 &#xB7; Updated <span id="generated-at"></span></span>
+      <span class="sf-legal">Web figures may differ slightly from the shipped data bundle.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="to-top" aria-label="Back to top" title="Back to top">&#x2191;</button>
+
+<script>
+
+(function() {
+    const QUOTES = [{"text": "Imagination is more important than knowledge.", "author": "Albert Einstein"}, {"text": "The important thing is not to stop questioning. Curiosity has its own reason for existing.", "author": "Albert Einstein"}, {"text": "Nothing in life is to be feared, it is only to be understood.", "author": "Marie Curie"}, {"text": "Somewhere, something incredible is waiting to be known.", "author": "Carl Sagan"}, {"text": "We are made of star-stuff.", "author": "Carl Sagan"}, {"text": "Extraordinary claims require extraordinary evidence.", "author": "Carl Sagan"}, {"text": "The good thing about science is that it's true whether or not you believe in it.", "author": "Neil deGrasse Tyson"}, {"text": "The first principle is that you must not fool yourself — and you are the easiest person to fool.", "author": "Richard Feynman"}, {"text": "I would rather have questions that can't be answered than answers that can't be questioned.", "author": "Richard Feynman"}, {"text": "In science, there are no shortcuts to truth.", "author": "Karl Popper"}, {"text": "If I have seen further, it is by standing on the shoulders of giants.", "author": "Isaac Newton"}, {"text": "Science is not only a disciple of reason but also one of romance and passion.", "author": "Stephen Hawking"}, {"text": "Science and everyday life cannot and should not be separated.", "author": "Rosalind Franklin"}, {"text": "The reward for work well done is the opportunity to do more.", "author": "Jonas Salk"}, {"text": "The saddest aspect of life right now is that science gathers knowledge faster than society gathers wisdom.", "author": "Isaac Asimov"}, {"text": "Chance favors the prepared mind.", "author": "Louis Pasteur"}, {"text": "Science knows no country, because knowledge belongs to humanity.", "author": "Louis Pasteur"}, {"text": "The microbe is nothing; the terrain is everything.", "author": "Louis Pasteur"}, {"text": "Gentlemen, it is the microbes who will have the last word.", "author": "Louis Pasteur"}, {"text": "The pure culture is the foundation for all research on infectious disease.", "author": "Robert Koch"}, {"text": "One sometimes finds what one is not looking for.", "author": "Alexander Fleming"}, {"text": "Medicine is a science of uncertainty and an art of probability.", "author": "William Osler"}, {"text": "It is not the strongest of the species that survives, but the one most responsive to change.", "author": "Charles Darwin"}, {"text": "Better is possible. It does not take genius. It takes diligence, moral clarity, and ingenuity.", "author": "Atul Gawande"}, {"text": "Argus Panoptes never slept. Neither should surveillance.", "author": "Brown Beckley"}, {"text": "E. coli is the workhorse of molecular biology and the bellwether of antimicrobial resistance — every genome tells both stories.", "author": "Brown Beckley"}, {"text": "ST131-H30 did not spread because we were watching. It spread because we were not.", "author": "Brown Beckley"}, {"text": "We call it a workhorse. The ICU calls it a killer. It is the same species.", "author": "Brown Beckley"}, {"text": "An eclipse is not a disappearance. It is a reminder to look up.", "author": "Brown Beckley"}, {"text": "The pathogen has not eclipsed the commensal. The distinction is written in the accessory genome.", "author": "Brown Beckley"}, {"text": "ST131 alone is 9% of every E. coli genome ever sequenced. The other 91% deserve our attention too.", "author": "Brown Beckley"}, {"text": "Behind every sequence type, every phylogroup, every serotype, there is a patient, a farm, or a river.", "author": "Brown Beckley"}, {"text": "Open data saves lives. Surveillance belongs to everyone.", "author": "Brown Beckley"}, {"text": "Where a pathogen comes from is half the story of where it goes next.", "author": "Brown Beckley"}];
+    const ROTATE_MS = 10000;
+
+    const banner   = document.getElementById('quote-banner');
+    const textEl   = document.getElementById('quote-text');
+    const authorEl = document.getElementById('quote-author');
+    const dotsEl   = document.getElementById('quote-dots');
+
+    let idx = Math.floor(Math.random() * QUOTES.length);
+
+    dotsEl.innerHTML = QUOTES.map(function () {
+        return '<span class="quote-dot"></span>';
+    }).join('');
+    const dots = dotsEl.querySelectorAll('.quote-dot');
+
+    function show(i) {
+        const q = QUOTES[i];
+        textEl.textContent = q.text;
+        authorEl.textContent = '\u2014 ' + q.author;
+        dots.forEach(function (d, k) { d.classList.toggle('active', k === i); });
+    }
+
+    function rotate() {
+        banner.classList.add('fading');
+        setTimeout(function () {
+            idx = (idx + 1) % QUOTES.length;
+            show(idx);
+            banner.classList.remove('fading');
+        }, 600);
+    }
+
+    show(idx);
+    setInterval(rotate, ROTATE_MS);
+})();
+
+const toTopBtn = document.getElementById('to-top');
+const toggleToTop = () => toTopBtn.classList.toggle('visible', window.scrollY > 600);
+window.addEventListener('scroll', toggleToTop, { passive: true });
+toggleToTop();
+toTopBtn.addEventListener('click', () => window.scrollTo(0, 0));
+
+(function () {
+    const el = document.getElementById('generated-at');
+    if (el) el.textContent = new Date().toISOString().slice(0, 10);
+})();
+
+</script>
+</body>
+</html>
