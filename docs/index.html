@@ -646,7 +646,72 @@ a.argus-mini { cursor: pointer; }
     .to-top { bottom: 18px; right: 18px; width: 42px; height: 42px; }
     .cli-terminal { font-size: 0.75em; }
     .waaw-head { flex-direction: column; }
+    .xmas-head { flex-direction: column; }
 }
+
+/* ---- coming-soon notice (v0.5) ---- */
+.coming-soon-block {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border-left: 6px solid #3b82f6; border-radius: 12px;
+    padding: 22px 26px; max-width: 900px;
+}
+.coming-soon-block h3 { color: #1e40af; font-size: 1.1em; margin-bottom: 12px; }
+.coming-soon-block ul { margin-left: 20px; color: #1e3a8a; line-height: 1.75; }
+.coming-soon-block li { margin-bottom: 10px; }
+.coming-soon-block strong { color: #1e3a8a; }
+.coming-soon-block a { color: #1e40af; font-weight: 700; text-decoration: none; border-bottom: 1px dotted #1e40af; }
+.coming-soon-block a:hover { border-bottom-style: solid; }
+
+/* ---- recommended resource (v0.5) ---- */
+.recommended-block {
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    border-left: 6px solid #16a34a; border-radius: 12px;
+    padding: 22px 26px; max-width: 900px;
+}
+.recommended-block h3 { color: #14532d; font-size: 1.1em; margin-bottom: 12px; }
+.recommended-block p { color: #14532d; line-height: 1.75; }
+.recommended-block a { color: #14532d; font-weight: 700; text-decoration: none; border-bottom: 1px dotted #14532d; }
+.recommended-block a:hover { border-bottom-style: solid; }
+
+/* ---- Christmas ribbon (v0.5) ---- */
+.xmas-ribbon {
+    background: linear-gradient(90deg, #14532d 0%, #15803d 50%, #14532d 100%);
+    color: #fff; padding: 10px 32px; position: relative; z-index: 90;
+}
+.xmas-ribbon.hidden { display: none; }
+.xmas-ribbon-inner {
+    max-width: 1300px; margin: 0 auto; display: flex;
+    align-items: center; gap: 14px; flex-wrap: wrap; font-size: 0.9em;
+}
+.xmas-ribbon-emoji { font-size: 1.2em; line-height: 1; }
+.xmas-ribbon-text { flex: 1; min-width: 260px; }
+.xmas-close {
+    background: rgba(255,255,255,0.15); border: none; color: #fff;
+    width: 26px; height: 26px; border-radius: 50%; cursor: pointer;
+    font-size: 0.85em; line-height: 1; transition: background 0.15s;
+}
+.xmas-close:hover { background: rgba(255,255,255,0.3); }
+
+/* ---- Christmas section (v0.5) ---- */
+.xmas-section {
+    max-width: 1300px; margin: 0 auto; padding: 60px 32px;
+    background: linear-gradient(180deg, #fff 0%, #fef9e7 100%);
+}
+.xmas-head { display: flex; align-items: flex-start; gap: 20px; margin-bottom: 26px; }
+.xmas-eye { font-size: 2.6em; line-height: 1; }
+.xmas-eyebrow {
+    font-size: 0.78em; font-weight: 800; letter-spacing: 1.6px;
+    text-transform: uppercase; color: #15803d; margin-bottom: 6px;
+}
+.xmas-section h2 { font-size: 1.7em; color: var(--navy); font-weight: 800; margin-bottom: 10px; }
+.xmas-sub { color: #475569; max-width: 860px; line-height: 1.75; }
+.xmas-sub strong { color: #15803d; }
+.xmas-quote {
+    background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--gold);
+    border-radius: 12px; padding: 22px 26px; font-style: italic; color: #475569;
+    line-height: 1.7; max-width: 900px;
+}
+.xmas-quote-author { color: #78350f; font-weight: 700; font-style: normal; font-size: 0.92em; }
 
 </style>
 </head>
@@ -663,6 +728,7 @@ a.argus-mini { cursor: pointer; }
     <div class="links"><a href="index.html" class="active">Home</a><a href="pages/mlst.html">MLST</a><a href="pages/serotypes.html">Serotype</a><a href="pages/chtyper.html">CH Typer</a><a href="pages/phylogroups.html">Phylogroup</a><a href="master.html">Master</a><a href="pages/amr.html">AMR</a><a href="pages/vfdb.html">Virulence</a><a href="pages/plasmid.html">Plasmids</a><a href="statistics.html">Statistics</a><a href="trends.html">Trends</a><a href="compare.html">Compare</a><a href="geography.html">Geography</a><a href="lineages.html">Lineages</a><a href="downloads.html">Downloads</a><a href="cli.html">CLI Manual</a><a href="about.html">About</a></div>
 </nav>
 
+<div class="xmas-ribbon" id="xmas-ribbon" role="region" aria-label="Holiday greeting"><div class="xmas-ribbon-inner"><span class="xmas-ribbon-emoji">&#x1F384;</span><span class="xmas-ribbon-text"><strong>Happy Holidays 2026</strong> &#xB7; Warm wishes from the ECLIPSE team to everyone working to make antimicrobial resistance a thing of the past</span><button class="xmas-close" id="xmas-close" aria-label="Dismiss greeting">&#x2715;</button></div></div>
 <div class="waaw-ribbon" id="waaw-ribbon" role="region" aria-label="World AMR Awareness Week"><div class="waaw-ribbon-inner"><span class="waaw-ribbon-emoji">&#x1F30D;</span><span class="waaw-ribbon-text"><strong>World AMR Awareness Week 2026</strong> &#xB7; 18&#x2013;24 November &#xB7; &#x201C;One Health, one action: prevent AMR now&#x201D;</span><a class="waaw-ribbon-link" href="#waaw">Learn more</a><button class="waaw-close" id="waaw-close" aria-label="Dismiss announcement">&#x2715;</button></div></div>
 
 <header class="hero">
@@ -793,7 +859,9 @@ a.argus-mini { cursor: pointer; }
   </div>
 </section>
 
-<section class="section" id="cli"><h2 class="section-title">&#x26A1; eclipse &#x2014; the command-line interface</h2><p class="section-sub">Same dataset, same filters &#x2014; in your terminal and in your pipeline. The <code>eclipse</code> CLI (v0.1.0) is <strong>under development</strong>: the full command reference is already drafted in the manual, and the install targets ship with the first release.</p><div class="cli-featured"><div class="cli-head"><div class="cli-dots"><span class="red"></span><span class="yellow"></span><span class="green"></span></div><span class="cli-title">eclipse v0.1.0</span><span class="cli-badge">UNDER DEVELOPMENT</span><span class="cli-extra">&#x1F9EC; ACCESSION-FIRST</span></div><div class="cli-body"><h3>One command. One accession list. One pipeline step.</h3><p class="cli-tagline">Query <strong>431,592 genomes</strong> by ST, phylogroup, serotype, CH type, country, source, and year &#x2014; then pipe straight into NCBI <code>datasets</code>. Built to embed ECLIPSE queries in <strong>Nextflow, Snakemake, or a lab&#x2019;s quarterly report script</strong>.</p><div class="cli-terminal"><span class="cli-line"><span class="cli-prompt">$</span> <span class="cli-cmd">eclipse --st ST131 --count</span></span><span class="cli-line"><span class="cli-out">&#8594; 4,657 matching genomes</span></span><span class="cli-line">&nbsp;</span><span class="cli-line"><span class="cli-comment"># assembly accessions &#8594; NCBI datasets</span></span><span class="cli-line"><span class="cli-prompt">$</span> <span class="cli-cmd">eclipse --st ST131 | datasets download genome accession --inputfile /dev/stdin</span></span><span class="cli-line">&nbsp;</span><span class="cli-line"><span class="cli-comment"># stack genotype + geography filters</span></span><span class="cli-line"><span class="cli-prompt">$</span> <span class="cli-cmd">eclipse --st ST131 --phylogroup B2 --country "United Kingdom" --source blood --count</span></span><span class="cli-line">&nbsp;</span><span class="cli-line"><span class="cli-comment"># export plain-text accession lists</span></span><span class="cli-line"><span class="cli-prompt">$</span> <span class="cli-cmd">eclipse --phylogroup B2 --format accessions -o b2.txt</span></span></div><div class="cli-installs"><span class="cli-install"><span class="cli-install-label">pip</span><span class="cli-install-cmd">pip install eclipse-argus</span><span class="cli-install-note">planned</span></span><span class="cli-install"><span class="cli-install-label">conda</span><span class="cli-install-cmd">conda install -c bioconda eclipse-argus</span><span class="cli-install-note">planned</span></span><span class="cli-install"><span class="cli-install-label">docker</span><span class="cli-install-cmd">docker run bbeckleyhub/eclipse-cli</span><span class="cli-install-note">planned</span></span></div><div class="cli-ctas"><a class="cli-cta primary" href="cli.html">&#x1F5A5;&#xFE0F; Read the CLI manual</a><a class="cli-cta secondary" href="https://github.com/bbeckley-hub/eclipse" target="_blank" rel="noopener">&#x1F419; View on GitHub</a><a class="cli-cta secondary" href="https://github.com/bbeckley-hub/eclipse/issues" target="_blank" rel="noopener">&#x1F41B; Request a feature</a></div></div></div></section>
+<section class="section" id="cli"><h2 class="section-title">&#x26A1; eclipse &#x2014; the command-line interface</h2><p class="section-sub">Same dataset, same filters &#x2014; in your terminal and in your pipeline. The <code>eclipse</code> CLI <strong>v0.1.0 is released</strong> &#x2014; install with <code>pip install eclipse-cli</code>, or read the <a href="cli.html">full CLI manual</a>.</p><div class="cli-featured"><div class="cli-head"><div class="cli-dots"><span class="red"></span><span class="yellow"></span><span class="green"></span></div><span class="cli-title">eclipse v0.1.0</span><span class="cli-badge">v0.1.0 &#xB7; RELEASED</span><span class="cli-extra">&#x1F9EC; ACCESSION-FIRST</span></div><div class="cli-body"><h3>One command. One accession list. One pipeline step.</h3><p class="cli-tagline">Query <strong>431,592 genomes</strong> by ST, phylogroup, serotype, CH type, country, source, and year &#x2014; then pipe straight into NCBI <code>datasets</code>. Built to embed ECLIPSE queries in <strong>Nextflow, Snakemake, or a lab&#x2019;s quarterly report script</strong>.</p><div class="cli-terminal"><span class="cli-line"><span class="cli-prompt">$</span> <span class="cli-cmd">eclipse --st ST131 --count</span></span><span class="cli-line"><span class="cli-out">&#8594; 4,657 matching genomes</span></span><span class="cli-line">&nbsp;</span><span class="cli-line"><span class="cli-comment"># assembly accessions &#8594; NCBI datasets</span></span><span class="cli-line"><span class="cli-prompt">$</span> <span class="cli-cmd">eclipse --st ST131 | datasets download genome accession --inputfile /dev/stdin</span></span><span class="cli-line">&nbsp;</span><span class="cli-line"><span class="cli-comment"># stack genotype + geography filters</span></span><span class="cli-line"><span class="cli-prompt">$</span> <span class="cli-cmd">eclipse --st ST131 --phylogroup B2 --country "United Kingdom" --source blood --count</span></span><span class="cli-line">&nbsp;</span><span class="cli-line"><span class="cli-comment"># export plain-text accession lists</span></span><span class="cli-line"><span class="cli-prompt">$</span> <span class="cli-cmd">eclipse --phylogroup B2 --format accessions -o b2.txt</span></span></div><div class="cli-installs"><span class="cli-install"><span class="cli-install-label">pip</span><span class="cli-install-cmd">pip install eclipse-cli</span></span><span class="cli-install"><span class="cli-install-label">docker</span><span class="cli-install-cmd">docker pull bbeckleyhub/eclipse-cli:0.1.0</span></span></div><div class="cli-ctas"><a class="cli-cta primary" href="cli.html">&#x1F5A5;&#xFE0F; Read the CLI manual</a><a class="cli-cta secondary" href="https://github.com/bbeckley-hub/eclipse" target="_blank" rel="noopener">&#x1F419; View on GitHub</a><a class="cli-cta secondary" href="https://github.com/bbeckley-hub/eclipse/issues" target="_blank" rel="noopener">&#x1F41B; Request a feature</a></div></div></div></section><section class="section" id="coming-soon" style="padding-top: 0;"><div class="coming-soon-block"><h3>&#x1F52D; Coming soon</h3><ul><li><strong>&#x1F4E5; SRA run accessions &mdash; coming soon.</strong> Every genome will carry its BioSample and SRA run accession, so you can go straight from a genotype query to <code>fastq-dl</code> or <code>prefetch</code> in one command &mdash; no more BioSample&nbsp;&#x2192;&nbsp;SRA lookups. Watch the <a href="cli.html#multi-format">multi-format section</a> of the manual for the <code>--format sra</code> flag when it lands.</li><li><strong>&#x1F4CA; Expanded dataset &mdash; coming soon.</strong> The current data bundle covers 431,592 assemblies. A larger release is in preparation &mdash; more genomes, more annotations, better metadata coverage. Watch <a href="https://github.com/bbeckley-hub/eclipse">the CLI repo</a> and <a href="https://github.com/bbeckley-hub/argus-data/releases/tag/eclipse-data-v1.0.0">argus-data</a> for the next version.</li></ul></div></section>
+
+<section class="section" id="recommended" style="padding-top: 0;"><div class="recommended-block"><h3>&#x1F4DA; Recommended complementary resource</h3><p><strong><a href="https://allthebacteria.org/" target="_blank" rel="noopener">AllTheBacteria</a></strong> &mdash; a collection of ~2 million bacterial genomes from public sources, re-annotated with a uniform pipeline. Where <em>ECLIPSE</em> gives you deep, curated <em>E. coli</em> typing and gene layers, <em>AllTheBacteria</em> gives you broad genus- and kingdom-wide breadth. Use them together: ECLIPSE for <em>E. coli</em> surveillance, AllTheBacteria for cross-species comparisons and novel-lineage discovery.</p></div></section>
 
 <!-- ============ ARGUS FAMILY ============ -->
 <section class="argus-strip-section">
@@ -818,6 +886,8 @@ a.argus-mini { cursor: pointer; }
 </section>
 
 <section class="section" id="cite" style="padding-top: 0;"><div class="cite-block"><h3>&#x1F4DA; Please cite ECLIPSE</h3><p>If you use ECLIPSE in your research, please cite the data bundle and the underlying pipeline &#x2014; the bundle DOI is citable now, ahead of the peer-reviewed manuscript:</p><p><strong>Data bundle (ECLIPSE v0.4.0):</strong> Beckley, B. (2026). ECLIPSE data bundle: typing, gene annotation, and metadata tables for 431,592 <em>Escherichia coli</em> genomes (Version 0.4.0) [Dataset]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25247809" target="_blank" rel="noopener">doi:10.5281/zenodo.25247809</a></p><p><strong>Pipeline:</strong> Beckley B, Amarh V. <strong>EcoliTyper: a species-optimized computational pipeline for comprehensive genotyping and surveillance of <em>Escherichia coli</em></strong>. <em>BMC Bioinformatics</em>. 2026. <a href="https://doi.org/10.1186/s12859-026-06529-6" target="_blank" rel="noopener">doi:10.1186/s12859-026-06529-6</a></p><p><strong>Metadata:</strong> BioSample records from the NCBI Assembly database &#x2014; country, isolation source, host, and collection date attributes.</p></div></section>
+
+<section class="xmas-section" id="xmas"><div class="xmas-head"><span class="xmas-eye">&#x1F384;</span><div><div class="xmas-eyebrow">HOLIDAY GREETINGS &#xB7; 2026</div><h2>Thank you for a year of open science</h2><p class="xmas-sub">Behind every genome, every ST, every serotype, there is a person who took the time to sequence it, deposit it, and share it with the world. To everyone who contributed data, bug reports, feature requests, and encouragement this year &#x2014; <strong>thank you</strong>. Here&#x2019;s to a 2027 with fewer resistant infections, more open data, and even better surveillance.</p></div></div><div class="xmas-quote">&#x201C;I do not know what I may appear to the world, but to myself I seem to have been only like a boy playing on the seashore, and diverting myself in now and then finding a smoother pebble or a prettier shell than ordinary, whilst the great ocean of truth lay all undiscovered before me.&#x201D; <span class="xmas-quote-author">&#x2014; Isaac Newton</span></div></section>
 
 <footer class="argus-footer">
   <div class="sf-wrap">
@@ -849,6 +919,7 @@ a.argus-mini { cursor: pointer; }
           <li><a href="https://pubmlst.org/">PubMLST</a> &#x2014; MLST schemes</li>
           <li><a href="https://github.com/bbeckley-hub/argus-data">argus-data</a> &#x2014; data bundle</li>
           <li><a href="https://github.com/bbeckley-hub/argus-code">argus-code</a> &#x2014; pipeline &amp; site generators</li>
+          <li><a href="https://allthebacteria.org/">AllTheBacteria</a> &#x2014; ~2M bacterial genomes</li>
         </ul>
       </div>
       <div class="sf-col">
@@ -871,7 +942,7 @@ a.argus-mini { cursor: pointer; }
     <div class="sf-bottom">
       <span class="sf-legal">&#xA9; 2026 Brown Beckley &#xB7;
       <a href="https://github.com/bbeckley-hub/eclipse/blob/main/LICENSE">MIT License</a></span>
-      <span class="sf-legal">Data bundle v1.1.0 &#xB7; Updated <span id="generated-at"></span></span>
+      <span class="sf-legal">Data bundle v1.0.0 &#xB7; Updated <span id="generated-at"></span></span>
       <span class="sf-legal">Web figures may differ slightly from the shipped data bundle.</span>
     </div>
   </div>
@@ -941,6 +1012,20 @@ a.argus-mini { cursor: pointer; }
         } catch (e) {}
         waawClose.addEventListener('click', function () {
             waawRibbon.classList.add('hidden');
+            try { localStorage.setItem(KEY, '1'); } catch (e) {}
+        });
+    }
+
+    /* ---- XMAS ribbon dismiss (localStorage) ---- */
+    const xmasRibbon = document.getElementById('xmas-ribbon');
+    const xmasClose  = document.getElementById('xmas-close');
+    if (xmasRibbon && xmasClose) {
+        const KEY = 'eclipse_xmas_dismissed_2026';
+        try {
+            if (localStorage.getItem(KEY) === '1') xmasRibbon.classList.add('hidden');
+        } catch (e) {}
+        xmasClose.addEventListener('click', function () {
+            xmasRibbon.classList.add('hidden');
             try { localStorage.setItem(KEY, '1'); } catch (e) {}
         });
     }

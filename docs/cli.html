@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CLI Manual &#x2014; ECLIPSE</title>
-<meta name="description" content="Manual for the eclipse command-line interface &#x2014; query 431,592 Escherichia coli genomes from your terminal. Standalone for the E. coli community, and the E. coli module of ARGUS-CLI.">
+<meta name="description" content="Manual for the eclipse command-line interface &#x2014; query 431,592 Escherichia coli genomes from your terminal. Install via pip, uv, pipx, or Docker. Standalone for the E. coli community, and the E. coli module of ARGUS-CLI.">
 <style>
 
 :root {
@@ -31,7 +31,6 @@ body {
     *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
-/* ---- nav (canonical) ---- */
 .argus-nav {
     background: var(--navy); color: white; padding: 20px 32px;
     display: flex; align-items: center; justify-content: space-between;
@@ -68,7 +67,6 @@ body {
     box-shadow: 0 3px 10px #7c3aed66;
 }
 
-/* ---- hero ---- */
 .page-header {
     background:
         radial-gradient(circle at 20% 25%, #7c3aed26 0%, transparent 55%),
@@ -128,20 +126,6 @@ body {
 
 main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
 
-/* ---- note block (How to read this page) ---- */
-.note-block { background: var(--card); border: 1px solid var(--border);
-    border-left: 5px solid var(--gold); border-radius: 12px;
-    padding: 18px 22px; margin: 36px 0 20px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-.note-block h3 { font-size: 1em; margin-bottom: 8px; color: var(--accent-dark); }
-.note-block p { margin: 6px 0; font-size: 0.9em; color: #334155; }
-.note-block code { background: var(--accent-light); color: var(--accent-dark);
-    font-weight: 800; padding: 1px 6px; border-radius: 4px; font-size: 0.92em;
-    font-family: 'SF Mono', Monaco, monospace; }
-.note-block .warn { background: #fffbeb; border: 1px solid #fde68a;
-    color: #78350f; border-radius: 8px; padding: 10px 14px; margin-top: 10px; }
-
-/* ---- canonical sf-* footer (violet; gold ONLY via var(--gold)) ---- */
 .argus-footer { background: var(--navy); color: #94a3b8;
     margin-top: 40px; padding: 0; text-align: left; font-size: 0.88em;
     line-height: 1.6; border-top: 2px solid #7c3aed33; }
@@ -188,7 +172,6 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
     clip: rect(0,0,0,0); white-space: nowrap; border: 0;
 }
 
-/* ---- responsive (chrome) ---- */
 @media (max-width: 1100px) {
     .argus-nav .brand-emoji { font-size: 3.4em; }
     .argus-nav .brand-name { font-size: 2.2em; }
@@ -201,15 +184,11 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
     .sf-grid { grid-template-columns: 1fr 1fr; }
     .stat-card .value { font-size: 1.35em; }
 }
-@media (max-width: 700px) {
-    .controls { flex-direction: column; align-items: stretch; }
-}
 @media (max-width: 600px) {
     .sf-grid { grid-template-columns: 1fr; }
     .sf-bottom { flex-direction: column; text-align: center; }
 }
 
-/* ---- manual hero extras ---- */
 .hero-tag {
     display: inline-block;
     background: #7c3aed22;
@@ -220,6 +199,12 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
     border: 1px solid #7c3aed66;
     margin-top: 2px;
 }
+.hero-badges {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;
+    align-items: center;
+}
+.hero-badges a { text-decoration: none; }
+.hero-badges img { height: 22px; display: block; }
 .hero-cta {
     margin-top: 24px;
     display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
@@ -242,7 +227,6 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
 }
 .hero-cta a.secondary:hover { background: #7c3aed33; color: #ffffff; transform: translateY(-2px); }
 
-/* ---- two-column manual layout ---- */
 .manual-layout {
     max-width: 1400px;
     margin: 0 auto;
@@ -281,7 +265,6 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
 .toc a.section-h { font-weight: 700; color: var(--navy); margin-top: 8px; }
 .toc a.section-h:hover { background: var(--accent-light); }
 
-/* ---- sections ---- */
 .manual-content { min-width: 0; }
 .manual-section {
     background: var(--card);
@@ -319,7 +302,6 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
 .manual-section a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 .lead { font-size: 1.08em; color: #334155; line-height: 1.75; margin-bottom: 20px; }
 
-/* ---- code blocks ---- */
 .code-block { position: relative; margin: 14px 0 10px; }
 .code-block pre {
     background: var(--navy);
@@ -349,7 +331,6 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
 .copy-btn:hover { background: var(--accent); color: #ffffff; border-color: var(--accent); }
 .copy-btn.copied { background: var(--accent); color: #ffffff; border-color: var(--accent); }
 
-/* ---- example gallery ---- */
 .example-list { display: flex; flex-direction: column; gap: 22px; }
 .example-item {
     background: #f8fafc; border-radius: 12px; padding: 22px 24px;
@@ -364,7 +345,6 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
     display: inline-block; border-left: 3px solid #f59e0b;
 }
 
-/* ---- flag tables ---- */
 .flag-table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 0.92em; }
 .flag-table th {
     background: var(--navy); color: #c4b5fd;
@@ -388,10 +368,9 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
     border-bottom: 1px solid var(--border);
 }
 
-/* ---- lineage cards ---- */
 .lineage-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: 14px; margin-top: 16px;
 }
 .lineage-card {
@@ -413,7 +392,6 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
     font-family: 'SF Mono', Monaco, monospace; line-height: 1.5;
 }
 
-/* ---- callouts (semantic colours) ---- */
 .callout { padding: 16px 20px; border-radius: 10px; margin: 16px 0; font-size: 0.95em; line-height: 1.65; }
 .callout.info    { background: #eff6ff; border-left: 4px solid #3b82f6; color: #1e3a8a; }
 .callout.success { background: #f0fdf4; border-left: 4px solid #16a34a; color: #065f46; }
@@ -421,7 +399,6 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
 .callout.danger  { background: #fef2f2; border-left: 4px solid #dc2626; color: #991b1b; }
 .callout strong { font-weight: 800; }
 
-/* ---- support section (violet gradient closer) ---- */
 .support-section {
     background: linear-gradient(135deg, #0a1628 0%, #2e1065 100%);
     border-left: 6px solid var(--accent);
@@ -450,7 +427,6 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
 }
 .support-card a:hover { background: var(--accent-dark); }
 
-/* ---- back to top ---- */
 .to-top {
     position: fixed; bottom: 28px; right: 28px;
     width: 48px; height: 48px; border-radius: 50%;
@@ -497,13 +473,19 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
         <div class="module-eyebrow">&#x2328;&#xFE0F; ARGUS-CLI &#xB7; E. COLI MODULE</div>
         <h1>CLI Manual</h1>
         <div class="subtitle">Query 431,592 <em>Escherichia coli</em> genomes from your terminal &#x2014; filter, verify, export.</div>
-        <div class="hero-tag">v0.1.0 &#xB7; &#x1F6A7; under development</div>
+        <div class="hero-tag">v0.1.0 &#xB7; &#x2705; released &#xB7; data v1.0.0</div>
+        <div class="hero-badges">
+            <a href="https://pypi.org/project/eclipse-cli/" target="_blank" rel="noopener"><img src="https://img.shields.io/pypi/v/eclipse-cli.svg" alt="PyPI"></a>
+            <a href="https://hub.docker.com/r/bbeckleyhub/eclipse-cli" target="_blank" rel="noopener"><img src="https://img.shields.io/docker/v/bbeckleyhub/eclipse-cli?label=Docker%20Hub&logo=docker" alt="Docker Hub"></a>
+            <a href="https://github.com/bbeckley-hub/argus-data/releases/tag/eclipse-data-v1.0.0" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/data%20release-v1.0.0-blue" alt="Data release"></a>
+            <a href="https://github.com/bbeckley-hub/eclipse-cli/blob/main/LICENSE" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
+        </div>
         <div class="hero-cta">
             <a class="primary" href="#quickstart">&#x1F680; Get Started</a>
-            <a class="secondary" href="https://github.com/bbeckley-hub/eclipse" target="_blank" rel="noopener">&#x2B50; Star on GitHub</a>
+            <a class="secondary" href="https://pypi.org/project/eclipse-cli/" target="_blank" rel="noopener">&#x1F4E6; pip install eclipse-cli</a>
             <a class="secondary" href="#examples">&#x1F4DA; Browse examples</a>
         </div>
-        <div class="stat-row"><div class="stat-card highlight"><div class="value">431,592</div><div class="label">Genomes</div></div><div class="stat-card"><div class="value">52,949</div><div class="label">ST-typed</div></div><div class="stat-card"><div class="value">ST131 &#xB7; 9.2%</div><div class="label">Top clone</div></div><div class="stat-card"><div class="value">6,143</div><div class="label">AMR genes</div></div></div>
+        <div class="stat-row"><div class="stat-card highlight"><div class="value">431,592</div><div class="label">Genomes</div></div><div class="stat-card"><div class="value">52,620</div><div class="label">ST-typed</div></div><div class="stat-card"><div class="value">2,826</div><div class="label">Serotypes</div></div><div class="stat-card"><div class="value">ST131 &#xB7; 4,650</div><div class="label">Top clone</div></div></div>
     </div>
 </header>
 
@@ -519,9 +501,9 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
             </p>
             <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --count</span>
 <span class="comment"># Step 1: how many ST131 genomes exist globally?</span></code></pre></div>
-            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --country USA --source blood --count</span>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --country &quot;United States&quot; --source blood --count</span>
 <span class="comment"># Step 2: narrow to USA bloodstream isolates</span></code></pre></div>
-            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --country USA --source blood -o st131_blood.txt</span>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --country &quot;United States&quot; --source blood -o st131_blood.txt</span>
 <span class="comment"># Step 3: export the accession list</span></code></pre></div>
             <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">datasets download genome accession --inputfile st131_blood.txt --filename st131_blood.zip</span>
 <span class="comment"># Step 4: download the genomes from NCBI</span></code></pre></div>
@@ -530,13 +512,6 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
                 bloodstream isolates from the USA" to "I have the genome files on my laptop."
                 No scripting, no intermediate files, no pipeline.
             </div>
-            <div class="callout warn">
-                <strong>&#x1F6A7; Under development.</strong> The <code>eclipse</code> CLI is at
-                v0.1.0 and in active development &#x2014; the commands on this page describe
-                the target interface. Watch
-                <a href="https://github.com/bbeckley-hub/eclipse" target="_blank" rel="noopener">github.com/bbeckley-hub/eclipse</a>
-                for the first release.
-            </div>
         </section>
 
         <section class="manual-section" id="install">
@@ -544,9 +519,9 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
             <p>
                 The <code>eclipse</code> CLI is a lightweight Python package. It requires
                 <strong>Python 3.9+</strong> and <code>pandas</code>. No other dependencies, no root
-                access. The full <strong>431,592-genome dataset ships as a companion data
-                bundle</strong>, so queries run locally with no API keys and no network access
-                after setup.
+                access. The full <strong>431,592-genome dataset ships bundled inside the
+                package</strong> &#x2014; queries run locally with no API keys and no network
+                access after setup.
             </p>
             <p>Choose whichever method fits your workflow &#x2014; all of them deliver the same CLI:</p>
 
@@ -559,32 +534,37 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
             <h3>pipx (isolated environment)</h3>
             <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pipx install eclipse-cli</span></code></pre></div>
 
-            <h3>conda (Bioconda)</h3>
-            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">conda install -c bioconda eclipse-cli</span></code></pre></div>
-
             <h3>Docker</h3>
-            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">docker pull bbeckleyhub/eclipse-cli:latest</span></code></pre></div>
-            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">docker run --rm bbeckleyhub/eclipse-cli:latest --version</span></code></pre></div>
-
-            <h3>Offline install (HPC / no internet)</h3>
-            <p>
-                Download the data bundle once on any networked machine (it is the same
-                <code>eclipse_data_all.zip</code> published on the
-                <a href="downloads.html">Downloads page</a>), then point the CLI at it locally:
-            </p>
-            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse init --from-file eclipse_data_all.zip</span>
-<span class="comment"># offline data bootstrap</span></code></pre></div>
-            <div class="callout warn">
-                <strong>&#x23F3; Release pending.</strong> The PyPI/Bioconda packages are not
-                published yet &#x2014; the commands above are the target interface. Until the first
-                release, the complete dataset is already queryable in your browser on every page
-                of this site, and the raw tables are on the
-                <a href="downloads.html">Downloads page</a>.
-            </div>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">docker pull bbeckleyhub/eclipse-cli:0.1.0</span></code></pre></div>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">docker run --rm bbeckleyhub/eclipse-cli:0.1.0 --st 131 --count</span></code></pre></div>
 
             <h3>Verify the install</h3>
-            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --version</span></code></pre></div>
-            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --count</span></code></pre></div>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --version</span>
+<span class="comment"># CLI version + data version</span></code></pre></div>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --count</span>
+<span class="comment"># should print 4,650</span></code></pre></div>
+
+            <h3>Refresh the data bundle</h3>
+            <p>
+                The CLI and the data are versioned independently. Install or refresh the data
+                bundle at any time with <code>eclipse init</code>. The bundle ships
+                <strong>15 gzipped files, 24 MB</strong>, verified with SHA-256.
+            </p>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse init</span>
+<span class="comment"># install latest data release</span></code></pre></div>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse init -v 1.0.0</span>
+<span class="comment"># pin to a specific data version</span></code></pre></div>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse init -f eclipse-data.zip</span>
+<span class="comment"># install from a local zip (offline)</span></code></pre></div>
+
+            <div class="callout info">
+                <strong>Release status:</strong> Data bundle
+                <strong>v1.0.0</strong> is live at
+                <a href="https://github.com/bbeckley-hub/argus-data/releases/tag/eclipse-data-v1.0.0" target="_blank" rel="noopener">argus-data/eclipse-data-v1.0.0</a>
+                &#x2014; SHA-256 <code>3ddaf55860f5c4bd&#x2026;</code>.
+                The wheel bundles this exact release, so after <code>pip install</code> the CLI
+                works out of the box with no further setup.
+            </div>
         </section>
 
         <section class="manual-section" id="first-query">
@@ -601,47 +581,48 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
             <p>Now try your first real query &#x2014; count ST131 genomes:</p>
             <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --lineage ST131 --count</span></code></pre></div>
 
-            <p>You should see a number like <code>4,657</code>. That's the number of
-            ST131 genomes in the ECLIPSE database right now &#x2014; 9.2% of the
-            52,949 ST-typed genomes.</p>
+            <p>You should see <code>4,650</code>. That's the number of
+            ST131 genomes in the ECLIPSE database right now &#x2014; 8.8% of the
+            52,620 ST-typed genomes.</p>
         </section>
 
         <section class="manual-section" id="flags">
             <h2>&#x1F9FE; Core Flags</h2>
             <p class="lead">
                 Every flag can be combined with every other flag. The CLI applies them
-                sequentially &#x2014; each filter narrows the result set further.
+                sequentially &#x2014; each filter narrows the result set further. Commas inside a
+                flag mean OR; <code>--not-</code> twins exclude.
             </p>
-            <div class="flag-group-title">Typing filters</div><table class="flag-table"><thead><tr><th>Flag</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td><code>--st</code></td><td>MLST Sequence Type</td><td class="flag-ex"><code>--st 131 or --st ST131</code></td></tr><tr><td><code>--phylogroup</code></td><td>Clermont phylogroup (A, B1, B2, C, D, E, F)</td><td class="flag-ex"><code>--phylogroup B2</code></td></tr><tr><td><code>--serotype</code></td><td>Full O:H serotype</td><td class="flag-ex"><code>--serotype &quot;O157:H7&quot;</code></td></tr><tr><td><code>--o</code></td><td>O-antigen only</td><td class="flag-ex"><code>--o 157</code></td></tr><tr><td><code>--h</code></td><td>H-flagellin only</td><td class="flag-ex"><code>--h 4</code></td></tr><tr><td><code>--fumc</code></td><td>fumC allele (Clermont quadruplex)</td><td class="flag-ex"><code>--fumc 14</code></td></tr><tr><td><code>--fimh</code></td><td>fimH type (CH-typing)</td><td class="flag-ex"><code>--fimh 30</code></td></tr></tbody></table><div class="flag-group-title">Gene content</div><table class="flag-table"><thead><tr><th>Flag</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td><code>--amr</code></td><td>AMR gene(s), comma-separated</td><td class="flag-ex"><code>--amr blaCTX-M-15,tetA</code></td></tr><tr><td><code>--vfdb</code></td><td>Curated virulence family/families</td><td class="flag-ex"><code>--vfdb iutA,eae</code></td></tr><tr><td><code>--plasmid</code></td><td>Plasmid replicon(s)</td><td class="flag-ex"><code>--plasmid IncFIA,IncFIB</code></td></tr><tr><td><code>--mutation</code></td><td>Point mutation(s)</td><td class="flag-ex"><code>--mutation gyrA_S83L</code></td></tr><tr><td><code>--any</code></td><td>Match ANY gene (default ALL)</td><td class="flag-ex"><code>--amr blaCTX-M-15,tetA --any</code></td></tr></tbody></table><div class="flag-group-title">Epidemiological metadata</div><table class="flag-table"><thead><tr><th>Flag</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td><code>--country</code></td><td>Country of origin</td><td class="flag-ex"><code>--country USA</code></td></tr><tr><td><code>--continent</code></td><td>Continent of origin</td><td class="flag-ex"><code>--continent Africa</code></td></tr><tr><td><code>--source</code></td><td>Isolation source</td><td class="flag-ex"><code>--source blood</code></td></tr><tr><td><code>--host</code></td><td>Host species</td><td class="flag-ex"><code>--host &quot;Homo sapiens&quot;</code></td></tr><tr><td><code>--year</code></td><td>Collection year or range</td><td class="flag-ex"><code>--year 2019  or  2015-2023</code></td></tr></tbody></table><div class="flag-group-title">Output</div><table class="flag-table"><thead><tr><th>Flag</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td><code>--format</code></td><td>One or more formats (tsv, csv, json, accession, sra, biosample, bioproject)</td><td class="flag-ex"><code>--format tsv,accession,sra</code></td></tr><tr><td><code>-o</code></td><td>Output base path (--output)</td><td class="flag-ex"><code>-o st131_results</code></td></tr><tr><td><code>--count</code></td><td>Print count only</td><td class="flag-ex"><code>--count</code></td></tr><tr><td><code>-q</code></td><td>Quiet mode — suppress banner (scripts)</td><td class="flag-ex"><code>-q</code></td></tr><tr><td><code>--debug</code></td><td>Show row counts per filter</td><td class="flag-ex"><code>--debug</code></td></tr></tbody></table><div class="flag-group-title">Shortcuts</div><table class="flag-table"><thead><tr><th>Flag</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td><code>--lineage</code></td><td>Pre-defined signature</td><td class="flag-ex"><code>--lineage ST131</code></td></tr><tr><td><code>--config</code></td><td>JSON config file</td><td class="flag-ex"><code>--config query.json</code></td></tr><tr><td><code>--examples</code></td><td>Show example gallery</td><td class="flag-ex"><code>--examples</code></td></tr><tr><td><code>--about</code></td><td>Author and citation info</td><td class="flag-ex"><code>--about</code></td></tr><tr><td><code>--version</code></td><td>Version number</td><td class="flag-ex"><code>--version</code></td></tr></tbody></table>
+            <div class="flag-group-title">Typing filters</div><table class="flag-table"><thead><tr><th>Flag</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td><code>--st</code></td><td>MLST Sequence Type</td><td class="flag-ex"><code>--st 131  or  --st ST131</code></td></tr><tr><td><code>--fumc</code></td><td>CHTyper FumC allele type</td><td class="flag-ex"><code>--fumc 11  or  --fumc fumC11</code></td></tr><tr><td><code>--fimh</code></td><td>CHTyper FimH allele type</td><td class="flag-ex"><code>--fimh 30  or  --fimh fimH30</code></td></tr><tr><td><code>--serotype</code></td><td>Full O:H serotype, O only, or H only</td><td class="flag-ex"><code>--serotype O25:H4  or  O157  or  H4</code></td></tr><tr><td><code>--o-type</code></td><td>O antigen only</td><td class="flag-ex"><code>--o-type O25</code></td></tr><tr><td><code>--h-type</code></td><td>H flagellin only</td><td class="flag-ex"><code>--h-type H4</code></td></tr><tr><td><code>--phylogroup</code></td><td>Clermont phylogroup (A / B1 / B2 / D / E / F)</td><td class="flag-ex"><code>--phylogroup B2</code></td></tr><tr><td><code>--has-st</code></td><td>Only genomes with an MLST ST assigned</td><td class="flag-ex"><code>--has-st</code></td></tr><tr><td><code>--has-serotype</code></td><td>Only genomes with a serotype assigned</td><td class="flag-ex"><code>--has-serotype</code></td></tr><tr><td><code>--has-chtyper</code></td><td>Only genomes with a CHTyper FumC/FimH result</td><td class="flag-ex"><code>--has-chtyper</code></td></tr></tbody></table><div class="flag-group-title">Gene content</div><table class="flag-table"><thead><tr><th>Flag</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td><code>--amr</code></td><td>AMR gene(s), comma-separated (AMRFinderPlus)</td><td class="flag-ex"><code>--amr blaCTX-M-15,tetA</code></td></tr><tr><td><code>--vir</code></td><td>VFDB virulence gene(s), comma-separated</td><td class="flag-ex"><code>--vir aap</code></td></tr><tr><td><code>--plasmid</code></td><td>Plasmid replicon(s), comma-separated</td><td class="flag-ex"><code>--plasmid IncFIB,IncFIA</code></td></tr><tr><td><code>--mutation</code></td><td>Point mutation(s), comma-separated</td><td class="flag-ex"><code>--mutation gyrA_S83L</code></td></tr><tr><td><code>--any</code></td><td>Match ANY gene in a flag (default: ALL)</td><td class="flag-ex"><code>--amr blaCTX-M-15,blaTEM-1 --any</code></td></tr><tr><td><code>--crab</code></td><td>Acquired carbapenemase filter (KPC, NDM, VIM, IMP, OXA-48-like)</td><td class="flag-ex"><code>--crab</code></td></tr></tbody></table><div class="flag-group-title">Epidemiological metadata</div><table class="flag-table"><thead><tr><th>Flag</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td><code>--country</code></td><td>Country of origin (searches country and country_raw)</td><td class="flag-ex"><code>--country USA  or  --country China</code></td></tr><tr><td><code>--region</code></td><td>Region or continent</td><td class="flag-ex"><code>--region Africa</code></td></tr><tr><td><code>--source</code></td><td>Isolation source</td><td class="flag-ex"><code>--source blood</code></td></tr><tr><td><code>--host</code></td><td>Host species</td><td class="flag-ex"><code>--host &quot;Homo sapiens&quot;</code></td></tr><tr><td><code>--year</code></td><td>Collection year or range</td><td class="flag-ex"><code>--year 2019  or  2015-2023</code></td></tr></tbody></table><div class="flag-group-title">Quality filters</div><table class="flag-table"><thead><tr><th>Flag</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td><code>--complete-only</code></td><td>Only Complete Genome assemblies</td><td class="flag-ex"><code>--complete-only</code></td></tr><tr><td><code>--min-completeness</code></td><td>Minimum CheckM completeness (%)</td><td class="flag-ex"><code>--min-completeness 95</code></td></tr><tr><td><code>--max-contamination</code></td><td>Maximum CheckM contamination (%)</td><td class="flag-ex"><code>--max-contamination 2</code></td></tr></tbody></table><div class="flag-group-title">Boolean exclusions</div><table class="flag-table"><thead><tr><th>Flag</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td><code>--not-st</code></td><td>Exclude MLST ST match</td><td class="flag-ex"><code>--not-st 131</code></td></tr><tr><td><code>--not-serotype</code></td><td>Exclude serotype match</td><td class="flag-ex"><code>--not-serotype O25:H4</code></td></tr><tr><td><code>--not-phylogroup</code></td><td>Exclude phylogroup match</td><td class="flag-ex"><code>--not-phylogroup B2</code></td></tr><tr><td><code>--not-country</code></td><td>Exclude country match</td><td class="flag-ex"><code>--not-country China</code></td></tr><tr><td><code>--not-amr</code></td><td>Exclude AMR gene(s)</td><td class="flag-ex"><code>--not-amr blaNDM</code></td></tr><tr><td><code>--not-crab</code></td><td>Exclude carbapenemase producers</td><td class="flag-ex"><code>--not-crab</code></td></tr><tr><td><code>(all fields)</code></td><td>Every filter has a --not- twin. Comma = OR within a flag.</td><td class="flag-ex"><code>--not-st 131,ST73</code></td></tr></tbody></table><div class="flag-group-title">Output</div><table class="flag-table"><thead><tr><th>Flag</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td><code>--format, -f</code></td><td>One or more formats: accession, tsv, csv, json, biosample, bioproject</td><td class="flag-ex"><code>--format tsv,accession</code></td></tr><tr><td><code>-o, --output</code></td><td>Output base path (extension added per format)</td><td class="flag-ex"><code>-o st131_results</code></td></tr><tr><td><code>--count</code></td><td>Print count only and exit</td><td class="flag-ex"><code>--count</code></td></tr><tr><td><code>-q, --quiet</code></td><td>Suppress banner and footer (for scripting)</td><td class="flag-ex"><code>-q</code></td></tr><tr><td><code>--debug</code></td><td>Show row counts after each filter</td><td class="flag-ex"><code>--debug</code></td></tr></tbody></table><div class="flag-group-title">Shortcuts and diagnostics</div><table class="flag-table"><thead><tr><th>Flag</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td><code>--lineage</code></td><td>Pre-defined lineage shortcut (13 total, see the grid below)</td><td class="flag-ex"><code>--lineage ST131  or  ST131-H30</code></td></tr><tr><td><code>--config</code></td><td>JSON config file for reproducible queries</td><td class="flag-ex"><code>--config query.json</code></td></tr><tr><td><code>--data-dir</code></td><td>Override the data directory</td><td class="flag-ex"><code>--data-dir /scratch/eclipse</code></td></tr><tr><td><code>--list</code></td><td>List unique values for a field and exit</td><td class="flag-ex"><code>--list st  or  --list serotype</code></td></tr><tr><td><code>--examples</code></td><td>Show the example gallery</td><td class="flag-ex"><code>--examples</code></td></tr><tr><td><code>--about</code></td><td>Author, affiliation, citations, and links</td><td class="flag-ex"><code>--about</code></td></tr><tr><td><code>--version</code></td><td>Show CLI version and data version</td><td class="flag-ex"><code>--version</code></td></tr></tbody></table>
         </section>
 
         <section class="manual-section" id="lineages">
             <h2>&#x1F3F7;&#xFE0F; Lineage Signatures</h2>
             <p class="lead">
                 Typing an entire clone's genotype by hand is tedious. Use <code>--lineage</code> to
-                apply a curated signature in one flag. Any flag you pass <em>alongside</em>
-                <code>--lineage</code> will override the corresponding component.
+                apply a curated signature shortcut in one flag. Any flag you pass <em>alongside</em>
+                <code>--lineage</code> will override or add to the signature.
             </p>
-            <div class="lineage-grid"><div class="lineage-card" style="--lc: #7c3aed;"><div class="lc-name">ST131</div><div class="lc-sig">ST131 &#xB7; B2 &#xB7; fimH30 &#xB7; O25b:H4</div></div><div class="lineage-card" style="--lc: #64748b;"><div class="lc-name">ST10</div><div class="lc-sig">ST10 &#xB7; A &#xB7; fimH1 &#xB7; commensal</div></div><div class="lineage-card" style="--lc: #0ea5e9;"><div class="lc-name">ST73</div><div class="lc-sig">ST73 &#xB7; B2 &#xB7; UPEC</div></div><div class="lineage-card" style="--lc: #0d9488;"><div class="lc-name">ST95</div><div class="lc-sig">ST95 &#xB7; B2 &#xB7; UPEC / NMEC &#xB7; K1</div></div><div class="lineage-card" style="--lc: #db2777;"><div class="lc-name">ST127</div><div class="lc-sig">ST127 &#xB7; B2 &#xB7; UPEC</div></div><div class="lineage-card" style="--lc: #f59e0b;"><div class="lc-name">ST69</div><div class="lc-sig">ST69 &#xB7; D &#xB7; UPEC</div></div><div class="lineage-card" style="--lc: #65a30d;"><div class="lc-name">ST38</div><div class="lc-sig">ST38 &#xB7; D &#xB7; ExPEC</div></div><div class="lineage-card" style="--lc: #0891b2;"><div class="lc-name">ST405</div><div class="lc-sig">ST405 &#xB7; D &#xB7; MDR</div></div><div class="lineage-card" style="--lc: #ca8a04;"><div class="lc-name">ST58</div><div class="lc-sig">ST58 &#xB7; B1 &#xB7; ExPEC</div></div><div class="lineage-card" style="--lc: #dc2626;"><div class="lc-name">ST410</div><div class="lc-sig">ST410 &#xB7; A &#xB7; emerging MDR</div></div></div>
+            <div class="lineage-grid"><div class="lineage-card" style="--lc: #7c3aed;"><div class="lc-name">ST131</div><div class="lc-sig">eclipse --st 131</div></div><div class="lineage-card" style="--lc: #a78bfa;"><div class="lc-name">ST131-H30</div><div class="lc-sig">eclipse --st 131 --fimh 30</div></div><div class="lineage-card" style="--lc: #0ea5e9;"><div class="lc-name">ST73</div><div class="lc-sig">eclipse --st 73</div></div><div class="lineage-card" style="--lc: #0d9488;"><div class="lc-name">ST95</div><div class="lc-sig">eclipse --st 95</div></div><div class="lineage-card" style="--lc: #f59e0b;"><div class="lc-name">ST69</div><div class="lc-sig">eclipse --st 69</div></div><div class="lineage-card" style="--lc: #64748b;"><div class="lc-name">ST10</div><div class="lc-sig">eclipse --st 10</div></div><div class="lineage-card" style="--lc: #0891b2;"><div class="lc-name">ST405</div><div class="lc-sig">eclipse --st 405</div></div><div class="lineage-card" style="--lc: #7e22ce;"><div class="lc-name">ST648</div><div class="lc-sig">eclipse --st 648</div></div><div class="lineage-card" style="--lc: #dc2626;"><div class="lc-name">ST410</div><div class="lc-sig">eclipse --st 410</div></div><div class="lineage-card" style="--lc: #65a30d;"><div class="lc-name">ST38</div><div class="lc-sig">eclipse --st 38</div></div><div class="lineage-card" style="--lc: #84cc16;"><div class="lc-name">ST12</div><div class="lc-sig">eclipse --st 12</div></div><div class="lineage-card" style="--lc: #db2777;"><div class="lc-name">ST127</div><div class="lc-sig">eclipse --st 127</div></div><div class="lineage-card" style="--lc: #ec4899;"><div class="lc-name">ST1193</div><div class="lc-sig">eclipse --st 1193</div></div></div>
 
-            <h3>Override a component</h3>
+            <h3>Override or extend a signature</h3>
             <p>
                 For example, ST131 is globally distributed. Restrict it to Japan:
             </p>
             <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --lineage ST131 --country Japan --count</span></code></pre></div>
 
             <p>
-                The ST131 signature supplies the phylogroup (B2), fimH30 and O25b:H4 serotype
-                context. Your <code>--country Japan</code> flag overrides nothing &#x2014; it just adds
-                a filter on top. But if you also passed <code>--o 157</code>, that would override
-                the signature's O-antigen.
+                The <code>ST131</code> signature is <code>--st 131</code>. Your
+                <code>--country Japan</code> flag is added on top, narrowing the result. If you
+                also wanted the pandemic subclone, use <code>--lineage ST131-H30</code>
+                (equivalent to <code>--st 131 --fimh 30</code>).
             </p>
             <div class="callout info">
-                <strong>Where do signatures come from?</strong> Each signature is a curated
-                literature overlay &#x2014; a validated combination of MLST, phylogroup, fimH and
-                serotype taken from the clone-definition literature. The genome counts underneath
-                always come straight from the data, exactly like the
-                <a href="lineages.html">Lineages page</a>.
+                <strong>What's in a signature?</strong> Most lineage shortcuts are pure MLST
+                shortcuts &#x2014; <code>--lineage ST73</code> is <code>--st 73</code>, no more,
+                no less. Only <code>ST131-H30</code> adds a second filter
+                (<code>--fimh 30</code>) because H30 is defined by fimH typing, not ST alone.
+                The cards above show the exact expansion for each one.
             </div>
         </section>
 
@@ -651,14 +632,15 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
                 Copy-paste any of these commands. Each is a real query that returns real data.
                 The full list is also available in the terminal with <code>eclipse --examples</code>.
             </p>
-            <h3 id="ex-counting">&#x1F4CA; Counting Genomes</h3><p>Get a number fast — perfect for checking how much data exists before you commit to downloading.</p><div class="example-list"><div class="example-item"><div class="ex-title">ST131 globally</div><div class="ex-desc">The world's dominant extraintestinal pathogenic E. coli clone.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --count</span></code></pre></div><div class="ex-note">&#x1F4A1; Returns 4,657 genomes (9.2% of the ST-typed dataset).</div></div><div class="example-item"><div class="ex-title">ST10 — the great commensal</div><div class="ex-desc">The most widespread generalist lineage in public data.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 10 --count</span></code></pre></div><div class="ex-note">&#x1F4A1; Returns 3,124 genomes (6.1%).</div></div><div class="example-item"><div class="ex-title">All B2 phylogroup genomes</div><div class="ex-desc">Phylogroup B2 holds most extraintestinal pathogenic lineages.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --phylogroup B2 --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">All E. coli from Ghana</div><div class="ex-desc">Demonstrates African surveillance coverage.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --country Ghana --count</span></code></pre></div><div class="ex-note">&#x1F4A1; The African data gap in action — see the Geography page.</div></div></div><h3 id="ex-export">&#x1F4E4; Exporting Accessions</h3><p>Every query exports a clean accession list. You can also export metadata tables, SRA runs, BioSamples, and BioProjects in one command.</p><div class="example-list"><div class="example-item"><div class="ex-title">Plain-text accession list</div><div class="ex-desc">The format 95% of downstream pipelines actually consume.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 -o st131.txt</span></code></pre></div><div class="ex-note">&#x1F4A1; Exports 4,657 accessions.</div></div><div class="example-item"><div class="ex-title">Metadata table AND accession list together</div><div class="ex-desc">One command, two files. Verify the rows, then feed the list downstream.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --format tsv,accession -o st131_results</span></code></pre></div><div class="ex-note">&#x1F4A1; Produces st131_results.tsv and st131_results.txt.</div></div><div class="example-item"><div class="ex-title">Everything, all at once</div><div class="ex-desc">TSV + JSON + accession list — three files, one command.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --format tsv,json,accession -o st131_all</span></code></pre></div></div></div><h3 id="ex-sra">&#x1F4E5; SRA Raw Reads</h3><p>Export SRA run accessions directly for fastq-dl or prefetch — only genomes with a retrievable raw-read run.</p><div class="example-list"><div class="example-item"><div class="ex-title">Export SRA runs for ST131</div><div class="ex-desc">Get a clean list of SRR/ERR/DRR accessions for fastq-dl.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --format sra -o st131_runs</span></code></pre></div></div><div class="example-item"><div class="ex-title">Export BioSamples and BioProjects</div><div class="ex-desc">For sample-level metadata or study-level tracking.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --format biosample,bioproject -o st131_meta</span></code></pre></div><div class="ex-note">&#x1F4A1; Produces st131_meta_biosamples.txt and st131_meta_bioprojects.txt.</div></div><div class="example-item"><div class="ex-title">Raw reads for a surveillance slice</div><div class="ex-desc">Combines genotype, geography and year in one download list.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --country USA --year 2020-2025 --format sra -o st131_usa_runs</span></code></pre></div></div></div><h3 id="ex-genotype">&#x1F9EC; Genotype Queries</h3><p>Filter by gene content across the AMR, virulence, plasmid and mutation layers. Match ALL (default) or ANY with --any.</p><div class="example-list"><div class="example-item"><div class="ex-title">ST131 carrying the aerobactin operon</div><div class="ex-desc">iutA is a signature virulence marker across ExPEC clones.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --vfdb iutA --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">ESBL-plus-tetracycline profiles</div><div class="ex-desc">Match ALL genes — the default AND logic.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --amr blaCTX-M-15,tetA --count</span></code></pre></div><div class="ex-note">&#x1F4A1; Returns genomes carrying both genes.</div></div><div class="example-item"><div class="ex-title">Multi-drug resistance (match ANY)</div><div class="ex-desc">blaCTX-M-15 OR tetA — the OR logic. Returns a much larger union set.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --amr blaCTX-M-15,tetA --any --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">Plasmid replicon filter</div><div class="ex-desc">Find genomes carrying a specific replicon — useful for horizontal-gene-transfer studies.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --plasmid IncFIA --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">Known point mutation</div><div class="ex-desc">The classic quinolone-resistance mutation in gyrase A.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --mutation gyrA_S83L --count</span></code></pre></div></div></div><h3 id="ex-metadata">&#x1F30D; Metadata Queries</h3><p>Combine genotype with country, continent, source, host and year — the core of surveillance.</p><div class="example-list"><div class="example-item"><div class="ex-title">ST131 bloodstream isolates, 2015–2025</div><div class="ex-desc">The clone behind a large share of global ExPEC bacteraemia.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --source blood --year 2015-2025 -o st131_blood.txt</span></code></pre></div></div><div class="example-item"><div class="ex-title">O157:H7 Shiga-toxin genomes</div><div class="ex-desc">The classic EHEC serotype — pair serotype with virulence genes.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --serotype &quot;O157:H7&quot; --vfdb stx1,stx2 --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">ST410 in Africa</div><div class="ex-desc">An emerging MDR lineage — check regional coverage directly.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 410 --continent Africa --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">Human-host isolates from a continent</div><div class="ex-desc">Host metadata filters cleanly alongside geography.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --continent Europe --host &quot;Homo sapiens&quot; --year 2023 --count</span></code></pre></div></div></div><h3 id="ex-diagnostics">&#x1F41E; Diagnostics</h3><p>When a query returns 0 genomes, --debug shows you exactly where the count dropped. The #1 time saver.</p><div class="example-list"><div class="example-item"><div class="ex-title">Debug an impossible genotype</div><div class="ex-desc">ST131 is O25b:H4 — it is never serotype O157:H7. The debug trail shows exactly which filter empties the result.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --serotype &quot;O157:H7&quot; --debug --count</span></code></pre></div><div class="ex-note">&#x1F4A1; Shows the exact step where the count drops to 0.</div></div><div class="example-item"><div class="ex-title">Quiet mode for pipelines</div><div class="ex-desc">Suppresses banner and footer — clean stdout for scripting.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 -q | head -5</span></code></pre></div><div class="ex-note">&#x1F4A1; Exits silently when piped — no BrokenPipeError.</div></div></div><h3 id="ex-lineages">&#x1F3F7;&#xFE0F; Lineage Signatures</h3><p>Use --lineage to apply a curated genotype signature in one flag. Override any component by passing the specific flag yourself.</p><div class="example-list"><div class="example-item"><div class="ex-title">ST131 override</div><div class="ex-desc">ST131 signature, but restricted to Japan instead of global.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --lineage ST131 --country Japan --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">ST410 in Ghana</div><div class="ex-desc">The emerging MDR lineage, checked against West African coverage.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 410 --country Ghana --count</span></code></pre></div><div class="ex-note">&#x1F4A1; Use --st 410 for raw ST coverage; --lineage ST410 for the curated signature.</div></div><div class="example-item"><div class="ex-title">List available signatures</div><div class="ex-desc">An unknown lineage shows the full list of options.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --lineage XYZ</span></code></pre></div><div class="ex-note">&#x1F4A1; Prints all available shortcuts and exits.</div></div></div>
+            <h3 id="ex-counting">&#x1F4CA; Counting Genomes</h3><p>--count prints only the row count and exits — no banner noise, no exports. The fastest way to size a query.</p><div class="example-list"><div class="example-item"><div class="ex-title">ST131 globally</div><div class="ex-desc">The pandemic extraintestinal pathogenic E. coli clone.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --count</span></code></pre></div><div class="ex-note">&#x1F4A1; Returns 4,650 genomes (8.8% of the ST-typed dataset).</div></div><div class="example-item"><div class="ex-title">Phylogroup B2</div><div class="ex-desc">The phylogroup behind most extraintestinal pathogenic lineages.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --phylogroup B2 --count</span></code></pre></div><div class="ex-note">&#x1F4A1; Returns 12,400 genomes.</div></div><div class="example-item"><div class="ex-title">Serotype O25:H4</div><div class="ex-desc">The canonical ST131 serotype, though not exclusive to ST131.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --serotype O25:H4 --count</span></code></pre></div><div class="ex-note">&#x1F4A1; Returns 3,888 genomes.</div></div><div class="example-item"><div class="ex-title">Genomes from Ghana</div><div class="ex-desc">African surveillance coverage.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --country Ghana --count</span></code></pre></div><div class="ex-note">&#x1F4A1; Returns 543 genomes. The African data gap in action.</div></div><div class="example-item"><div class="ex-title">Acquired carbapenemases</div><div class="ex-desc">Any genome carrying KPC, NDM, VIM, IMP, or an OXA-48-like enzyme.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --crab --count</span></code></pre></div><div class="ex-note">&#x1F4A1; Returns 234 genomes.</div></div></div><h3 id="ex-export">&#x1F4E4; Exporting Accessions</h3><p>Every query exports a clean accession list. Combine formats in one command to get metadata tables and lists side by side.</p><div class="example-list"><div class="example-item"><div class="ex-title">Plain-text accession list</div><div class="ex-desc">One accession per line — the format NCBI datasets and every downstream pipeline consume.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 -o st131.txt</span></code></pre></div><div class="ex-note">&#x1F4A1; Writes 4,650 accessions (POSIX trailing newline — wc -l equals 4,650).</div></div><div class="example-item"><div class="ex-title">Metadata table AND accession list together</div><div class="ex-desc">One command, two files.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --format tsv,accession -o st131_results</span></code></pre></div><div class="ex-note">&#x1F4A1; Produces st131_results.tsv (4,651 lines incl. header) and st131_results.txt (4,650 accessions).</div></div><div class="example-item"><div class="ex-title">Three formats at once</div><div class="ex-desc">TSV + JSON + accession list — one command, three files.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --format tsv,json,accession -o st131_all</span></code></pre></div></div></div><h3 id="ex-biosample">&#x1F4E5; BioSample and BioProject</h3><p>Export BioSample and BioProject identifiers for sample-level metadata or study-level tracking — deduplicated across the selection.</p><div class="example-list"><div class="example-item"><div class="ex-title">BioSample identifiers for ST131</div><div class="ex-desc">One line per BioSample, deduplicated.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --format biosample -o st131_bs</span></code></pre></div><div class="ex-note">&#x1F4A1; Writes st131_bs_biosamples.txt.</div></div><div class="example-item"><div class="ex-title">BioProject identifiers</div><div class="ex-desc">One line per submission — useful for bulk study downloads.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --format bioproject -o st131_bp</span></code></pre></div><div class="ex-note">&#x1F4A1; Writes st131_bp_bioprojects.txt.</div></div><div class="example-item"><div class="ex-title">Both at once</div><div class="ex-desc">BioSample + BioProject for the same selection.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --format biosample,bioproject -o st131_meta</span></code></pre></div></div></div><h3 id="ex-genotype">&#x1F9EC; Genotype Queries</h3><p>Filter by gene content across the AMR, VFDB, plasmid, and mutation layers. Match ALL genes (default) or ANY with --any.</p><div class="example-list"><div class="example-item"><div class="ex-title">Extended-spectrum beta-lactamases</div><div class="ex-desc">Match ANY — blaCTX-M-15 OR blaTEM-1.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --amr blaCTX-M-15,blaTEM-1 --any --count</span></code></pre></div><div class="ex-note">&#x1F4A1; Returns 1,042 genomes (union). Default AND would require both.</div></div><div class="example-item"><div class="ex-title">ST131 with blaCTX-M-15</div><div class="ex-desc">The classic ESBL gene on ST131.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --amr blaCTX-M-15 --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">Virulence gene aap</div><div class="ex-desc">aap (dispersin) — one of the curated VFDB families in the E. coli catalogue.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --vir aap --count</span></code></pre></div><div class="ex-note">&#x1F4A1; Returns 141 genomes.</div></div><div class="example-item"><div class="ex-title">Plasmid replicon filter</div><div class="ex-desc">IncFIA-family replicons. Prefix matches family members via the '(' boundary.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --plasmid IncFIA --count</span></code></pre></div><div class="ex-note">&#x1F4A1; Returns 651 genomes. IncFIB is a wider family — 1,109 genomes.</div></div></div><h3 id="ex-metadata">&#x1F30D; Metadata Queries</h3><p>Combine genotype with country, region, source, host, and year.</p><div class="example-list"><div class="example-item"><div class="ex-title">ST131 in the United States</div><div class="ex-desc">The dominant USA clone.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --country &quot;United States&quot; --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">Blood isolates from Africa</div><div class="ex-desc">Region + source combined with AND.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --region Africa --source blood --count</span></code></pre></div><div class="ex-note">&#x1F4A1; Returns 660 genomes.</div></div><div class="example-item"><div class="ex-title">Human-host isolates</div><div class="ex-desc">Host species filter.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --host &quot;Homo sapiens&quot; --count</span></code></pre></div><div class="ex-note">&#x1F4A1; Returns 194,550 genomes.</div></div></div><h3 id="ex-quality">&#x2699;&#xFE0F; Quality Filters</h3><p>Filter by assembly quality, CheckM completeness, and contamination.</p><div class="example-list"><div class="example-item"><div class="ex-title">Complete genomes only</div><div class="ex-desc">assembly_level == 'Complete Genome'.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --complete-only --count</span></code></pre></div><div class="ex-note">&#x1F4A1; Returns 8,454 genomes.</div></div><div class="example-item"><div class="ex-title">High-completeness assemblies</div><div class="ex-desc">CheckM completeness ≥ 95%.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --min-completeness 95 --count</span></code></pre></div><div class="ex-note">&#x1F4A1; Returns 53,684 genomes.</div></div><div class="example-item"><div class="ex-title">Complete and clean</div><div class="ex-desc">Complete Genome AND CheckM contamination ≤ 2%.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --complete-only --max-contamination 2 --count</span></code></pre></div><div class="ex-note">&#x1F4A1; Returns 5,273 genomes.</div></div></div><h3 id="ex-diagnostics">&#x1F41E; Diagnostics</h3><p>When a query returns 0 genomes, --debug shows exactly where the count dropped.</p><div class="example-list"><div class="example-item"><div class="ex-title">Debug an impossible genotype</div><div class="ex-desc">ST131 is O25:H4 — it is never serotype O157:H7. The debug trail shows which filter empties the result.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --serotype &quot;O157:H7&quot; --debug --count</span></code></pre></div><div class="ex-note">&#x1F4A1; Shows the exact step where the count drops to 0.</div></div><div class="example-item"><div class="ex-title">Quiet mode for pipelines</div><div class="ex-desc">Suppresses banner and footer — clean stdout for scripting.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 -q | head -5</span></code></pre></div><div class="ex-note">&#x1F4A1; Exits silently when piped — no BrokenPipeError.</div></div></div><h3 id="ex-lineages">&#x1F3F7;&#xFE0F; Lineage Signatures</h3><p>Use --lineage to apply a curated genotype shortcut in one flag. Override any component by passing the specific flag yourself.</p><div class="example-list"><div class="example-item"><div class="ex-title">ST131 in Japan</div><div class="ex-desc">ST131 signature, restricted to Japan.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --lineage ST131 --country Japan --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">ST131-H30 (fimH30)</div><div class="ex-desc">The pandemic subclone: ST131 + fimH30.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --lineage ST131-H30 --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">List available signatures</div><div class="ex-desc">An unknown lineage prints the full list of options and exits 1.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --lineage XYZ</span></code></pre></div><div class="ex-note">&#x1F4A1; Shows all 13 shortcuts.</div></div></div>
         </section>
 
         <section class="manual-section" id="multi-format">
             <h2>&#x1F4E4; Multi-Format Output</h2>
             <p class="lead">
                 Need both the metadata table <em>and</em> the accession list? Request both in one
-                run. You can also export SRA runs, BioSamples, and BioProjects directly.
+                run. You can also export BioSamples and BioProjects directly for the same
+                selection.
             </p>
 
             <h3>Two files, one command</h3>
@@ -669,6 +651,10 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
             <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --format tsv,json,accession -o st131_all</span>
 <span class="comment"># produces .tsv, .json, and .txt</span></code></pre></div>
 
+            <h3>BioSample and BioProject identifiers</h3>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --format biosample,bioproject -o st131_meta</span>
+<span class="comment"># produces st131_meta_biosamples.txt + st131_meta_bioprojects.txt</span></code></pre></div>
+
             <h3>Which format should I use?</h3>
             <table class="flag-table">
                 <thead>
@@ -677,17 +663,12 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
                 <tbody>
                     <tr>
                         <td><code>accession</code></td>
-                        <td>Downstream NCBI datasets downloads, pipeline integration</td>
+                        <td>Downstream NCBI <code>datasets</code> downloads, pipeline integration</td>
                         <td><code>.txt</code></td>
                     </tr>
                     <tr>
-                        <td><code>sra</code></td>
-                        <td>Raw reads &#x2014; pipe directly to <code>fastq-dl</code> or <code>prefetch</code></td>
-                        <td><code>_sra_runs.txt</code></td>
-                    </tr>
-                    <tr>
                         <td><code>biosample</code></td>
-                        <td>Sample metadata or <code>fastq-dl --group-by-sample</code></td>
+                        <td>Sample-level metadata, <code>fastq-dl --group-by-sample</code></td>
                         <td><code>_biosamples.txt</code></td>
                     </tr>
                     <tr>
@@ -717,6 +698,8 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
                 <strong>Tip:</strong> If you pass <code>-o</code> without a recognized extension,
                 the CLI appends the correct one for each format. So
                 <code>-o st131_results</code> works &#x2014; you don't have to add <code>.tsv</code>.
+                Also, <code>accession</code> exports terminate with a POSIX newline so
+                <code>wc -l</code> reports exactly the row count (4,650 for ST131, not 4,649).
             </div>
         </section>
 
@@ -728,21 +711,21 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
                 your exact result set.
             </p>
 
-            <h3>Create <code>st131_surveillance.json</code></h3>
+            <h3>Create <code>st131_h30_us_blood.json</code></h3>
             <div class="code-block">
 <button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button>
 <pre><code>{
-  "lineage": "ST131",
+  "st": "131",
+  "fimh": "30",
   "country": "United States",
   "source": "blood",
-  "year": "2020-2025",
   "format": "tsv,accession",
-  "output": "st131_surveillance_2020_2025"
+  "output": "st131_h30_us_blood"
 }</code></pre>
 </div>
 
             <h3>Run it</h3>
-            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --config st131_surveillance.json</span></code></pre></div>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --config st131_h30_us_blood.json</span></code></pre></div>
 
             <div class="callout success">
                 <strong>Reproducibility guarantee:</strong> When you email that JSON file to a
@@ -756,7 +739,7 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
                 Config values are defaults. Any command-line flag overrides the corresponding
                 config field:
             </p>
-            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --config st131_surveillance.json --country Japan</span>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --config st131_h30_us_blood.json --country Japan</span>
 <span class="comment"># runs the same query but for Japan instead of the United States</span></code></pre></div>
         </section>
 
@@ -784,9 +767,9 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
 <button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button>
 <pre><code><span class="comment"># Snakemake rule</span>
 rule download_st131:
-    output: "data/st131_accessions.txt"
+    output: "data/st131.txt"
     shell:
-        "eclipse --st 131 --country USA -q -o "</code></pre>
+        "eclipse --st 131 --country 'United States' -q -o data/st131"</code></pre>
 </div>
 
             <div class="callout warn">
@@ -802,24 +785,35 @@ rule download_st131:
             <h3>Zero matches &#x2014; but the query should work?</h3>
             <p>
                 The most common reason a query returns 0 is that the genotype you're asking
-                for <em>doesn't exist in nature</em>. For example, ST131 is O25b:H4 &#x2014; it is
+                for <em>doesn't exist in nature</em>. For example, ST131 is O25:H4 &#x2014; it is
                 never serotype O157:H7. Run with <code>--debug</code> to see exactly where the
                 count drops:
             </p>
             <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --st 131 --serotype &quot;O157:H7&quot; --debug --count</span>
 <span class="comment"># shows which filter is the culprit</span></code></pre></div>
             <p>You'll see something like:</p>
-            <div class="code-block"><pre><code><span class="comment">  [debug] Initial load: 52,949 ST-typed rows</span>
-<span class="comment">  [debug] --st 131: 4,657 rows</span>
+            <div class="code-block"><pre><code><span class="comment">  [debug] Initial load: 431,592 rows</span>
+<span class="comment">  [debug] --st 131: 4,650 rows</span>
 <span class="comment">  [debug] --serotype O157:H7: 0 rows   ← the culprit</span></code></pre></div>
+
+            <h3>Unknown gene error</h3>
+            <p>
+                If you pass a gene name that isn't in the catalogue, the CLI refuses to run and
+                prints the valid names. This is deliberate &#x2014; a silently wrong answer is
+                worse than a loud failure. The VFDB catalogue for E. coli is a curated subset;
+                the common ones are <code>aap</code>, <code>aata</code>, <code>elta</code>,
+                <code>espa</code>, <code>espb</code>, <code>fyua</code>, <code>iron</code>,
+                <code>irp2</code>, <code>iuca</code>, <code>iuta</code>, <code>kpsm</code>,
+                <code>leet3ss</code>.
+            </p>
 
             <h3>Data bundle not found</h3>
             <p>
                 The CLI needs the ECLIPSE data tables locally. Grab the bundle from the
                 <a href="downloads.html">Downloads page</a> and bootstrap it:
             </p>
-            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse init --from-file eclipse_data_all.zip</span>
-<span class="comment"># offline data bootstrap</span></code></pre></div>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse init</span>
+<span class="comment"># or: eclipse init -f /path/to/eclipse-data.zip</span></code></pre></div>
 
             <h3>BrokenPipeError when piping to head / less</h3>
             <p>
@@ -830,7 +824,7 @@ rule download_st131:
             <h3>Still stuck?</h3>
             <p>
                 Open an issue at
-                <a href="https://github.com/bbeckley-hub/eclipse/issues" target="_blank" rel="noopener">github.com/bbeckley-hub/eclipse/issues</a>
+                <a href="https://github.com/bbeckley-hub/eclipse-cli/issues" target="_blank" rel="noopener">github.com/bbeckley-hub/eclipse-cli/issues</a>
                 &#x2014; include your terminal command and the <code>--debug</code> output.
             </p>
         </section>
@@ -852,7 +846,7 @@ rule download_st131:
                     </tr>
                     <tr>
                         <td><code>eclipse init</code></td>
-                        <td>Bootstrap or refresh the local data bundle (add <code>--from-file ZIP</code> for offline installs)</td>
+                        <td>Install or refresh the data bundle (add <code>-f eclipse-data.zip</code> for offline installs, <code>-v 1.0.0</code> to pin a version)</td>
                     </tr>
                     <tr>
                         <td><code>eclipse --examples</code></td>
@@ -863,15 +857,27 @@ rule download_st131:
                         <td>Author, affiliation, citations, and links</td>
                     </tr>
                     <tr>
+                        <td><code>eclipse --list FIELD</code></td>
+                        <td>List unique values for a column &#x2014; <code>st</code>, <code>serotype</code>, <code>phylogroup</code>, <code>country</code>, <code>fumc</code>, <code>fimh</code>, <code>o_type</code>, <code>h_type</code>, <code>region</code>, <code>source</code>, <code>host</code>, <code>year</code>, <code>assembly_level</code></td>
+                    </tr>
+                    <tr>
                         <td><code>eclipse --help</code></td>
                         <td>Formal help &#x2014; full flag reference</td>
                     </tr>
                     <tr>
                         <td><code>eclipse --version</code></td>
-                        <td>Version number</td>
+                        <td>CLI version and data version</td>
                     </tr>
                 </tbody>
             </table>
+
+            <h3>Explore the data</h3>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --list serotype</span>
+<span class="comment"># list all 2,826 unique serotype values</span></code></pre></div>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --list country</span>
+<span class="comment"># list all 162 unique countries</span></code></pre></div>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">&#x1F4CB; Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">eclipse --list st</span>
+<span class="comment"># list all unique MLST STs</span></code></pre></div>
 
             <div class="callout info">
                 <strong>Two homes for the same queries.</strong> <code>eclipse</code> is the
@@ -882,8 +888,7 @@ rule download_st131:
                 <em>S. aureus</em> (SAURUS), <em>E. coli</em> (ECLIPSE), <em>K. pneumoniae</em>
                 (KLEOS), <em>A. baumannii</em> (ABYSS), <em>P. aeruginosa</em> (PSEUDA),
                 <em>E. faecium</em> (EMPIRE) and <em>Enterobacter</em> (ENTROPY) &#x2014; over
-                <strong>1&nbsp;million accessions</strong> in total. Learn <code>eclipse</code>
-                once, use it across the whole ARGUS family.
+                <strong>1&nbsp;million accessions</strong> in total.
             </div>
         </section>
 
@@ -898,13 +903,13 @@ rule download_st131:
                     <div class="s-icon">&#x2B50;</div>
                     <div class="s-title">Star the repo</div>
                     <div class="s-text">A GitHub star helps other researchers discover ECLIPSE.</div>
-                    <a href="https://github.com/bbeckley-hub/eclipse" target="_blank" rel="noopener">&#x2B50; Star on GitHub</a>
+                    <a href="https://github.com/bbeckley-hub/eclipse-cli" target="_blank" rel="noopener">&#x2B50; Star on GitHub</a>
                 </div>
                 <div class="support-card">
                     <div class="s-icon">&#x1F41B;</div>
                     <div class="s-title">Report bugs</div>
                     <div class="s-text">Found an error? Open an issue &#x2014; every report improves the resource.</div>
-                    <a href="https://github.com/bbeckley-hub/eclipse/issues" target="_blank" rel="noopener">&#x1F41B; Open an issue</a>
+                    <a href="https://github.com/bbeckley-hub/eclipse-cli/issues" target="_blank" rel="noopener">&#x1F41B; Open an issue</a>
                 </div>
                 <div class="support-card">
                     <div class="s-icon">&#x1F4DA;</div>
@@ -928,7 +933,7 @@ rule download_st131:
         phylogroup, AMR, virulence and plasmid typing layers, queryable from your browser or terminal.</p>
         <p class="sf-affil">Brown Beckley &#xB7; University of Ghana Medical School<br>
         Department of Medical Biochemistry, Accra, Ghana</p>
-        <a class="sf-star" href="https://github.com/bbeckley-hub/eclipse">&#x2B50; Star the ECLIPSE repo</a>
+        <a class="sf-star" href="https://github.com/bbeckley-hub/eclipse-cli">&#x2B50; Star the ECLIPSE CLI repo</a>
         <div class="sf-argus">Part of the ARGUS family of bacterial surveillance databases</div>
       </div>
       <div class="sf-col">
@@ -954,7 +959,7 @@ rule download_st131:
         <div class="sf-head">Cite &amp; Contact</div>
         <ul>
           <li><a href="mailto:brownbeckley94@gmail.com">brownbeckley94@gmail.com</a></li>
-          <li><a href="https://github.com/bbeckley-hub/eclipse/issues">Report an issue</a></li>
+          <li><a href="https://github.com/bbeckley-hub/eclipse-cli/issues">Report an issue</a></li>
           <li><a href="cli.html">CLI manual</a> &#xB7; <a href="about.html">About</a></li>
         </ul>
       </div>
@@ -968,7 +973,7 @@ rule download_st131:
     developed and maintained by a single author.</div>
     <div class="sf-bottom">
       <span class="sf-legal">&#xA9; 2026 Brown Beckley &#xB7;
-      <a href="https://github.com/bbeckley-hub/eclipse/blob/main/LICENSE">MIT License</a></span>
+      <a href="https://github.com/bbeckley-hub/eclipse-cli/blob/main/LICENSE">MIT License</a></span>
       <span class="sf-legal">Updated <span id="generated-at"></span></span>
       <span class="sf-legal">Web figures may differ slightly from the shipped data bundle.</span>
     </div>
